@@ -4,7 +4,7 @@
  */
 (function(root,factory){const a=factory();if(typeof module==='object'&&module.exports)module.exports=a;else root.ForestAnalysis=a;})(typeof self!=='undefined'?self:this,function(){
   'use strict';
-  const VERSION='10.5.1';
+  const VERSION='10.5.2';
   const NOTE='Antagandebaserade simuleringskvantiler (P05–P95), inte konfidensintervall eller sannolikheten för verkligt utfall. Intervallen är bedömda scenarier, inte skattade ur försöksfel. Gemensamma parametrar samvarierar mellan projekt och referens. Framtida klimat, full torvhydrologi, markberedning och gödslingens livscykel täcks inte.';
   const SOURCES=[
     {id:'grelle2023',title:'Grelle m.fl. (2023). From source to sink – recovery of the carbon balance in young forests.',doi:'10.1016/j.agrformet.2022.109290',url:'https://doi.org/10.1016/j.agrformet.2022.109290',location:'Tabell 1 och resultat',accessed:'2026-12-08',evidence:'Fältmätningar; blandade bestånd, viss gödsling och olika föryngring.'},
@@ -17,7 +17,7 @@
   function parameters(FM,raw){
     const i=FM.normaliseInputs(raw),p=[
       {key:'growthMultiplier',low:Math.max(.1,i.growthMultiplier*.8),high:Math.min(2,i.growthMultiplier*1.2),basis:'Bedömt ±20 %; ingen generell empirisk felmarginal. Fältavvikelsen i Skyttorp kan vara större.'},
-      {key:'breedingGain',low:0,high:.25,basis:'Känslighetsfall för material och överlapp med historisk tillväxtbas.'}
+      {key:'breedingGain',low:0,high:i.breedingGain>0?.25:0,basis:i.breedingGain>0?'Känslighetsfall för aktivt vald förädlingsvinst och överlapp med historisk tillväxtbas.':'Förädlingsvinst är avstängd (0 %) även i osäkerhetskörningarna.'}
     ];
     if(i.includeSoilDom)p.push(
       {key:'initialSoc0to50',low:i.initialSoc0to50*.75,high:i.initialSoc0to50*1.25,basis:'Bedömt ±25 % på startlager; ersätt med lokala provdata.'},

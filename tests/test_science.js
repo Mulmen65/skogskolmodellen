@@ -3,6 +3,36 @@ const assert=require('node:assert/strict'),fs=require('fs'),path=require('path')
 const F=require('../modell/skogsmotor_10_5.js'),A=require('../modell/osakerhet.js');
 let n=0;function test(name,fn){fn();n++;console.log('ok '+name);}
 const close=(a,b,tol=1e-8)=>assert.ok(Math.abs(a-b)<tol,`${a} != ${b}`);
+test('Förädlingsvinst är avstängd i alla standardindata',()=>{
+ const defaults=JSON.parse(fs.readFileSync(path.join(__dirname,'../standardscenario.json')));
+ const schema=JSON.parse(fs.readFileSync(path.join(__dirname,'../input_schema.json')));
+ assert.equal(F.DEFAULT_INPUTS.breedingGain,0);
+ assert.equal(defaults.breedingGain,0);
+ assert.equal(schema.fields.find(x=>x.key==='breedingGain').default,0);
+ for(const projectSpecies of Object.keys(F.SPECIES_LABELS)){
+  const raw={projectSpecies,projectForestScenario:'natural',analysisYears:100};
+  const implicit=F.simulate(raw),off=F.simulate({...raw,breedingGain:0});
+  assert.equal(implicit.inputs.breedingGain,0);
+  close(implicit.summary.grossCumulativeCo2PerHa,off.summary.grossCumulativeCo2PerHa);
+ }
+});
+test('Aktivt valt påslag bevaras och påverkar ny bok utan avverkning',()=>{
+ const raw={projectSpecies:'beech',projectProductivityMethod:'bonitet',projectProductivityValue:7,projectForestScenario:'natural',analysisYears:100,includeSoilDom:false};
+ const off=F.simulate(raw),on=F.simulate({...raw,breedingGain:.2});
+ assert.equal(on.inputs.breedingGain,.2);
+ close(on.rows[100].projectLiveC,off.rows[100].projectLiveC*1.2);
+ close(on.summary.projectMeanHarvestM3,0);
+});
+test('Osäkerhetsanalysen återaktiverar inte avstängd förädling',()=>{
+ const raw={projectSpecies:'beech',projectForestScenario:'natural',analysisYears:30};
+ const a=A.analyse(F,raw,{samples:8,seed:42});
+ const p=a.parameters.find(x=>x.key==='breedingGain');
+ assert.equal(p.low,0);assert.equal(p.high,0);
+ assert.ok(a.draws.every(x=>x.parameters.breedingGain===0));
+ const b=A.analyse(F,{...raw,breedingGain:.2},{samples:8,seed:42});
+ assert.equal(b.inputs.breedingGain,.2);
+ assert.ok(b.draws.some(x=>x.parameters.breedingGain>0));
+});
 test('Exakt halveringstid och massbalans',()=>{
  for(const hl of [.5,2,35,100]){
   const first=F.fodStep(100,0,hl);assert.ok(first.stock>=0);close(first.stock+first.discarded,100);

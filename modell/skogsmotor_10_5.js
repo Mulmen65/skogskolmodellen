@@ -187,7 +187,7 @@
     ccfGrowthFactor: 1.06,
     ccfFirstCutFraction: 0.60,
     ccfStructuralAge: 70,
-    breedingGain: 0.20,
+    breedingGain: 0.00,
     intensiveGrowthBoost: 0.15,
     intensiveGrotShare: 0.65,
     grotShare: 0.30,

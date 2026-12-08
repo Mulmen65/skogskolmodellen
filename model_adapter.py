@@ -16,7 +16,7 @@ from typing import Any
 import Skogskolmodellen_v10_5 as original
 
 BASE = Path(__file__).resolve().parent
-APP_VERSION = "10.5-streamlit.1"
+APP_VERSION = "10.5-streamlit.2"
 ENGINE_HASH = hashlib.sha256((original._JS_MODEL + original._JS_STUDIES +
                               original._JS_CONTROLS +
                               (BASE / "modell/osakerhet.js").read_text(encoding="utf-8")).encode("utf-8")).hexdigest()

@@ -847,7 +847,7 @@ td.negative { color: var(--red); }
               <label class="field"><span class="field-label">Humusförlust vid kalhygge</span><span class="input-with-unit"><input id="clearcutHumusLoss" type="number" min="0" max="60" step="1"><span>%</span></span></label>
               <label class="field"><span class="field-label">Förädlingsvinst, planterad skog</span><span class="input-with-unit"><input id="breedingGain" type="number" min="0" max="100" step="5"><span>%</span></span></label>
             </div>
-            <p class="field-help">Förlängning +30 år följer Hynynen m.fl. (2025). Humusförlusten (15 %, fördelad över 10 år) bygger på Larsson m.fl. (2025). Förädlingsvinsten gäller bestånd som planteras efter föryngringsavverkning och vid nybeskogning; 20 % motsvarar antagandet i Pukkala m.fl. (IVL).</p>
+            <p class="field-help">Förlängning +30 år följer Hynynen m.fl. (2025). Humusförlusten (15 %, fördelad över 10 år) bygger på Larsson m.fl. (2025). Förädlingsvinst är avstängd som standard (0 %). Ett eget påslag kan anges för dokumenterat plantmaterial och gäller då planterad skog även vid fri utveckling. Pukkala m.fl. (IVL) använder 20 % som scenarioantagande; det är inte standardvärdet här.</p>
 
             <h3 class="subhead">Kontinuitetsskogsbruk</h3>
             <label class="field"><span class="field-label">Uttagsregel</span>
@@ -1149,7 +1149,7 @@ td.negative { color: var(--red); }
             <li><strong>Intensifierat trakthyggesbruk:</strong> som normal omloppstid men med extra tillväxt i nästa generation (standard +15 % utöver förädlingsvinsten, t.ex. gödsling) och högre uttag av grenar och toppar (standard 65 %).</li>
             <li><strong>Landskapsmix:</strong> arealviktad kombination av metoderna, till exempel IVL:s blandscenario med 20 % skydd, 33 % kontinuitetsskogsbruk och 47 % trakthygge.</li>
           </ul>
-          <p>Naturhänsyn (retention) modelleras som en arealandel av varje kalhyggesscenario som får utvecklas fritt. Bestånd som planteras efter föryngringsavverkning, och all nybeskogning, växer med en förädlingsvinst (standard +20 %).</p>
+          <p>Naturhänsyn (retention) modelleras som en arealandel av varje kalhyggesscenario som får utvecklas fritt. Förädlingsvinsten är 0 % som standard. Ett aktivt valt påslag gäller bestånd som planteras efter föryngringsavverkning och vid nybeskogning, även om skogen därefter lämnas utan avverkning.</p>
         </section>
         <section>
           <h3>Projekttyper och landskapsläge</h3>
@@ -1504,7 +1504,7 @@ td.negative { color: var(--red); }
     ccfGrowthFactor: 1.06,
     ccfFirstCutFraction: 0.60,
     ccfStructuralAge: 70,
-    breedingGain: 0.20,
+    breedingGain: 0.00,
     intensiveGrowthBoost: 0.15,
     intensiveGrotShare: 0.65,
     grotShare: 0.30,

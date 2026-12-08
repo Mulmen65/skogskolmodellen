@@ -313,7 +313,7 @@ def main() -> None:
     if "draft" not in st.session_state:
         set_draft(model.DEFAULTS)
     st.title("Skogskolmodellen")
-    st.caption("Modell 10.5 · Streamlit-utgåva 1 · Jämför skogens och träprodukternas beräknade klimateffekter")
+    st.caption("Modell 10.5 · Streamlit-utgåva 2 · Jämför skogens och träprodukternas beräknade klimateffekter")
     with st.sidebar:
         st.markdown("### Skogskolmodellen 10.5")
         page = st.radio("Visa", ["Beräkna", "Jämför skötselmetoder", "Referenskontroller", "Osäkerhet och försök", "Fristående webbmodell", "Publicera och använd"])

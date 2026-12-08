@@ -1,6 +1,6 @@
 {
   "modelVersion": "10.5",
-  "note": "Kontrollpanelens regression, inte extern validering.",
+  "note": "Kontrollpanelens regression med standardförädling 0 %, inte extern validering. Historiska studiers uttryckliga scenarioantaganden bevaras.",
   "records": [
     {
       "id": "T01",
@@ -548,10 +548,10 @@
       "note": "Härlett ur avrundade 3,1 och 2,2 miljarder m³. Stort strukturellt avstånd mellan nation och schablon.",
       "comparable": "Nationell jämförelse",
       "calibration": false,
-      "value": 1.1865030633334126,
-      "low": 1.0354869578599821,
-      "high": 1.3730903960068115,
-      "status": "Källvärde utanför spann"
+      "value": 1.241669322388143,
+      "low": 1.0836317486577505,
+      "high": 1.436932001504958,
+      "status": "Källvärde inom spann"
     },
     {
       "id": "S03",
@@ -567,9 +567,9 @@
       "note": "Källa: 85 % i genomsnitt över 50 år. Träningsmål.",
       "comparable": "Nationell jämförelse",
       "calibration": true,
-      "value": 0.8421387856934931,
-      "low": 0.648166398324711,
-      "high": 1.0491855743291374,
+      "value": 0.8470994326840162,
+      "low": 0.6519844444090745,
+      "high": 1.0553658374285388,
       "status": "Källvärde inom spann"
     },
     {
@@ -586,9 +586,9 @@
       "note": "Källa: 86 %. Modellens inflöde till sågade trävaror är en proxy, inte sågade timmerstockar.",
       "comparable": "Proxy",
       "calibration": false,
-      "value": 1.2748447688239395,
-      "low": 0.9785661241920321,
-      "high": 1.5878881988096376,
+      "value": 1.2777531484657898,
+      "low": 0.9807985856362831,
+      "high": 1.5915107431569095,
       "status": "Källvärde utanför spann"
     },
     {
@@ -624,9 +624,9 @@
       "note": "Källa: högsta uppmätta 5-årsperiod 108 %.",
       "comparable": "Nationell jämförelse",
       "calibration": false,
-      "value": 1.0437200506637774,
-      "low": 0.8614659673401115,
-      "high": 1.402531136688617,
+      "value": 1.0651058662216926,
+      "low": 0.8791173981766084,
+      "high": 1.4136350640552415,
       "status": "Källvärde inom spann"
     },
     {
@@ -643,9 +643,9 @@
       "note": "Härledd kvot ur 10,3/6,6 m³/ha. Modellens död ved mäts i tC/ha (proxy för volymkvot).",
       "comparable": "Proxy",
       "calibration": false,
-      "value": 1.1576381412642933,
-      "low": 1.0201061423383861,
-      "high": 1.3081096977589433,
+      "value": 1.1776972187297692,
+      "low": 1.035993981335491,
+      "high": 1.332732460401308,
       "status": "Källvärde utanför spann"
     },
     {
@@ -662,9 +662,9 @@
       "note": "Källa: CCF:s tillväxt 9 % lägre år 50. Modellen approximerar nettotillväxt med biomassatillväxt + avgång och uttag; ej identiska definitioner.",
       "comparable": "Proxy",
       "calibration": false,
-      "value": 0.881195020595128,
-      "low": 0.7524489432502703,
-      "high": 1.0256935385700885,
+      "value": 0.9619722525899602,
+      "low": 0.8214243022033251,
+      "high": 1.1197166355965793,
       "status": "Källvärde inom spann"
     },
     {
@@ -683,10 +683,10 @@
       "note": "75 år; 20 % äldsta skogen skyddas i båda körningarna. Modellens region och åldersprofil är förenklade.",
       "comparable": "Förenklad landskapsjämförelse",
       "calibration": false,
-      "value": 0.8462297619529855,
-      "low": 0.6668570448238068,
-      "high": 1.009313726876375,
-      "status": "Känsligt (proxy)"
+      "value": 0.8633326236804841,
+      "low": 0.6803346656100437,
+      "high": 1.0297126231177387,
+      "status": "Förenligt (proxy)"
     },
     {
       "id": "I02",
@@ -704,9 +704,9 @@
       "note": "75 år; 20 % äldsta skogen skyddas i båda körningarna. \"Mellersta Sverige\" approximeras av södra tillväxtprofilen: kvalitativ proxy.",
       "comparable": "Geografisk proxy",
       "calibration": false,
-      "value": 0.7974557334340293,
-      "low": 0.6147821137811306,
-      "high": 0.9790369569988626,
+      "value": 0.8029671148758966,
+      "low": 0.6190310000711499,
+      "high": 0.985803283817368,
       "status": "Känsligt (proxy)"
     },
     {
@@ -725,9 +725,9 @@
       "note": "75 år; 20 % äldsta skogen skyddas i båda körningarna. Modellens region och åldersprofil är förenklade.",
       "comparable": "Förenklad landskapsjämförelse",
       "calibration": false,
-      "value": 0.8059239867272132,
-      "low": 0.636245665813526,
-      "high": 1.0373168498182581,
+      "value": 0.8065695061678225,
+      "low": 0.6367552783241971,
+      "high": 1.0381477075711691,
       "status": "Känsligt (proxy)"
     },
     {
@@ -746,9 +746,9 @@
       "note": "75 år; 20 % äldsta skogen skyddas i båda körningarna. \"Mellersta Sverige\" approximeras av södra tillväxtprofilen: kvalitativ proxy.",
       "comparable": "Geografisk proxy",
       "calibration": false,
-      "value": 15.694739441281413,
-      "low": 10.373769445502688,
-      "high": 22.713116963391727,
+      "value": 18.877698253058846,
+      "low": 13.55672825728012,
+      "high": 25.89607577516916,
       "status": "Förenligt (proxy)"
     },
     {
@@ -767,9 +767,9 @@
       "note": "75 år; 20 % äldsta skogen skyddas i båda körningarna. Modellens region och åldersprofil är förenklade.",
       "comparable": "Förenklad landskapsjämförelse",
       "calibration": false,
-      "value": 8.884630659952698,
-      "low": 2.741965713365545,
-      "high": 12.943056554286962,
+      "value": 9.578096876198053,
+      "low": 3.4354319296108997,
+      "high": 13.636522770532316,
       "status": "Förenligt (proxy)"
     }
   ]

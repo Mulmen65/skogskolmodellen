@@ -78,7 +78,7 @@ process.stdout.write(JSON.stringify(req.inputs.map(i=>ctx.ForestModel.simulate(i
 
     def test_default_numeric_baseline(self):
         summary=adapter.simulate(adapter.DEFAULTS)["summary"]
-        self.assertAlmostEqual(summary["netCumulativeCo2PerHa"],1158.4161511633881,places=8)
+        self.assertAlmostEqual(summary["netCumulativeCo2PerHa"],1001.5385719656871,places=8)
         self.assertAlmostEqual(summary["projectBonitet"],6.9,places=10)
 
     def test_net_and_area_consistency(self):
@@ -93,6 +93,12 @@ process.stdout.write(JSON.stringify(req.inputs.map(i=>ctx.ForestModel.simulate(i
         raw={**adapter.DEFAULTS,"projectName":"Åkermark till skog – kommunens försök", "areaHa":12.75}
         self.assertEqual(adapter.read_scenario(adapter.scenario_bytes(raw)),raw)
         self.assertEqual(adapter.read_scenario(json.dumps(raw).encode()),raw)
+
+    def test_default_and_imported_breeding_gain(self):
+        self.assertEqual(adapter.validate_inputs({})["breedingGain"], 0)
+        self.assertEqual(adapter.read_scenario(b'{}')["breedingGain"], 0)
+        self.assertEqual(adapter.read_scenario(b'{"breedingGain":0.2}')["breedingGain"], 0.2)
+        self.assertEqual(adapter.simulate({"analysisYears": 10})["inputs"]["breedingGain"], 0)
 
     def test_reject_invalid_scenario(self):
         for content in (b'[]',b'{',b'{"areaHa":-1}',b'{"areaHa":NaN}',
@@ -137,7 +143,7 @@ class StreamlitIntegration(unittest.TestCase):
         self.assertEqual(len(app.metric),4)
         app.number_input(key="field_areaHa").set_value(2.0).run()
         self.assertFalse(app.exception)
-        self.assertEqual(app.metric[3].value,"2 317")
+        self.assertEqual(app.metric[3].value,"2 003")
 
     def test_change_project_type_and_scenario(self):
         app=self.app()

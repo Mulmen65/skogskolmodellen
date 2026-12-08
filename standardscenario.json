@@ -60,7 +60,7 @@
   "ccfGrowthFactor": 1.06,
   "ccfFirstCutFraction": 0.6,
   "ccfStructuralAge": 70,
-  "breedingGain": 0.2,
+  "breedingGain": 0.0,
   "intensiveGrowthBoost": 0.15,
   "intensiveGrotShare": 0.65,
   "grotShare": 0.3,

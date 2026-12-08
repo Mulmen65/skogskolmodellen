@@ -1,5 +1,11 @@
 # Uppdatering 2026-12-08: Skogskolmodellen 10.5
 
+## Standardvärden uppdaterade 2026-12-08
+
+Förädlingsvinst är **0 %** som standard i motorn, den fristående webbmodellen, Python, Streamlit och Malmö kolkarta. Osäkerhetskörningarna håller också värdet vid noll när förädlingsvinsten är avstängd. Ett uttryckligen valt högre värde bevaras, även i inlästa scenariofiler. Det finns inget automatiskt påslag för bok eller andra trädslag. Streamlit-utgåvan är 10.5-streamlit.2.
+
+Detta ändrar grundfallets resultat. Återställ standardvärden i en befintlig session för att ersätta ett tidigare valt värde. Historiska körningar i `analys/resultat/` har egna sparade indata och beskriver den tidigare analysen; de ändras inte retroaktivt. Kör analysskriptet igen för resultat med de nya förvalen.
+
 Den aktiva motorn är version **10.5**. Den äldre filen `Skogskolmodellen_v10_4.py` är en bakåtkompatibel ingång till `Skogskolmodellen_v10_5.py`.
 
 ## Genomförda ändringar
