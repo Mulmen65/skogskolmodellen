@@ -1,0 +1,1236 @@
+{
+  "engine": "10.5",
+  "samples": 256,
+  "seed": 20261208,
+  "note": "Antagandebaserade simuleringskvantiler (P05–P95), inte konfidensintervall eller sannolikheten för verkligt utfall. Intervallen är bedömda scenarier, inte skattade ur försöksfel. Gemensamma parametrar samvarierar mellan projekt och referens. Framtida klimat, full torvhydrologi, markberedning och gödslingens livscykel täcks inte.",
+  "summary": [
+    {
+      "scenario": "beskogning_G24",
+      "years": 20,
+      "base": 80.66746335360601,
+      "p05": 61.356849120814985,
+      "median": 76.59697322526387,
+      "p95": 93.3508696031079,
+      "unit": "tCO2/ha",
+      "samples": 256,
+      "seed": 20261208
+    },
+    {
+      "scenario": "beskogning_G24",
+      "years": 50,
+      "base": 426.4954014186397,
+      "p05": 327.34090365885754,
+      "median": 400.07469698941014,
+      "p95": 477.508892543599,
+      "unit": "tCO2/ha",
+      "samples": 256,
+      "seed": 20261208
+    },
+    {
+      "scenario": "beskogning_G24",
+      "years": 75,
+      "base": 675.0345006228295,
+      "p05": 519.7828461949844,
+      "median": 633.4493826353662,
+      "p95": 755.1739045878513,
+      "unit": "tCO2/ha",
+      "samples": 256,
+      "seed": 20261208
+    },
+    {
+      "scenario": "beskogning_G24",
+      "years": 100,
+      "base": 868.3421708394933,
+      "p05": 671.265495956689,
+      "median": 818.8110595805517,
+      "p95": 972.7338119322883,
+      "unit": "tCO2/ha",
+      "samples": 256,
+      "seed": 20261208
+    },
+    {
+      "scenario": "beskogning_G24",
+      "years": 150,
+      "base": 1059.7818301729753,
+      "p05": 820.7638553624698,
+      "median": 999.9841666464938,
+      "p95": 1189.278489625338,
+      "unit": "tCO2/ha",
+      "samples": 256,
+      "seed": 20261208
+    },
+    {
+      "scenario": "beskogning_G24",
+      "years": 200,
+      "base": 1158.4161511633881,
+      "p05": 904.9089306115809,
+      "median": 1096.249582626518,
+      "p95": 1301.7950640448787,
+      "unit": "tCO2/ha",
+      "samples": 256,
+      "seed": 20261208
+    },
+    {
+      "scenario": "landskap_CCF_RF",
+      "years": 20,
+      "base": 68.53240582863184,
+      "p05": 53.86369763678564,
+      "median": 65.20321434529168,
+      "p95": 76.51329607761753,
+      "unit": "tCO2/ha",
+      "samples": 256,
+      "seed": 20261208
+    },
+    {
+      "scenario": "landskap_CCF_RF",
+      "years": 50,
+      "base": 75.17759369130833,
+      "p05": 40.65601018739511,
+      "median": 81.81037205589436,
+      "p95": 118.89017631142934,
+      "unit": "tCO2/ha",
+      "samples": 256,
+      "seed": 20261208
+    },
+    {
+      "scenario": "landskap_CCF_RF",
+      "years": 75,
+      "base": 82.39591881752447,
+      "p05": 40.39150465746401,
+      "median": 100.36985437694537,
+      "p95": 147.92404093400978,
+      "unit": "tCO2/ha",
+      "samples": 256,
+      "seed": 20261208
+    },
+    {
+      "scenario": "landskap_CCF_RF",
+      "years": 100,
+      "base": 85.45830360796624,
+      "p05": 25.677172225243513,
+      "median": 102.08678247113697,
+      "p95": 161.57460929485367,
+      "unit": "tCO2/ha",
+      "samples": 256,
+      "seed": 20261208
+    },
+    {
+      "scenario": "landskap_CCF_RF",
+      "years": 150,
+      "base": 103.56930435598788,
+      "p05": 43.22220949107859,
+      "median": 124.30410876627839,
+      "p95": 191.9290037863773,
+      "unit": "tCO2/ha",
+      "samples": 256,
+      "seed": 20261208
+    },
+    {
+      "scenario": "landskap_CCF_RF",
+      "years": 200,
+      "base": 92.8174139005809,
+      "p05": 21.5038544257813,
+      "median": 116.97205789442849,
+      "p95": 191.60436497425064,
+      "unit": "tCO2/ha",
+      "samples": 256,
+      "seed": 20261208
+    },
+    {
+      "scenario": "landskap_lika_skydd",
+      "years": 20,
+      "base": 6.674640457263118,
+      "p05": 1.2997809653259744,
+      "median": 5.433299325863217,
+      "p95": 8.59406627098706,
+      "unit": "tCO2/ha",
+      "samples": 256,
+      "seed": 20261208
+    },
+    {
+      "scenario": "landskap_lika_skydd",
+      "years": 50,
+      "base": 27.91183099106655,
+      "p05": 16.584288913721142,
+      "median": 29.014454502239673,
+      "p95": 40.28654202292861,
+      "unit": "tCO2/ha",
+      "samples": 256,
+      "seed": 20261208
+    },
+    {
+      "scenario": "landskap_lika_skydd",
+      "years": 75,
+      "base": 38.65824905326622,
+      "p05": 25.8484287269895,
+      "median": 43.16110175681724,
+      "p95": 57.270850188941054,
+      "unit": "tCO2/ha",
+      "samples": 256,
+      "seed": 20261208
+    },
+    {
+      "scenario": "malmo_aker_G24",
+      "years": 20,
+      "base": 88.03180593956935,
+      "p05": 68.61434816647109,
+      "median": 83.84067157726633,
+      "p95": 98.95611617226831,
+      "unit": "tCO2/ha",
+      "samples": 256,
+      "seed": 20261208
+    },
+    {
+      "scenario": "malmo_aker_G24",
+      "years": 50,
+      "base": 438.92995932931296,
+      "p05": 339.9346319615353,
+      "median": 413.2593532565519,
+      "p95": 490.1102265762962,
+      "unit": "tCO2/ha",
+      "samples": 256,
+      "seed": 20261208
+    },
+    {
+      "scenario": "malmo_aker_G24",
+      "years": 75,
+      "base": 690.195181258809,
+      "p05": 534.2975368770947,
+      "median": 651.53758382129,
+      "p95": 771.0642152947403,
+      "unit": "tCO2/ha",
+      "samples": 256,
+      "seed": 20261208
+    },
+    {
+      "scenario": "malmo_aker_G24",
+      "years": 100,
+      "base": 885.5564911944598,
+      "p05": 686.3146253871278,
+      "median": 838.2881681961057,
+      "p95": 989.7606056955472,
+      "unit": "tCO2/ha",
+      "samples": 256,
+      "seed": 20261208
+    },
+    {
+      "scenario": "malmo_aker_G24",
+      "years": 150,
+      "base": 1079.9118978899166,
+      "p05": 842.1678507942727,
+      "median": 1022.8929277350312,
+      "p95": 1206.6452661165135,
+      "unit": "tCO2/ha",
+      "samples": 256,
+      "seed": 20261208
+    },
+    {
+      "scenario": "malmo_aker_G24",
+      "years": 200,
+      "base": 1180.4929366689762,
+      "p05": 926.595157047745,
+      "median": 1118.7404133846235,
+      "p95": 1320.5638688904423,
+      "unit": "tCO2/ha",
+      "samples": 256,
+      "seed": 20261208
+    }
+  ],
+  "detail": {
+    "beskogning_G24": {
+      "summary": {
+        "year": 200,
+        "base": 1158.4161511633881,
+        "netP05": 904.9089306115809,
+        "netP50": 1096.249582626518,
+        "netP95": 1301.7950640448787,
+        "grossP05": 870.8309052118916,
+        "grossP50": 1065.402326855844,
+        "grossP95": 1259.5519102047112
+      },
+      "sensitivity": [
+        {
+          "parameter": "growthMultiplier",
+          "low": 970.1159588737961,
+          "high": 1346.3580902834617,
+          "spread": 376.2421314096656
+        },
+        {
+          "parameter": "breedingGain",
+          "low": 1001.5385719656871,
+          "high": 1197.5919907086482,
+          "spread": 196.05341874296107
+        },
+        {
+          "parameter": "soilRateMultiplier",
+          "low": 1239.7285296549562,
+          "high": 1103.4264200454056,
+          "spread": 136.3021096095506
+        },
+        {
+          "parameter": "landFactorMultiplier",
+          "low": 1103.6896610049073,
+          "high": 1213.1426413218744,
+          "spread": 109.45298031696711
+        },
+        {
+          "parameter": "initialDom",
+          "low": 1172.2141421043796,
+          "high": 1144.6181602223965,
+          "spread": 27.595981881983107
+        },
+        {
+          "parameter": "initialSoc0to50",
+          "low": 1158.416151163388,
+          "high": 1158.4161511633881,
+          "spread": 2.2737367544323206e-13
+        },
+        {
+          "parameter": "clearcutHumusLoss",
+          "low": 1158.4161511633881,
+          "high": 1158.4161511633881,
+          "spread": 0
+        }
+      ],
+      "parameters": [
+        {
+          "distribution": "uniform",
+          "key": "growthMultiplier",
+          "low": 0.8,
+          "high": 1.2,
+          "basis": "Bedömt ±20 %; ingen generell empirisk felmarginal. Fältavvikelsen i Skyttorp kan vara större."
+        },
+        {
+          "distribution": "uniform",
+          "key": "breedingGain",
+          "low": 0,
+          "high": 0.25,
+          "basis": "Känslighetsfall för material och överlapp med historisk tillväxtbas."
+        },
+        {
+          "distribution": "uniform",
+          "key": "initialSoc0to50",
+          "low": 60,
+          "high": 100,
+          "basis": "Bedömt ±25 % på startlager; ersätt med lokala provdata."
+        },
+        {
+          "distribution": "uniform",
+          "key": "initialDom",
+          "low": 5,
+          "high": 15,
+          "basis": "Bedömt ±50 %; jämviktsinitialisering kan överstyra starttotalen."
+        },
+        {
+          "distribution": "uniform",
+          "key": "soilRateMultiplier",
+          "low": 0.7,
+          "high": 1.3,
+          "basis": "Bedömt ±30 % på nedbrytningshastigheter."
+        },
+        {
+          "distribution": "uniform",
+          "key": "landFactorMultiplier",
+          "low": 0,
+          "high": 2,
+          "basis": "Noll till dubbla övergångsschabloner. Ingen empirisk sannolikhetsfördelning."
+        },
+        {
+          "distribution": "uniform",
+          "key": "clearcutHumusLoss",
+          "low": 0,
+          "high": 0.3,
+          "basis": "Scenarier 0–30 % av humus, inte hela SOC. Litteraturen anger ingen universell andel."
+        }
+      ]
+    },
+    "landskap_CCF_RF": {
+      "summary": {
+        "year": 200,
+        "base": 92.8174139005809,
+        "netP05": 21.5038544257813,
+        "netP50": 116.97205789442849,
+        "netP95": 191.60436497425064,
+        "grossP05": 202.67450891225053,
+        "grossP50": 245.51587788705916,
+        "grossP95": 309.3169930295828
+      },
+      "sensitivity": [
+        {
+          "parameter": "growthMultiplier",
+          "low": 146.07153934296963,
+          "high": 40.09297030154181,
+          "spread": 105.97856904142782
+        },
+        {
+          "parameter": "breedingGain",
+          "low": 166.35829068580924,
+          "high": 74.61977766420443,
+          "spread": 91.7385130216048
+        },
+        {
+          "parameter": "clearcutHumusLoss",
+          "low": 47.52222045089593,
+          "high": 129.86661227339457,
+          "spread": 82.34439182249864
+        },
+        {
+          "parameter": "ccfGrowthFactor",
+          "low": 47.034762825031706,
+          "high": 111.42000867825914,
+          "spread": 64.38524585322743
+        },
+        {
+          "parameter": "soilRateMultiplier",
+          "low": 125.32885816895504,
+          "high": 73.09309574149898,
+          "spread": 52.23576242745605
+        },
+        {
+          "parameter": "initialDom",
+          "low": 92.77558149193152,
+          "high": 92.8592463092307,
+          "spread": 0.08366481729918007
+        },
+        {
+          "parameter": "initialSoc0to50",
+          "low": 92.8174139005809,
+          "high": 92.8174139005811,
+          "spread": 1.9895196601282805e-13
+        },
+        {
+          "parameter": "landFactorMultiplier",
+          "low": 92.8174139005809,
+          "high": 92.8174139005809,
+          "spread": 0
+        }
+      ],
+      "parameters": [
+        {
+          "distribution": "uniform",
+          "key": "growthMultiplier",
+          "low": 0.8,
+          "high": 1.2,
+          "basis": "Bedömt ±20 %; ingen generell empirisk felmarginal. Fältavvikelsen i Skyttorp kan vara större."
+        },
+        {
+          "distribution": "uniform",
+          "key": "breedingGain",
+          "low": 0,
+          "high": 0.25,
+          "basis": "Känslighetsfall för material och överlapp med historisk tillväxtbas."
+        },
+        {
+          "distribution": "uniform",
+          "key": "initialSoc0to50",
+          "low": 60,
+          "high": 100,
+          "basis": "Bedömt ±25 % på startlager; ersätt med lokala provdata."
+        },
+        {
+          "distribution": "uniform",
+          "key": "initialDom",
+          "low": 5,
+          "high": 15,
+          "basis": "Bedömt ±50 %; jämviktsinitialisering kan överstyra starttotalen."
+        },
+        {
+          "distribution": "uniform",
+          "key": "soilRateMultiplier",
+          "low": 0.7,
+          "high": 1.3,
+          "basis": "Bedömt ±30 % på nedbrytningshastigheter."
+        },
+        {
+          "distribution": "uniform",
+          "key": "landFactorMultiplier",
+          "low": 0,
+          "high": 2,
+          "basis": "Noll till dubbla övergångsschabloner. Ingen empirisk sannolikhetsfördelning."
+        },
+        {
+          "distribution": "uniform",
+          "key": "clearcutHumusLoss",
+          "low": 0,
+          "high": 0.3,
+          "basis": "Scenarier 0–30 % av humus, inte hela SOC. Litteraturen anger ingen universell andel."
+        },
+        {
+          "distribution": "uniform",
+          "key": "ccfGrowthFactor",
+          "low": 0.8,
+          "high": 1.2,
+          "basis": "Stressintervall för intern faktor, inte produktionskvoten CCF/RF."
+        }
+      ]
+    },
+    "landskap_lika_skydd": {
+      "summary": {
+        "year": 75,
+        "base": 38.65824905326622,
+        "netP05": 25.8484287269895,
+        "netP50": 43.16110175681724,
+        "netP95": 57.270850188941054,
+        "grossP05": 140.6034522888216,
+        "grossP50": 170.30256999830848,
+        "grossP95": 201.18304439777748
+      },
+      "sensitivity": [
+        {
+          "parameter": "growthMultiplier",
+          "low": 51.39372161530796,
+          "high": 26.54921598867484,
+          "spread": 24.844505626633122
+        },
+        {
+          "parameter": "breedingGain",
+          "low": 50.90971752871745,
+          "high": 35.61899979175124,
+          "spread": 15.290717736966208
+        },
+        {
+          "parameter": "clearcutHumusLoss",
+          "low": 31.18164792419484,
+          "high": 44.98373873058212,
+          "spread": 13.802090806387277
+        },
+        {
+          "parameter": "ccfGrowthFactor",
+          "low": 31.34732358629723,
+          "high": 43.59467439715196,
+          "spread": 12.247350810854734
+        },
+        {
+          "parameter": "soilRateMultiplier",
+          "low": 43.007476524053175,
+          "high": 35.84346203595125,
+          "spread": 7.164014488101927
+        },
+        {
+          "parameter": "initialDom",
+          "low": 38.64316662609231,
+          "high": 38.6733314804397,
+          "spread": 0.030164854347390246
+        },
+        {
+          "parameter": "initialSoc0to50",
+          "low": 38.65824905326632,
+          "high": 38.65824905326611,
+          "spread": 2.0605739337042905e-13
+        },
+        {
+          "parameter": "landFactorMultiplier",
+          "low": 38.65824905326622,
+          "high": 38.65824905326622,
+          "spread": 0
+        }
+      ],
+      "parameters": [
+        {
+          "distribution": "uniform",
+          "key": "growthMultiplier",
+          "low": 0.8,
+          "high": 1.2,
+          "basis": "Bedömt ±20 %; ingen generell empirisk felmarginal. Fältavvikelsen i Skyttorp kan vara större."
+        },
+        {
+          "distribution": "uniform",
+          "key": "breedingGain",
+          "low": 0,
+          "high": 0.25,
+          "basis": "Känslighetsfall för material och överlapp med historisk tillväxtbas."
+        },
+        {
+          "distribution": "uniform",
+          "key": "initialSoc0to50",
+          "low": 60,
+          "high": 100,
+          "basis": "Bedömt ±25 % på startlager; ersätt med lokala provdata."
+        },
+        {
+          "distribution": "uniform",
+          "key": "initialDom",
+          "low": 5,
+          "high": 15,
+          "basis": "Bedömt ±50 %; jämviktsinitialisering kan överstyra starttotalen."
+        },
+        {
+          "distribution": "uniform",
+          "key": "soilRateMultiplier",
+          "low": 0.7,
+          "high": 1.3,
+          "basis": "Bedömt ±30 % på nedbrytningshastigheter."
+        },
+        {
+          "distribution": "uniform",
+          "key": "landFactorMultiplier",
+          "low": 0,
+          "high": 2,
+          "basis": "Noll till dubbla övergångsschabloner. Ingen empirisk sannolikhetsfördelning."
+        },
+        {
+          "distribution": "uniform",
+          "key": "clearcutHumusLoss",
+          "low": 0,
+          "high": 0.3,
+          "basis": "Scenarier 0–30 % av humus, inte hela SOC. Litteraturen anger ingen universell andel."
+        },
+        {
+          "distribution": "uniform",
+          "key": "ccfGrowthFactor",
+          "low": 0.8,
+          "high": 1.2,
+          "basis": "Stressintervall för intern faktor, inte produktionskvoten CCF/RF."
+        }
+      ]
+    },
+    "malmo_aker_G24": {
+      "summary": {
+        "year": 200,
+        "base": 1180.4929366689762,
+        "netP05": 926.595157047745,
+        "netP50": 1118.7404133846235,
+        "netP95": 1320.5638688904423,
+        "grossP05": 889.5540412032423,
+        "grossP50": 1086.5975287903507,
+        "grossP95": 1276.1950892130028
+      },
+      "sensitivity": [
+        {
+          "parameter": "growthMultiplier",
+          "low": 992.1927443793847,
+          "high": 1368.4348757890502,
+          "spread": 376.2421314096655
+        },
+        {
+          "parameter": "breedingGain",
+          "low": 1023.6153574712752,
+          "high": 1219.6687762142362,
+          "spread": 196.05341874296107
+        },
+        {
+          "parameter": "soilRateMultiplier",
+          "low": 1259.3617508783,
+          "high": 1127.109578598927,
+          "spread": 132.25217227937287
+        },
+        {
+          "parameter": "landFactorMultiplier",
+          "low": 1125.766446510493,
+          "high": 1235.219426827458,
+          "spread": 109.45298031696484
+        },
+        {
+          "parameter": "initialDom",
+          "low": 1183.2525348571744,
+          "high": 1177.733338480777,
+          "spread": 5.5191963763973035
+        },
+        {
+          "parameter": "initialSoc0to50",
+          "low": 1180.4929366689744,
+          "high": 1180.4929366689812,
+          "spread": 6.821210263296962e-12
+        },
+        {
+          "parameter": "clearcutHumusLoss",
+          "low": 1180.4929366689762,
+          "high": 1180.4929366689762,
+          "spread": 0
+        }
+      ],
+      "parameters": [
+        {
+          "distribution": "uniform",
+          "key": "growthMultiplier",
+          "low": 0.8,
+          "high": 1.2,
+          "basis": "Bedömt ±20 %; ingen generell empirisk felmarginal. Fältavvikelsen i Skyttorp kan vara större."
+        },
+        {
+          "distribution": "uniform",
+          "key": "breedingGain",
+          "low": 0,
+          "high": 0.25,
+          "basis": "Känslighetsfall för material och överlapp med historisk tillväxtbas."
+        },
+        {
+          "distribution": "uniform",
+          "key": "initialSoc0to50",
+          "low": 83.69999999999999,
+          "high": 139.5,
+          "basis": "Bedömt ±25 % på startlager; ersätt med lokala provdata."
+        },
+        {
+          "distribution": "uniform",
+          "key": "initialDom",
+          "low": 1,
+          "high": 3,
+          "basis": "Bedömt ±50 %; jämviktsinitialisering kan överstyra starttotalen."
+        },
+        {
+          "distribution": "uniform",
+          "key": "soilRateMultiplier",
+          "low": 0.7,
+          "high": 1.3,
+          "basis": "Bedömt ±30 % på nedbrytningshastigheter."
+        },
+        {
+          "distribution": "uniform",
+          "key": "landFactorMultiplier",
+          "low": 0,
+          "high": 2,
+          "basis": "Noll till dubbla övergångsschabloner. Ingen empirisk sannolikhetsfördelning."
+        },
+        {
+          "distribution": "uniform",
+          "key": "clearcutHumusLoss",
+          "low": 0,
+          "high": 0.3,
+          "basis": "Scenarier 0–30 % av humus, inte hela SOC. Litteraturen anger ingen universell andel."
+        }
+      ]
+    }
+  },
+  "experiments": {
+    "sources": [
+      {
+        "id": "grelle2023",
+        "title": "Grelle m.fl. (2023). From source to sink – recovery of the carbon balance in young forests.",
+        "doi": "10.1016/j.agrformet.2022.109290",
+        "url": "https://doi.org/10.1016/j.agrformet.2022.109290",
+        "location": "Tabell 1 och resultat",
+        "accessed": "2026-12-08",
+        "evidence": "Fältmätningar; blandade bestånd, viss gödsling och olika föryngring."
+      },
+      {
+        "id": "stromgren2026",
+        "title": "Strömgren m.fl. (2026). No effect on soil C stock, but increased tree C stock 17 years after site preparation.",
+        "doi": "10.1016/j.foreco.2026.123745",
+        "url": "https://doi.org/10.1016/j.foreco.2026.123745",
+        "location": "Avsnitt 2.1, 3 och abstract",
+        "accessed": "2026-12-08",
+        "evidence": "Två randomiserade markberedningsförsök; tall, 17 år."
+      },
+      {
+        "id": "roth2023",
+        "title": "Roth m.fl. (2023). Harvesting methods and soil carbon in boreal Scots pine forests.",
+        "doi": "10.1016/j.foreco.2023.121144",
+        "url": "https://doi.org/10.1016/j.foreco.2023.121144",
+        "location": "Metod 2.2 och resultat",
+        "accessed": "2026-12-08",
+        "evidence": "O-horisont och mineraljord 0–10 cm; inte samma djup som modellens SOC."
+      },
+      {
+        "id": "ipcc2019",
+        "title": "IPCC (2019), volym 4, kapitel 12, ekvation 12.2.",
+        "url": "https://www.ipcc-nggip.iges.or.jp/public/2019rf/pdf/4_Volume4/19R_V4_Ch12_HarvestedWoodProducts.pdf",
+        "accessed": "2026-12-08",
+        "evidence": "Beräkningsmetod, inte fältförsök."
+      }
+    ],
+    "records": [
+      {
+        "id": "G23-PS2",
+        "source": "grelle2023",
+        "evidence": "Fältmätning",
+        "site": "Toftaholm PS2",
+        "metric": "Levande trädbiomassa inklusive rötter, t torrsubstans/ha",
+        "observed": 19.6,
+        "standardError": 2,
+        "predicted": 16.527568049573887,
+        "error": -3.0724319504261146,
+        "observedToModelRatio": 1.1858974013121868,
+        "status": "Art-/åldersproxy; ingen exakt validering",
+        "comparability": "partial",
+        "usedForCalibration": false,
+        "limitation": "67 % av biomassan var lövträd. Ren gran är en artproxy; ingen full beståndsvalidering.",
+        "inputs": {
+          "projectName": "Nytt skogsscenario",
+          "areaHa": 1,
+          "analysisYears": 10,
+          "startYear": 2026,
+          "projectType": "new",
+          "region": "south",
+          "disturbanceLevel": "off",
+          "salvageShare": 0.7,
+          "domEquilibrium": true,
+          "projectForestScenario": "natural",
+          "projectSpecies": "spruce",
+          "projectProductivityMethod": "h100",
+          "projectProductivityValue": 33,
+          "projectPineSiteClass": "normal",
+          "projectMixedSpruceShare": 0.5,
+          "projectStartAge": 0,
+          "initialLiveC": 0,
+          "ageShare0to20": 0.3,
+          "ageShare21to40": 0.28,
+          "ageShare41to60": 0.2,
+          "ageShare61to80": 0.12,
+          "ageShare81to100": 0.05,
+          "ageShare101to120": 0.03,
+          "ageShare121to140": 0.02,
+          "landscapeProtectOldest": true,
+          "landscapeBacklogYears": 20,
+          "mixNatural": 0.2,
+          "mixConventional": 0.47,
+          "mixExtended": 0,
+          "mixContinuous": 0.33,
+          "mixIntensive": 0,
+          "referenceScenario": "continuedLandUse",
+          "referenceForestScenario": "conventional",
+          "referenceSpeciesMode": "same",
+          "referenceSpecies": "spruce",
+          "referenceProductivityMode": "same",
+          "referenceProductivityMethod": "h100",
+          "referenceProductivityValue": 24,
+          "referencePineSiteClass": "normal",
+          "referenceMixedSpruceShare": 0.5,
+          "referenceStartAge": 0,
+          "includeSoilDom": false,
+          "currentLandUse": "forest",
+          "soilType": "mineral",
+          "restorationScenario": "notApplicable",
+          "initialSoc0to50": 80,
+          "initialDom": 10,
+          "referenceSoilMethod": "internal",
+          "gisRefSocChange": 0,
+          "gisRefDomChange": 0,
+          "extensionYears": 30,
+          "thinningCount": 0,
+          "thinningShare": 0.25,
+          "ccfMethod": "target",
+          "ccfUpperStock": 250,
+          "ccfLowerStock": 150,
+          "ccfInterval": 20,
+          "ccfRemoval": 0.3,
+          "ccfGrowthFactor": 1.06,
+          "ccfFirstCutFraction": 0.6,
+          "ccfStructuralAge": 70,
+          "breedingGain": 0,
+          "intensiveGrowthBoost": 0.15,
+          "intensiveGrotShare": 0.65,
+          "grotShare": 0.3,
+          "retentionShare": 0,
+          "clearcutHumusLoss": 0.15,
+          "systemBoundary": "ecosystem",
+          "substitutionSet": "lowDecarb",
+          "customDfSawnwood": 0.9,
+          "customDfPaper": 0.1,
+          "customDfEnergy": 0.5,
+          "hwpHalfLifeSawnwood": 35,
+          "hwpHalfLifePaper": 2,
+          "productSawnFinal": 0.3,
+          "productPaperFinal": 0.4,
+          "productSawnCcf": 0.38,
+          "productPaperCcf": 0.32,
+          "productSawnThinning": 0.1,
+          "productPaperThinning": 0.6,
+          "structuralShareProject": 0,
+          "structuralShareReference": 0,
+          "structuralHalfLife": 100,
+          "includeStructural": true,
+          "referenceProtectedShare": 0,
+          "growthMultiplier": 1,
+          "soilRateMultiplier": 1,
+          "landFactorMultiplier": 1
+        }
+      },
+      {
+        "id": "G23-PN",
+        "source": "grelle2023",
+        "evidence": "Fältmätning",
+        "site": "Skyttorp PN",
+        "metric": "Levande trädbiomassa inklusive rötter, t torrsubstans/ha",
+        "observed": 46.1,
+        "standardError": null,
+        "predicted": 22.547629452957516,
+        "error": -23.552370547042486,
+        "observedToModelRatio": 2.0445608304935656,
+        "status": "Art-/åldersproxy; ingen exakt validering",
+        "comparability": "partial",
+        "usedForCalibration": false,
+        "limitation": "Inventering 17 år efter störning, föryngring två år senare. Blandbestånd och Götalandsprofil i Svealand; H100 ligger i övre delen av tabellintervallet.",
+        "inputs": {
+          "projectName": "Nytt skogsscenario",
+          "areaHa": 1,
+          "analysisYears": 15,
+          "startYear": 2026,
+          "projectType": "new",
+          "region": "south",
+          "disturbanceLevel": "off",
+          "salvageShare": 0.7,
+          "domEquilibrium": true,
+          "projectForestScenario": "natural",
+          "projectSpecies": "pine",
+          "projectProductivityMethod": "h100",
+          "projectProductivityValue": 29,
+          "projectPineSiteClass": "normal",
+          "projectMixedSpruceShare": 0.5,
+          "projectStartAge": 0,
+          "initialLiveC": 0,
+          "ageShare0to20": 0.3,
+          "ageShare21to40": 0.28,
+          "ageShare41to60": 0.2,
+          "ageShare61to80": 0.12,
+          "ageShare81to100": 0.05,
+          "ageShare101to120": 0.03,
+          "ageShare121to140": 0.02,
+          "landscapeProtectOldest": true,
+          "landscapeBacklogYears": 20,
+          "mixNatural": 0.2,
+          "mixConventional": 0.47,
+          "mixExtended": 0,
+          "mixContinuous": 0.33,
+          "mixIntensive": 0,
+          "referenceScenario": "continuedLandUse",
+          "referenceForestScenario": "conventional",
+          "referenceSpeciesMode": "same",
+          "referenceSpecies": "spruce",
+          "referenceProductivityMode": "same",
+          "referenceProductivityMethod": "h100",
+          "referenceProductivityValue": 24,
+          "referencePineSiteClass": "normal",
+          "referenceMixedSpruceShare": 0.5,
+          "referenceStartAge": 0,
+          "includeSoilDom": false,
+          "currentLandUse": "forest",
+          "soilType": "mineral",
+          "restorationScenario": "notApplicable",
+          "initialSoc0to50": 80,
+          "initialDom": 10,
+          "referenceSoilMethod": "internal",
+          "gisRefSocChange": 0,
+          "gisRefDomChange": 0,
+          "extensionYears": 30,
+          "thinningCount": 0,
+          "thinningShare": 0.25,
+          "ccfMethod": "target",
+          "ccfUpperStock": 250,
+          "ccfLowerStock": 150,
+          "ccfInterval": 20,
+          "ccfRemoval": 0.3,
+          "ccfGrowthFactor": 1.06,
+          "ccfFirstCutFraction": 0.6,
+          "ccfStructuralAge": 70,
+          "breedingGain": 0,
+          "intensiveGrowthBoost": 0.15,
+          "intensiveGrotShare": 0.65,
+          "grotShare": 0.3,
+          "retentionShare": 0,
+          "clearcutHumusLoss": 0.15,
+          "systemBoundary": "ecosystem",
+          "substitutionSet": "lowDecarb",
+          "customDfSawnwood": 0.9,
+          "customDfPaper": 0.1,
+          "customDfEnergy": 0.5,
+          "hwpHalfLifeSawnwood": 35,
+          "hwpHalfLifePaper": 2,
+          "productSawnFinal": 0.3,
+          "productPaperFinal": 0.4,
+          "productSawnCcf": 0.38,
+          "productPaperCcf": 0.32,
+          "productSawnThinning": 0.1,
+          "productPaperThinning": 0.6,
+          "structuralShareProject": 0,
+          "structuralShareReference": 0,
+          "structuralHalfLife": 100,
+          "includeStructural": true,
+          "referenceProtectedShare": 0,
+          "growthMultiplier": 1,
+          "soilRateMultiplier": 1,
+          "landFactorMultiplier": 1
+        }
+      },
+      {
+        "id": "S26-Hagfors",
+        "source": "stromgren2026",
+        "evidence": "Markberedningsförsök",
+        "site": "Hagfors",
+        "metric": "Kvot trädkol harvat/oharvat vid 17 år",
+        "observed": 1.5,
+        "observationApproximate": true,
+        "predicted": 1,
+        "controlTreeC": 9.06865937656924,
+        "treatedTreeC": 9.06865937656924,
+        "status": "Process saknas",
+        "comparability": "missing_process",
+        "usedForCalibration": false,
+        "limitation": "Försöket visar cirka 50 % högre trädkol. Ingen separat markberedningsrespons finns i motorn; oförändrade indata visar modellens begränsning, inte ett nollfynd.",
+        "inputs": {
+          "projectName": "Nytt skogsscenario",
+          "areaHa": 1,
+          "analysisYears": 17,
+          "startYear": 2026,
+          "projectType": "new",
+          "region": "south",
+          "disturbanceLevel": "off",
+          "salvageShare": 0.7,
+          "domEquilibrium": true,
+          "projectForestScenario": "natural",
+          "projectSpecies": "pine",
+          "projectProductivityMethod": "bonitet",
+          "projectProductivityValue": 5.9,
+          "projectPineSiteClass": "normal",
+          "projectMixedSpruceShare": 0.5,
+          "projectStartAge": 0,
+          "initialLiveC": 0,
+          "ageShare0to20": 0.3,
+          "ageShare21to40": 0.28,
+          "ageShare41to60": 0.2,
+          "ageShare61to80": 0.12,
+          "ageShare81to100": 0.05,
+          "ageShare101to120": 0.03,
+          "ageShare121to140": 0.02,
+          "landscapeProtectOldest": true,
+          "landscapeBacklogYears": 20,
+          "mixNatural": 0.2,
+          "mixConventional": 0.47,
+          "mixExtended": 0,
+          "mixContinuous": 0.33,
+          "mixIntensive": 0,
+          "referenceScenario": "continuedLandUse",
+          "referenceForestScenario": "conventional",
+          "referenceSpeciesMode": "same",
+          "referenceSpecies": "spruce",
+          "referenceProductivityMode": "same",
+          "referenceProductivityMethod": "h100",
+          "referenceProductivityValue": 24,
+          "referencePineSiteClass": "normal",
+          "referenceMixedSpruceShare": 0.5,
+          "referenceStartAge": 0,
+          "includeSoilDom": false,
+          "currentLandUse": "forest",
+          "soilType": "mineral",
+          "restorationScenario": "notApplicable",
+          "initialSoc0to50": 80,
+          "initialDom": 10,
+          "referenceSoilMethod": "internal",
+          "gisRefSocChange": 0,
+          "gisRefDomChange": 0,
+          "extensionYears": 30,
+          "thinningCount": 0,
+          "thinningShare": 0.25,
+          "ccfMethod": "target",
+          "ccfUpperStock": 250,
+          "ccfLowerStock": 150,
+          "ccfInterval": 20,
+          "ccfRemoval": 0.3,
+          "ccfGrowthFactor": 1.06,
+          "ccfFirstCutFraction": 0.6,
+          "ccfStructuralAge": 70,
+          "breedingGain": 0,
+          "intensiveGrowthBoost": 0.15,
+          "intensiveGrotShare": 0.65,
+          "grotShare": 0.3,
+          "retentionShare": 0,
+          "clearcutHumusLoss": 0.15,
+          "systemBoundary": "ecosystem",
+          "substitutionSet": "lowDecarb",
+          "customDfSawnwood": 0.9,
+          "customDfPaper": 0.1,
+          "customDfEnergy": 0.5,
+          "hwpHalfLifeSawnwood": 35,
+          "hwpHalfLifePaper": 2,
+          "productSawnFinal": 0.3,
+          "productPaperFinal": 0.4,
+          "productSawnCcf": 0.38,
+          "productPaperCcf": 0.32,
+          "productSawnThinning": 0.1,
+          "productPaperThinning": 0.6,
+          "structuralShareProject": 0,
+          "structuralShareReference": 0,
+          "structuralHalfLife": 100,
+          "includeStructural": true,
+          "referenceProtectedShare": 0,
+          "growthMultiplier": 1,
+          "soilRateMultiplier": 1,
+          "landFactorMultiplier": 1
+        }
+      },
+      {
+        "id": "S26-Nissafors",
+        "source": "stromgren2026",
+        "evidence": "Markberedningsförsök",
+        "site": "Nissafors",
+        "metric": "Kvot trädkol harvat/oharvat vid 17 år",
+        "observed": 1.5,
+        "observationApproximate": true,
+        "predicted": 1,
+        "controlTreeC": 8.270163980727146,
+        "treatedTreeC": 8.270163980727146,
+        "status": "Process saknas",
+        "comparability": "missing_process",
+        "usedForCalibration": false,
+        "limitation": "Försöket visar cirka 50 % högre trädkol. Ingen separat markberedningsrespons finns i motorn; oförändrade indata visar modellens begränsning, inte ett nollfynd.",
+        "inputs": {
+          "projectName": "Nytt skogsscenario",
+          "areaHa": 1,
+          "analysisYears": 17,
+          "startYear": 2026,
+          "projectType": "new",
+          "region": "south",
+          "disturbanceLevel": "off",
+          "salvageShare": 0.7,
+          "domEquilibrium": true,
+          "projectForestScenario": "natural",
+          "projectSpecies": "pine",
+          "projectProductivityMethod": "bonitet",
+          "projectProductivityValue": 5.5,
+          "projectPineSiteClass": "normal",
+          "projectMixedSpruceShare": 0.5,
+          "projectStartAge": 0,
+          "initialLiveC": 0,
+          "ageShare0to20": 0.3,
+          "ageShare21to40": 0.28,
+          "ageShare41to60": 0.2,
+          "ageShare61to80": 0.12,
+          "ageShare81to100": 0.05,
+          "ageShare101to120": 0.03,
+          "ageShare121to140": 0.02,
+          "landscapeProtectOldest": true,
+          "landscapeBacklogYears": 20,
+          "mixNatural": 0.2,
+          "mixConventional": 0.47,
+          "mixExtended": 0,
+          "mixContinuous": 0.33,
+          "mixIntensive": 0,
+          "referenceScenario": "continuedLandUse",
+          "referenceForestScenario": "conventional",
+          "referenceSpeciesMode": "same",
+          "referenceSpecies": "spruce",
+          "referenceProductivityMode": "same",
+          "referenceProductivityMethod": "h100",
+          "referenceProductivityValue": 24,
+          "referencePineSiteClass": "normal",
+          "referenceMixedSpruceShare": 0.5,
+          "referenceStartAge": 0,
+          "includeSoilDom": false,
+          "currentLandUse": "forest",
+          "soilType": "mineral",
+          "restorationScenario": "notApplicable",
+          "initialSoc0to50": 80,
+          "initialDom": 10,
+          "referenceSoilMethod": "internal",
+          "gisRefSocChange": 0,
+          "gisRefDomChange": 0,
+          "extensionYears": 30,
+          "thinningCount": 0,
+          "thinningShare": 0.25,
+          "ccfMethod": "target",
+          "ccfUpperStock": 250,
+          "ccfLowerStock": 150,
+          "ccfInterval": 20,
+          "ccfRemoval": 0.3,
+          "ccfGrowthFactor": 1.06,
+          "ccfFirstCutFraction": 0.6,
+          "ccfStructuralAge": 70,
+          "breedingGain": 0,
+          "intensiveGrowthBoost": 0.15,
+          "intensiveGrotShare": 0.65,
+          "grotShare": 0.3,
+          "retentionShare": 0,
+          "clearcutHumusLoss": 0.15,
+          "systemBoundary": "ecosystem",
+          "substitutionSet": "lowDecarb",
+          "customDfSawnwood": 0.9,
+          "customDfPaper": 0.1,
+          "customDfEnergy": 0.5,
+          "hwpHalfLifeSawnwood": 35,
+          "hwpHalfLifePaper": 2,
+          "productSawnFinal": 0.3,
+          "productPaperFinal": 0.4,
+          "productSawnCcf": 0.38,
+          "productPaperCcf": 0.32,
+          "productSawnThinning": 0.1,
+          "productPaperThinning": 0.6,
+          "structuralShareProject": 0,
+          "structuralShareReference": 0,
+          "structuralHalfLife": 100,
+          "includeStructural": true,
+          "referenceProtectedShare": 0,
+          "growthMultiplier": 1,
+          "soilRateMultiplier": 1,
+          "landFactorMultiplier": 1
+        }
+      },
+      {
+        "id": "R23-SOC",
+        "source": "roth2023",
+        "evidence": "Avverkningsförsök",
+        "metric": "SOC O-horisont + 0–10 cm",
+        "observed": null,
+        "predicted": null,
+        "status": "Ej jämförbart markdjup",
+        "comparability": "depth_mismatch",
+        "usedForCalibration": false,
+        "limitation": "Ingen signifikant skillnad kan inte översättas till exakt noll; motorn räknar SOC 0–50 cm och saknar djupupplösning."
+      }
+    ],
+    "note": "Fältmätningar och behandlingsförsök särredovisas. Inga nya förval har anpassats till dessa kontrollutfall. Avvikelser och saknade processer ingår inte i simuleringskvantilernas statistiska täckning."
+  },
+  "malmoStock": {
+    "unit": "tC",
+    "inputs": {
+      "soc": 1074094.0999999992,
+      "dom": 49981.50000000001,
+      "bio": 93359.20000000003,
+      "klass": {
+        "gras": 362496.4,
+        "aker": 518781.3,
+        "skog": 79363.19999999995,
+        "skog73": 62822.899999999994,
+        "torv": 38895.60000000002,
+        "ovr": 11736.300000000003
+      },
+      "ha": 15921.990000000005,
+      "mark": 1124075.5999999992,
+      "tot": 1217434.799999999
+    },
+    "independent": {
+      "soc": [
+        951502.329622227,
+        1196693.1915212986
+      ],
+      "dom": [
+        24990.750000000004,
+        74972.25000000001
+      ],
+      "bio": [
+        70019.40000000002,
+        121366.96000000004
+      ],
+      "mark": [
+        998962.5321376894,
+        1249195.8414775892
+      ],
+      "tot": [
+        1090163.334172191,
+        1345651.4504305422
+      ]
+    },
+    "fullyCorrelated": {
+      "soc": [
+        856295.6305999991,
+        1291971.9325999992
+      ],
+      "dom": [
+        24990.750000000004,
+        74972.25000000001
+      ],
+      "bio": [
+        70019.40000000002,
+        121366.96000000004
+      ],
+      "mark": [
+        881286.3805999991,
+        1366944.1825999992
+      ],
+      "tot": [
+        951305.7805999991,
+        1488311.1425999992
+      ]
+    },
+    "note": "Summering av publicerade DeSO-tal, avrundade; areal är karterad landyta. Bedömda intervall, ingen empirisk konfidens."
+  }
+}

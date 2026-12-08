@@ -1,4 +1,4 @@
-"""Streamlit-adapter; originalets beräkningsmotor lämnas oförändrad."""
+"""Streamlit-adapter för gemensam beräkningsmotor 10.5."""
 from __future__ import annotations
 
 import csv
@@ -13,12 +13,13 @@ import shutil
 import subprocess
 from typing import Any
 
-import Skogskolmodellen_v10_4 as original
+import Skogskolmodellen_v10_5 as original
 
 BASE = Path(__file__).resolve().parent
-APP_VERSION = "10.4-streamlit.2"
+APP_VERSION = "10.5-streamlit.1"
 ENGINE_HASH = hashlib.sha256((original._JS_MODEL + original._JS_STUDIES +
-                              original._JS_CONTROLS).encode("utf-8")).hexdigest()
+                              original._JS_CONTROLS +
+                              (BASE / "modell/osakerhet.js").read_text(encoding="utf-8")).encode("utf-8")).hexdigest()
 SCHEMA = json.loads((BASE / "input_schema.json").read_text(encoding="utf-8"))
 DEFAULTS = json.loads((BASE / "standardscenario.json").read_text(encoding="utf-8"))
 FIELDS = {field["key"]: field for field in SCHEMA["fields"]}
@@ -122,7 +123,7 @@ def read_scenario(content: bytes) -> dict[str, Any]:
 
 
 def scenario_bytes(inputs: dict[str, Any]) -> bytes:
-    return json.dumps({"modelVersion": "10.4", "appVersion": APP_VERSION,
+    return json.dumps({"modelVersion": "10.5", "appVersion": APP_VERSION,
                        "inputs": validate_inputs(inputs)}, ensure_ascii=False,
                       indent=2, allow_nan=False).encode("utf-8")
 
@@ -225,3 +226,20 @@ def display_label(field: dict[str, Any], inputs: dict[str, Any]) -> str:
         if prefix == "reference":
             label += " i referensen"
     return label + (f" ({unit})" if unit else "")
+
+
+def scientific_analysis(inputs: dict[str, Any], samples: int = 128, seed: int = 20261208) -> dict[str, Any]:
+    """Reproducerbar flerparameteranalys och externa försökskontroller."""
+    ensure_node()
+    driver = "const fs=require('fs');const q=JSON.parse(fs.readFileSync(0,'utf8'));const f=require(q.engine),a=require(q.analysis);process.stdout.write(JSON.stringify(a.analyse(f,q.inputs,q.options)));"
+    request = {"engine": str(BASE / "modell/skogsmotor_10_5.js"),
+               "analysis": str(BASE / "modell/osakerhet.js"), "inputs": validate_inputs(inputs),
+               "options": {"samples": samples, "seed": seed}}
+    try:
+        proc = subprocess.run([os.environ["SKOGS_NODE"], "-e", driver], input=json.dumps(request),
+                              capture_output=True, text=True, encoding="utf-8", timeout=300)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise RuntimeError("Osäkerhetsanalysen kunde inte slutföras. Prova färre körningar eller kontrollera Node.js.") from exc
+    if proc.returncode:
+        raise RuntimeError(proc.stderr[:2000])
+    return json.loads(proc.stdout)

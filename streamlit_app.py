@@ -1,4 +1,4 @@
-"""Skogskolmodellen 10.4 — starta med streamlit run streamlit_app.py."""
+"""Skogskolmodellen 10.5 — starta med streamlit run streamlit_app.py."""
 from __future__ import annotations
 
 import json
@@ -11,7 +11,7 @@ import streamlit.components.v1 as components
 
 import model_adapter as model
 
-st.set_page_config(page_title="Skogskolmodellen 10.4", page_icon="🌲", layout="wide")
+st.set_page_config(page_title="Skogskolmodellen 10.5", page_icon="🌲", layout="wide")
 st.markdown("""<style>
     .block-container {padding-top:2rem; max-width:1500px;}
     </style>""", unsafe_allow_html=True)
@@ -185,15 +185,7 @@ def results_view(inputs: dict, serialized: str) -> None:
         annual = frame.set_index("year")[["netAnnualCo2"]] * factor
         annual.columns = ["Årligt netto"]
         st.line_chart(annual, x_label="År från start", y_label=f"{carbon}/ha,år")
-        if st.checkbox("Visa känslighetsanalys för detta scenario"):
-            with st.spinner("Beräknar fem känslighetsfall …"):
-                span = sensitivity(serialized, model.ENGINE_HASH)
-            st.caption(span["note"] + " Variationerna gäller CCF-tillväxt och blädningsparametrar. "
-                       "Markkol, substitution och all annan osäkerhet täcks inte. "
-                       "Om kontinuitetsskogsbruk saknas kan alla fem utfall vara lika.")
-            st.dataframe(pd.DataFrame({"Körning": ["Grundfall", "Variant 1", "Variant 2", "Variant 3", "Variant 4"],
-                                      f"Netto vid slutåret ({carbon}/ha)": [v * factor for v in span["runs"]]}),
-                         hide_index=True, width="stretch")
+        st.info("Flerparameteranalys, simuleringskvantiler och försökskontroller finns i menyn Osäkerhet och försök.")
     with tabs[1]:
         stock = frame.set_index("year")[["projectLiveC", "projectDeadwoodC", "projectHumusC", "projectSocC", "projectHwpC", "projectStructuralC"]]
         stock.columns = ["Levande biomassa", "Död ved", "Humus", "SOC", "Träprodukter", "Inbyggt stomvirke"]
@@ -266,42 +258,86 @@ def references_view() -> None:
 
 
 def original_view() -> None:
-    st.subheader("Original webbmodell 10.4")
-    st.write("Här finns hela det ursprungliga gränssnittet, med alla dess diagram och metodtexter. "
+    st.subheader("Fristående webbmodell 10.5")
+    st.write("Här finns det fristående gränssnittet med samma rättade beräkningsmotor 10.5. "
              "Scenariot i denna vy hanteras separat. Använd Spara scenario och Läs in scenario för att flytta indata mellan vyerna.")
     content = (model.BASE / "webbmodell.html").read_text(encoding="utf-8")
-    st.download_button("Hämta fristående webbmodell", content.encode("utf-8"), "Skogskolmodellen_10_4.html", "text/html")
+    st.download_button("Hämta fristående webbmodell", content.encode("utf-8"), "Skogskolmodellen_10_5.html", "text/html")
     # Ingen nätverksresurs laddas in av modellens skript. All CSS och JavaScript finns i filen.
     components.html(content, height=1500, scrolling=True)
+
+
+@st.cache_data(show_spinner=False, max_entries=8)
+def analysis_cached(serialized: str, samples: int, seed: int, version: str) -> dict:
+    return model.scientific_analysis(json.loads(serialized), samples, seed)
+
+
+def analysis_view(inputs: dict) -> None:
+    st.subheader("Osäkerhet och försök")
+    st.write("Analysen varierar tillväxt, förädling, initiala marklager, nedbrytning och markschabloner. "
+             "Hyggesfri faktor och produktantaganden tas med när de är relevanta. Projekt och referens får samma dragna bakgrundsparametrar.")
+    samples = st.selectbox("Antal osäkerhetskörningar", [32, 64, 128, 256, 512], index=2)
+    seed = int(st.number_input("Slumptalsfrö", min_value=0, max_value=2147483647, value=20261208, step=1))
+    if not st.button("Kör osäkerhetsanalys och försökskontroller", type="primary"):
+        st.caption("Intervallen är bedömda scenarier. Försöksavvikelser och saknade processer kan vara större än det visade parameterintervallet.")
+        return
+    with st.spinner("Kör flerparameteranalys …"):
+        a = analysis_cached(json.dumps(inputs,sort_keys=True),samples,seed,model.ENGINE_HASH)
+    st.warning(a["note"])
+    z=a["summary"]
+    for col,key,label in zip(st.columns(3),["netP05","netP50","netP95"],["P05","Median","P95"]):
+        col.metric(label+" (tCO₂/ha)",number(z[key],1))
+    frame=pd.DataFrame(a["rows"]).set_index("year")[["base","netP05","netP50","netP95"]]
+    frame.columns=["Grundfall","P05","Median","P95"]
+    st.line_chart(frame,x_label="År från start",y_label="tCO₂/ha")
+    st.markdown("**Vilka parametrar påverkar slutresultatet mest?**")
+    st.dataframe(pd.DataFrame(a["sensitivity"]),hide_index=True,width="stretch")
+    st.caption("En parameter åt gången, med övriga i grundfallet. Skillnaderna är inte en variansuppdelning.")
+    if a["substitutionCases"]:
+        st.write("Separata substitutionsfall; de blandas inte till en antagen sannolikhetsfördelning.")
+        st.dataframe(pd.DataFrame(a["substitutionCases"]),hide_index=True)
+    st.markdown("**Jämförelse med fältmätningar och genomförda försök**")
+    exp=a["experiments"]
+    st.info(exp["note"])
+    records=[{k:r.get(k) for k in ["id","site","metric","observed","predicted","status","limitation"]} for r in exp["records"]]
+    st.dataframe(pd.DataFrame(records),hide_index=True,width="stretch")
+    for source in exp["sources"]:
+        st.markdown(f"[{source['title']}]({source['url']})")
+    with st.expander("Parameterintervall och deras grund"):
+        st.dataframe(pd.DataFrame(a["parameters"]),hide_index=True)
+    st.download_button("Hämta hela analysen (JSON)",json.dumps(a,ensure_ascii=False,indent=2).encode(),"osakerhet_10_5.json","application/json")
+    st.download_button("Hämta kvantiler (CSV)",model.csv_bytes(a["rows"]),"osakerhet_10_5.csv","text/csv")
 
 
 def main() -> None:
     if "draft" not in st.session_state:
         set_draft(model.DEFAULTS)
     st.title("Skogskolmodellen")
-    st.caption("Modell 10.4 · Streamlit-utgåva 2 · Jämför skogens och träprodukternas beräknade klimateffekter")
+    st.caption("Modell 10.5 · Streamlit-utgåva 1 · Jämför skogens och träprodukternas beräknade klimateffekter")
     with st.sidebar:
-        st.markdown("### Skogskolmodellen 10.4")
-        page = st.radio("Visa", ["Beräkna", "Jämför skötselmetoder", "Referenskontroller", "Original webbmodell", "Publicera och använd"])
+        st.markdown("### Skogskolmodellen 10.5")
+        page = st.radio("Visa", ["Beräkna", "Jämför skötselmetoder", "Referenskontroller", "Osäkerhet och försök", "Fristående webbmodell", "Publicera och använd"])
     if notice := st.session_state.pop("notice", None):
         st.info(notice)
     try:
-        if page in ("Beräkna", "Jämför skötselmetoder"):
+        if page in ("Beräkna", "Jämför skötselmetoder", "Osäkerhet och försök"):
             inputs = input_panel()
             serialized = json.dumps(inputs, sort_keys=True, ensure_ascii=False)
             if page == "Beräkna":
                 results_view(inputs, serialized)
-            else:
+            elif page == "Jämför skötselmetoder":
                 comparison_view(serialized)
+            else:
+                analysis_view(inputs)
         elif page == "Referenskontroller":
             references_view()
-        elif page == "Original webbmodell":
+        elif page == "Fristående webbmodell":
             original_view()
         else:
             st.markdown((model.BASE / "PUBLICERING.md").read_text(encoding="utf-8"))
     except (RuntimeError, ValueError) as exc:
         st.error(str(exc))
-        st.info("Original webbmodell finns i menyn och kan användas direkt i webbläsaren.")
+        st.info("Fristående webbmodell finns i menyn och kan användas direkt i webbläsaren.")
     with st.sidebar:
         st.caption("Spara ditt scenario som JSON innan du stänger sidan. Appen har ingen databas för sparade projekt.")
 

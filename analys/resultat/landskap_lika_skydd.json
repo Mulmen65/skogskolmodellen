@@ -1,0 +1,5298 @@
+{
+  "version": "10.5.1",
+  "engineVersion": "10.5",
+  "method": "Latin hypercube, oberoende likformiga parameterantaganden",
+  "note": "Antagandebaserade simuleringskvantiler (P05–P95), inte konfidensintervall eller sannolikheten för verkligt utfall. Intervallen är bedömda scenarier, inte skattade ur försöksfel. Gemensamma parametrar samvarierar mellan projekt och referens. Framtida klimat, full torvhydrologi, markberedning och gödslingens livscykel täcks inte.",
+  "samples": 256,
+  "seed": 20261208,
+  "inputs": {
+    "projectName": "Mix mot RF med lika skydd",
+    "areaHa": 1,
+    "analysisYears": 75,
+    "startYear": 2026,
+    "projectType": "landscape",
+    "region": "south",
+    "disturbanceLevel": "off",
+    "salvageShare": 0.7,
+    "domEquilibrium": true,
+    "projectForestScenario": "mix",
+    "projectSpecies": "conifers",
+    "projectProductivityMethod": "bonitet",
+    "projectProductivityValue": 8.8,
+    "projectPineSiteClass": "normal",
+    "projectMixedSpruceShare": 0.5,
+    "projectStartAge": 0,
+    "initialLiveC": 0,
+    "ageShare0to20": 0.3,
+    "ageShare21to40": 0.28,
+    "ageShare41to60": 0.2,
+    "ageShare61to80": 0.12,
+    "ageShare81to100": 0.05,
+    "ageShare101to120": 0.03,
+    "ageShare121to140": 0.02,
+    "landscapeProtectOldest": true,
+    "landscapeBacklogYears": 20,
+    "mixNatural": 0.2,
+    "mixConventional": 0.47,
+    "mixExtended": 0,
+    "mixContinuous": 0.33,
+    "mixIntensive": 0,
+    "referenceScenario": "conventionalForest",
+    "referenceForestScenario": "conventional",
+    "referenceSpeciesMode": "same",
+    "referenceSpecies": "spruce",
+    "referenceProductivityMode": "same",
+    "referenceProductivityMethod": "h100",
+    "referenceProductivityValue": 24,
+    "referencePineSiteClass": "normal",
+    "referenceMixedSpruceShare": 0.5,
+    "referenceStartAge": 0,
+    "includeSoilDom": true,
+    "currentLandUse": "forest",
+    "soilType": "mineral",
+    "restorationScenario": "notApplicable",
+    "initialSoc0to50": 80,
+    "initialDom": 10,
+    "referenceSoilMethod": "internal",
+    "gisRefSocChange": 0,
+    "gisRefDomChange": 0,
+    "extensionYears": 30,
+    "thinningCount": 2,
+    "thinningShare": 0.25,
+    "ccfMethod": "target",
+    "ccfUpperStock": 250,
+    "ccfLowerStock": 150,
+    "ccfInterval": 20,
+    "ccfRemoval": 0.3,
+    "ccfGrowthFactor": 1.06,
+    "ccfFirstCutFraction": 0.6,
+    "ccfStructuralAge": 70,
+    "breedingGain": 0.2,
+    "intensiveGrowthBoost": 0.15,
+    "intensiveGrotShare": 0.65,
+    "grotShare": 0.3,
+    "retentionShare": 0,
+    "clearcutHumusLoss": 0.15,
+    "systemBoundary": "ecosystem",
+    "substitutionSet": "lowDecarb",
+    "customDfSawnwood": 0.9,
+    "customDfPaper": 0.1,
+    "customDfEnergy": 0.5,
+    "hwpHalfLifeSawnwood": 35,
+    "hwpHalfLifePaper": 2,
+    "productSawnFinal": 0.3,
+    "productPaperFinal": 0.4,
+    "productSawnCcf": 0.38,
+    "productPaperCcf": 0.32,
+    "productSawnThinning": 0.1,
+    "productPaperThinning": 0.6,
+    "structuralShareProject": 0,
+    "structuralShareReference": 0,
+    "structuralHalfLife": 100,
+    "includeStructural": true,
+    "referenceProtectedShare": 0.2,
+    "growthMultiplier": 1,
+    "soilRateMultiplier": 1,
+    "landFactorMultiplier": 1
+  },
+  "parameters": [
+    {
+      "distribution": "uniform",
+      "key": "growthMultiplier",
+      "low": 0.8,
+      "high": 1.2,
+      "basis": "Bedömt ±20 %; ingen generell empirisk felmarginal. Fältavvikelsen i Skyttorp kan vara större."
+    },
+    {
+      "distribution": "uniform",
+      "key": "breedingGain",
+      "low": 0,
+      "high": 0.25,
+      "basis": "Känslighetsfall för material och överlapp med historisk tillväxtbas."
+    },
+    {
+      "distribution": "uniform",
+      "key": "initialSoc0to50",
+      "low": 60,
+      "high": 100,
+      "basis": "Bedömt ±25 % på startlager; ersätt med lokala provdata."
+    },
+    {
+      "distribution": "uniform",
+      "key": "initialDom",
+      "low": 5,
+      "high": 15,
+      "basis": "Bedömt ±50 %; jämviktsinitialisering kan överstyra starttotalen."
+    },
+    {
+      "distribution": "uniform",
+      "key": "soilRateMultiplier",
+      "low": 0.7,
+      "high": 1.3,
+      "basis": "Bedömt ±30 % på nedbrytningshastigheter."
+    },
+    {
+      "distribution": "uniform",
+      "key": "landFactorMultiplier",
+      "low": 0,
+      "high": 2,
+      "basis": "Noll till dubbla övergångsschabloner. Ingen empirisk sannolikhetsfördelning."
+    },
+    {
+      "distribution": "uniform",
+      "key": "clearcutHumusLoss",
+      "low": 0,
+      "high": 0.3,
+      "basis": "Scenarier 0–30 % av humus, inte hela SOC. Litteraturen anger ingen universell andel."
+    },
+    {
+      "distribution": "uniform",
+      "key": "ccfGrowthFactor",
+      "low": 0.8,
+      "high": 1.2,
+      "basis": "Stressintervall för intern faktor, inte produktionskvoten CCF/RF."
+    }
+  ],
+  "rows": [
+    {
+      "year": 0,
+      "base": 0,
+      "netP05": 0,
+      "netP50": 0,
+      "netP95": 0,
+      "grossP05": 0,
+      "grossP50": 0,
+      "grossP95": 0
+    },
+    {
+      "year": 1,
+      "base": -0.7330419064042815,
+      "netP05": -0.7480653205478636,
+      "netP50": -0.7359540323527416,
+      "netP95": -0.7262672712350142,
+      "grossP05": 3.6817888575702087,
+      "grossP50": 4.54945805506209,
+      "grossP95": 5.5527714680625735
+    },
+    {
+      "year": 2,
+      "base": -0.9705189244307537,
+      "netP05": -1.0086121549142675,
+      "netP50": -0.9782009975179022,
+      "netP95": -0.9510895226643493,
+      "grossP05": 8.218538467758309,
+      "grossP50": 10.027024834926724,
+      "grossP95": 12.080141270058888
+    },
+    {
+      "year": 3,
+      "base": -0.5428660447589284,
+      "netP05": -0.6000987196888161,
+      "netP50": -0.5557158925675623,
+      "netP95": -0.513941054864136,
+      "grossP05": 12.64362586228835,
+      "grossP50": 15.414446462565488,
+      "grossP95": 18.529706765052236
+    },
+    {
+      "year": 4,
+      "base": 0.8096629439354027,
+      "netP05": 0.7335000385120669,
+      "netP50": 0.8243700086723937,
+      "netP95": 1.016569894759454,
+      "grossP05": 15.709169910244327,
+      "grossP50": 19.298662908889533,
+      "grossP95": 23.47593747230571
+    },
+    {
+      "year": 5,
+      "base": 1.641620002851056,
+      "netP05": 0.7630127389969275,
+      "netP50": 1.596980514877771,
+      "netP95": 1.7076662511110972,
+      "grossP05": 19.976173894302725,
+      "grossP50": 24.71212845401357,
+      "grossP95": 29.664934677781822
+    },
+    {
+      "year": 6,
+      "base": -0.49450425001949344,
+      "netP05": -1.1080026440657869,
+      "netP50": -0.5290285084932265,
+      "netP95": 0.41512879861337143,
+      "grossP05": 24.2672967155381,
+      "grossP50": 29.275479606553304,
+      "grossP95": 35.18626782225332
+    },
+    {
+      "year": 7,
+      "base": -0.9220626060940825,
+      "netP05": -1.2642696814930616,
+      "netP50": -0.9205934513818523,
+      "netP95": -0.39227933397327536,
+      "grossP05": 29.207818904358668,
+      "grossP50": 35.76849557030691,
+      "grossP95": 43.235791570140165
+    },
+    {
+      "year": 8,
+      "base": -0.5064448192943871,
+      "netP05": -1.3076371539154104,
+      "netP50": -0.6465246063493642,
+      "netP95": -0.2340672877539968,
+      "grossP05": 34.10566713843487,
+      "grossP50": 42.17574184025385,
+      "grossP95": 50.4370803166346
+    },
+    {
+      "year": 9,
+      "base": 2.385859376896974,
+      "netP05": 1.763429287030926,
+      "netP50": 2.4645012670072264,
+      "netP95": 2.919400249937003,
+      "grossP05": 35.45433957645608,
+      "grossP50": 44.48291117422663,
+      "grossP95": 53.7772334024682
+    },
+    {
+      "year": 10,
+      "base": 3.5664962983434614,
+      "netP05": 0.5001910798722566,
+      "netP50": 3.271445633474807,
+      "netP95": 3.9863371952770805,
+      "grossP05": 40.07835418777129,
+      "grossP50": 49.49340030469281,
+      "grossP95": 58.5062662867919
+    },
+    {
+      "year": 11,
+      "base": -0.624703287437588,
+      "netP05": -2.3346731708312185,
+      "netP50": -0.5223135322357232,
+      "netP95": 1.9693387612789763,
+      "grossP05": 43.817927060636826,
+      "grossP50": 53.211467000104605,
+      "grossP95": 64.09600198140512
+    },
+    {
+      "year": 12,
+      "base": -1.2607781933039064,
+      "netP05": -2.5983375393277273,
+      "netP50": -1.1723777284652308,
+      "netP95": 1.9522960219804422,
+      "grossP05": 49.60970864006977,
+      "grossP50": 59.52880461207346,
+      "grossP95": 72.63554992576466
+    },
+    {
+      "year": 13,
+      "base": -0.8694999492221029,
+      "netP05": -2.3694839876666594,
+      "netP50": -1.0197631937672516,
+      "netP95": 2.0142894717843944,
+      "grossP05": 53.87368676429644,
+      "grossP50": 65.86120544213614,
+      "grossP95": 80.66965894324946
+    },
+    {
+      "year": 14,
+      "base": 2.4425442656282046,
+      "netP05": 0.028494049636115903,
+      "netP50": 1.9408425084962033,
+      "netP95": 3.3299304314618348,
+      "grossP05": 54.80981373982163,
+      "grossP50": 68.63950458082525,
+      "grossP95": 83.00474003348201
+    },
+    {
+      "year": 15,
+      "base": 5.078138212371707,
+      "netP05": 1.0039561258428713,
+      "netP50": 3.9282319694993313,
+      "netP95": 5.692691179466102,
+      "grossP05": 57.436125535106065,
+      "grossP50": 71.97453863128617,
+      "grossP95": 86.51120276548005
+    },
+    {
+      "year": 16,
+      "base": 0.36535362730542903,
+      "netP05": -2.1488501084525256,
+      "netP50": 0.5950649276383994,
+      "netP95": 3.4000268779864626,
+      "grossP05": 60.97967234710422,
+      "grossP50": 75.6783049752357,
+      "grossP95": 91.96193973816045
+    },
+    {
+      "year": 17,
+      "base": 0.10080185422366601,
+      "netP05": -2.5069045562068575,
+      "netP50": -0.0589356312548593,
+      "netP95": 3.5002342772807182,
+      "grossP05": 67.154591309479,
+      "grossP50": 81.86588643232915,
+      "grossP95": 100.37570641865318
+    },
+    {
+      "year": 18,
+      "base": 0.32173381255099304,
+      "netP05": -3.36096985947204,
+      "netP50": -0.26619640131715033,
+      "netP95": 3.901726697471375,
+      "grossP05": 72.3972668250733,
+      "grossP50": 88.34440645283327,
+      "grossP95": 107.1520249141067
+    },
+    {
+      "year": 19,
+      "base": 3.5027939324656168,
+      "netP05": -0.4143433571383094,
+      "netP50": 2.6037426673691613,
+      "netP95": 6.356456073128976,
+      "grossP05": 73.17233377123343,
+      "grossP50": 90.82891834594611,
+      "grossP95": 109.19314097880289
+    },
+    {
+      "year": 20,
+      "base": 6.674640457263118,
+      "netP05": 1.2997809653259744,
+      "netP50": 5.433299325863217,
+      "netP95": 8.59406627098706,
+      "grossP05": 71.48628794600849,
+      "grossP50": 89.7271830372224,
+      "grossP95": 108.30353000936194
+    },
+    {
+      "year": 21,
+      "base": 6.047258603800789,
+      "netP05": 0.7817842972438266,
+      "netP50": 5.263298843538711,
+      "netP95": 8.615081607383473,
+      "grossP05": 77.01487435938819,
+      "grossP50": 96.11474857822505,
+      "grossP95": 115.60936801231207
+    },
+    {
+      "year": 22,
+      "base": 5.0497523143639285,
+      "netP05": 0.26303976883432745,
+      "netP50": 4.815404515939339,
+      "netP95": 8.763539016132658,
+      "grossP05": 82.73980320944867,
+      "grossP50": 101.89935221214773,
+      "grossP95": 123.73079768451002
+    },
+    {
+      "year": 23,
+      "base": 4.246648639032637,
+      "netP05": 0.23214418618723204,
+      "netP50": 4.800168281270875,
+      "netP95": 9.26205390497957,
+      "grossP05": 88.02706735523219,
+      "grossP50": 107.81895962294062,
+      "grossP95": 129.17431957746186
+    },
+    {
+      "year": 24,
+      "base": 7.3304459831342115,
+      "netP05": 1.9497702743354162,
+      "netP50": 7.192392940840179,
+      "netP95": 11.858498120916604,
+      "grossP05": 89.68170178946403,
+      "grossP50": 108.99302948867937,
+      "grossP95": 130.87205417665567
+    },
+    {
+      "year": 25,
+      "base": 10.36250006916462,
+      "netP05": 4.1103879031958,
+      "netP50": 9.627045641209813,
+      "netP95": 15.777077635811752,
+      "grossP05": 87.81958257667458,
+      "grossP50": 107.66835767158514,
+      "grossP95": 129.068105332975
+    },
+    {
+      "year": 26,
+      "base": 10.861376254148988,
+      "netP05": 3.3203203651828304,
+      "netP50": 9.23932483537196,
+      "netP95": 15.207453866020519,
+      "grossP05": 92.35672743407088,
+      "grossP50": 113.16457544007459,
+      "grossP95": 136.52618205422365
+    },
+    {
+      "year": 27,
+      "base": 9.447345796657041,
+      "netP05": 2.346986761201106,
+      "netP50": 8.769257466919058,
+      "netP95": 14.234211524208092,
+      "grossP05": 97.01925261265472,
+      "grossP50": 118.95027000821557,
+      "grossP95": 142.60464134343647
+    },
+    {
+      "year": 28,
+      "base": 7.33357029781708,
+      "netP05": 1.7245557257403163,
+      "netP50": 8.86372717665984,
+      "netP95": 14.338775536171802,
+      "grossP05": 100.81216683807526,
+      "grossP50": 124.11272118555254,
+      "grossP95": 148.7483713707812
+    },
+    {
+      "year": 29,
+      "base": 11.357691883825623,
+      "netP05": 4.907992145737798,
+      "netP50": 12.323449941835026,
+      "netP95": 17.646409291668274,
+      "grossP05": 100.80686044283772,
+      "grossP50": 123.18703634980199,
+      "grossP95": 148.203469821197
+    },
+    {
+      "year": 30,
+      "base": 14.59156151473068,
+      "netP05": 7.209260751812323,
+      "netP50": 14.142664907523846,
+      "netP95": 21.320709200961165,
+      "grossP05": 99.93156776002753,
+      "grossP50": 121.11701654028593,
+      "grossP95": 145.76905264192865
+    },
+    {
+      "year": 31,
+      "base": 15.11872407637182,
+      "netP05": 5.712727870509314,
+      "netP50": 13.829894299999765,
+      "netP95": 21.27726632989028,
+      "grossP05": 104.03398484368208,
+      "grossP50": 125.41634062526339,
+      "grossP95": 151.5076447175299
+    },
+    {
+      "year": 32,
+      "base": 13.721979041368067,
+      "netP05": 5.1473834258028095,
+      "netP50": 13.064831162428817,
+      "netP95": 20.369968896712017,
+      "grossP05": 107.29730280482372,
+      "grossP50": 130.67506933761055,
+      "grossP95": 157.12531608298917
+    },
+    {
+      "year": 33,
+      "base": 11.124330925013945,
+      "netP05": 4.311312488474333,
+      "netP50": 12.793556083293101,
+      "netP95": 20.189706945724588,
+      "grossP05": 111.18138836219532,
+      "grossP50": 134.9224616196604,
+      "grossP95": 162.0037211884909
+    },
+    {
+      "year": 34,
+      "base": 15.260671467321078,
+      "netP05": 6.830231482703375,
+      "netP50": 15.645806576879346,
+      "netP95": 22.474429922554343,
+      "grossP05": 110.06154468352484,
+      "grossP50": 134.4646550292585,
+      "grossP95": 161.4604960021694
+    },
+    {
+      "year": 35,
+      "base": 18.334478080916625,
+      "netP05": 8.747480456521616,
+      "netP50": 17.360592660271557,
+      "netP95": 26.025981613918056,
+      "grossP05": 108.0132431499848,
+      "grossP50": 131.02747735516584,
+      "grossP95": 158.73343553292017
+    },
+    {
+      "year": 36,
+      "base": 17.253361146152816,
+      "netP05": 7.41134399255723,
+      "netP50": 16.61972069044746,
+      "netP95": 26.004948998927805,
+      "grossP05": 112.1706227084762,
+      "grossP50": 135.8165297500215,
+      "grossP95": 163.30768222120741
+    },
+    {
+      "year": 37,
+      "base": 17.592415407261548,
+      "netP05": 6.198382932678321,
+      "netP50": 15.792221548882825,
+      "netP95": 25.580320034303007,
+      "grossP05": 115.9781027974524,
+      "grossP50": 140.10675856409415,
+      "grossP95": 168.11014117255792
+    },
+    {
+      "year": 38,
+      "base": 14.804864615975703,
+      "netP05": 5.072363151105018,
+      "netP50": 15.290678285930165,
+      "netP95": 24.132299961982195,
+      "grossP05": 119.31557415525384,
+      "grossP50": 144.16959324758957,
+      "grossP95": 172.4913808564818
+    },
+    {
+      "year": 39,
+      "base": 18.897150546948552,
+      "netP05": 7.9167004576015305,
+      "netP50": 18.072569194708596,
+      "netP95": 26.912451015883498,
+      "grossP05": 117.26057927886973,
+      "grossP50": 143.5879408145982,
+      "grossP95": 171.80186685051163
+    },
+    {
+      "year": 40,
+      "base": 22.058800314089797,
+      "netP05": 11.150530360921929,
+      "netP50": 21.294615132217135,
+      "netP95": 31.30490854758804,
+      "grossP05": 113.8543499133628,
+      "grossP50": 138.0068287472236,
+      "grossP95": 165.57958853113666
+    },
+    {
+      "year": 41,
+      "base": 20.525848245149934,
+      "netP05": 9.668202233445076,
+      "netP50": 20.3246425019152,
+      "netP95": 31.366819234556758,
+      "grossP05": 117.44495917707023,
+      "grossP50": 141.82915083133025,
+      "grossP95": 169.99454433314156
+    },
+    {
+      "year": 42,
+      "base": 20.78651414280936,
+      "netP05": 8.51148158133806,
+      "netP50": 19.28340979514677,
+      "netP95": 31.169079176470778,
+      "grossP05": 120.9958262372516,
+      "grossP50": 146.0637128969064,
+      "grossP95": 174.05356432004928
+    },
+    {
+      "year": 43,
+      "base": 18.13814592696565,
+      "netP05": 7.097028713127019,
+      "netP50": 18.576940898264287,
+      "netP95": 29.933029364392237,
+      "grossP05": 124.47728037079342,
+      "grossP50": 150.13788202861784,
+      "grossP95": 179.12588576933825
+    },
+    {
+      "year": 44,
+      "base": 22.17706095581989,
+      "netP05": 10.158906944297934,
+      "netP50": 21.115387980925266,
+      "netP95": 32.26739230588519,
+      "grossP05": 123.36162920709404,
+      "grossP50": 148.84672474759185,
+      "grossP95": 177.6849590169884
+    },
+    {
+      "year": 45,
+      "base": 24.032746193054777,
+      "netP05": 13.2263477272494,
+      "netP50": 24.83832191721817,
+      "netP95": 36.10481714953957,
+      "grossP05": 118.49265854411615,
+      "grossP50": 142.7325107852693,
+      "grossP95": 170.45130537340475
+    },
+    {
+      "year": 46,
+      "base": 22.480876521284962,
+      "netP05": 11.442288246051842,
+      "netP50": 23.405179939952934,
+      "netP95": 35.75634828790744,
+      "grossP05": 121.6164096735489,
+      "grossP50": 146.18692508072752,
+      "grossP95": 174.03861321180344
+    },
+    {
+      "year": 47,
+      "base": 22.599723070560607,
+      "netP05": 10.313060968735485,
+      "netP50": 22.033747916349306,
+      "netP95": 35.039928995772684,
+      "grossP05": 124.78895410625974,
+      "grossP50": 150.27163783333538,
+      "grossP95": 179.17256036037472
+    },
+    {
+      "year": 48,
+      "base": 21.216907346156535,
+      "netP05": 8.471852278602174,
+      "netP50": 21.15146052317342,
+      "netP95": 34.39557413377773,
+      "grossP05": 127.79239338798001,
+      "grossP50": 154.29226903925326,
+      "grossP95": 182.90915077750176
+    },
+    {
+      "year": 49,
+      "base": 25.22902463652406,
+      "netP05": 12.096487516891937,
+      "netP50": 24.369039645258027,
+      "netP95": 36.218562139733834,
+      "grossP05": 125.66236726139186,
+      "grossP50": 151.49528408383185,
+      "grossP95": 180.9761123848734
+    },
+    {
+      "year": 50,
+      "base": 27.91183099106655,
+      "netP05": 16.584288913721142,
+      "netP50": 29.014454502239673,
+      "netP95": 40.28654202292861,
+      "grossP05": 121.66726311172233,
+      "grossP50": 147.2269026718034,
+      "grossP95": 175.1446547762511
+    },
+    {
+      "year": 51,
+      "base": 26.97769986500153,
+      "netP05": 14.984993973306146,
+      "netP50": 27.83190462055485,
+      "netP95": 39.197660005409546,
+      "grossP05": 124.71762487344913,
+      "grossP50": 151.1115393348444,
+      "grossP95": 179.06718899479296
+    },
+    {
+      "year": 52,
+      "base": 25.495407691274785,
+      "netP05": 12.566288638568489,
+      "netP50": 26.041303303596152,
+      "netP95": 38.163083473723475,
+      "grossP05": 127.46754153157488,
+      "grossP50": 154.87207976685323,
+      "grossP95": 184.39535614395774
+    },
+    {
+      "year": 53,
+      "base": 25.72440456332443,
+      "netP05": 11.496663665091456,
+      "netP50": 25.266473259966318,
+      "netP95": 37.80839051285994,
+      "grossP05": 130.64625789509685,
+      "grossP50": 158.4201145300264,
+      "grossP95": 188.0244485855089
+    },
+    {
+      "year": 54,
+      "base": 28.726725769184117,
+      "netP05": 14.820423664071791,
+      "netP50": 28.590053347584977,
+      "netP95": 40.618393342795834,
+      "grossP05": 128.9710420898171,
+      "grossP50": 156.474327892521,
+      "grossP95": 185.69979511436802
+    },
+    {
+      "year": 55,
+      "base": 32.32975658858177,
+      "netP05": 19.251839450542718,
+      "netP50": 33.217568460731876,
+      "netP95": 44.79350898783132,
+      "grossP05": 125.5650269648869,
+      "grossP50": 152.19100526673603,
+      "grossP95": 179.69141600895372
+    },
+    {
+      "year": 56,
+      "base": 31.41328001669916,
+      "netP05": 17.555569201299,
+      "netP50": 31.767214003506627,
+      "netP95": 44.03436432572026,
+      "grossP05": 127.89003392252386,
+      "grossP50": 155.64343590780328,
+      "grossP95": 183.87896877508004
+    },
+    {
+      "year": 57,
+      "base": 28.416966542251977,
+      "netP05": 15.245183106952775,
+      "netP50": 30.349353316002606,
+      "netP95": 42.726047974659586,
+      "grossP05": 131.4733890756965,
+      "grossP50": 159.1638338514348,
+      "grossP95": 188.31802081391024
+    },
+    {
+      "year": 58,
+      "base": 28.337131974182775,
+      "netP05": 13.855966155577125,
+      "netP50": 28.92217701395012,
+      "netP95": 42.04242549051444,
+      "grossP05": 133.70342710833515,
+      "grossP50": 162.12871543133807,
+      "grossP95": 191.38698707605295
+    },
+    {
+      "year": 59,
+      "base": 30.668885346053287,
+      "netP05": 17.491039537807765,
+      "netP50": 31.84872145909893,
+      "netP95": 45.16514451823972,
+      "grossP05": 132.24489660205313,
+      "grossP50": 160.25494366263365,
+      "grossP95": 189.31086955273318
+    },
+    {
+      "year": 60,
+      "base": 35.58409219242401,
+      "netP05": 21.904916660103208,
+      "netP50": 36.580311098587856,
+      "netP95": 49.44129394682868,
+      "grossP05": 127.98186471102858,
+      "grossP50": 154.95601860052975,
+      "grossP95": 184.01219254973677
+    },
+    {
+      "year": 61,
+      "base": 34.84525774020534,
+      "netP05": 20.751983999430536,
+      "netP50": 35.58848646997676,
+      "netP95": 49.1071308226027,
+      "grossP05": 130.20239411788742,
+      "grossP50": 158.0500843362415,
+      "grossP95": 187.6350398357057
+    },
+    {
+      "year": 62,
+      "base": 30.73467947699523,
+      "netP05": 18.12665254285405,
+      "netP50": 33.314468233805826,
+      "netP95": 48.09829782162333,
+      "grossP05": 134.05793268233523,
+      "grossP50": 161.47679985508972,
+      "grossP95": 190.67884666870762
+    },
+    {
+      "year": 63,
+      "base": 30.315232362957182,
+      "netP05": 17.40240339673542,
+      "netP50": 32.73956671257828,
+      "netP95": 47.083216991155766,
+      "grossP05": 136.63147970165858,
+      "grossP50": 165.47917857659053,
+      "grossP95": 194.74124935010616
+    },
+    {
+      "year": 64,
+      "base": 32.490821393034686,
+      "netP05": 20.45945206170722,
+      "netP50": 35.50504080061529,
+      "netP95": 49.65365876042958,
+      "grossP05": 134.653564979132,
+      "grossP50": 163.7567409136671,
+      "grossP95": 193.06696954105206
+    },
+    {
+      "year": 65,
+      "base": 38.15038491889104,
+      "netP05": 24.981905837642902,
+      "netP50": 40.43886082417455,
+      "netP95": 53.64665758362796,
+      "grossP05": 131.11173559853722,
+      "grossP50": 157.40773299835925,
+      "grossP95": 188.70441912029497
+    },
+    {
+      "year": 66,
+      "base": 38.92347073906325,
+      "netP05": 23.5572456374546,
+      "netP50": 39.33617739622015,
+      "netP95": 53.27030503156648,
+      "grossP05": 133.03378324262002,
+      "grossP50": 160.24524678100906,
+      "grossP95": 190.3645120928676
+    },
+    {
+      "year": 67,
+      "base": 34.60953706248763,
+      "netP05": 21.73312779540899,
+      "netP50": 38.05607713967676,
+      "netP95": 52.14082309258302,
+      "grossP05": 136.02326971527935,
+      "grossP50": 163.6863779339162,
+      "grossP95": 194.6023160332671
+    },
+    {
+      "year": 68,
+      "base": 33.54917913147648,
+      "netP05": 20.558963031777793,
+      "netP50": 36.809176177721596,
+      "netP95": 51.339126446035,
+      "grossP05": 138.541196606651,
+      "grossP50": 167.7782807771419,
+      "grossP95": 198.41737124079648
+    },
+    {
+      "year": 69,
+      "base": 34.262809151562465,
+      "netP05": 20.51861940431693,
+      "netP50": 36.876267264149234,
+      "netP95": 51.091911398618464,
+      "grossP05": 140.39458634595383,
+      "grossP50": 170.40004926011272,
+      "grossP95": 200.75292583658407
+    },
+    {
+      "year": 70,
+      "base": 38.583800207053606,
+      "netP05": 24.95354101422197,
+      "netP50": 41.002544781943996,
+      "netP95": 54.556935799070914,
+      "grossP05": 135.76971764826885,
+      "grossP50": 164.72247773057552,
+      "grossP95": 195.9648588250522
+    },
+    {
+      "year": 71,
+      "base": 39.06001448436059,
+      "netP05": 22.781865337410174,
+      "netP50": 40.28979524565355,
+      "netP95": 53.7497927239434,
+      "grossP05": 138.85969238554978,
+      "grossP50": 167.77212159625836,
+      "grossP95": 198.52148648390664
+    },
+    {
+      "year": 72,
+      "base": 35.34262157643161,
+      "netP05": 21.23182564681843,
+      "netP50": 38.564281341682644,
+      "netP95": 52.71581068472557,
+      "grossP05": 141.40653796987928,
+      "grossP50": 171.40586711425283,
+      "grossP95": 202.94962185678898
+    },
+    {
+      "year": 73,
+      "base": 33.873568823858136,
+      "netP05": 19.647249302216544,
+      "netP50": 37.467475437675986,
+      "netP95": 51.54492839583811,
+      "grossP05": 144.34006160578946,
+      "grossP50": 175.83891373539254,
+      "grossP95": 207.39202947791097
+    },
+    {
+      "year": 74,
+      "base": 35.16826948278249,
+      "netP05": 21.000678608843756,
+      "netP50": 38.67780533858501,
+      "netP95": 52.86092397360096,
+      "grossP05": 143.5432495095691,
+      "grossP50": 174.71840111744325,
+      "grossP95": 207.45065625988119
+    },
+    {
+      "year": 75,
+      "base": 38.65824905326622,
+      "netP05": 25.8484287269895,
+      "netP50": 43.16110175681724,
+      "netP95": 57.270850188941054,
+      "grossP05": 140.6034522888216,
+      "grossP50": 170.30256999830848,
+      "grossP95": 201.18304439777748
+    }
+  ],
+  "summary": {
+    "year": 75,
+    "base": 38.65824905326622,
+    "netP05": 25.8484287269895,
+    "netP50": 43.16110175681724,
+    "netP95": 57.270850188941054,
+    "grossP05": 140.6034522888216,
+    "grossP50": 170.30256999830848,
+    "grossP95": 201.18304439777748
+  },
+  "sensitivity": [
+    {
+      "parameter": "growthMultiplier",
+      "low": 51.39372161530796,
+      "high": 26.54921598867484,
+      "spread": 24.844505626633122
+    },
+    {
+      "parameter": "breedingGain",
+      "low": 50.90971752871745,
+      "high": 35.61899979175124,
+      "spread": 15.290717736966208
+    },
+    {
+      "parameter": "clearcutHumusLoss",
+      "low": 31.18164792419484,
+      "high": 44.98373873058212,
+      "spread": 13.802090806387277
+    },
+    {
+      "parameter": "ccfGrowthFactor",
+      "low": 31.34732358629723,
+      "high": 43.59467439715196,
+      "spread": 12.247350810854734
+    },
+    {
+      "parameter": "soilRateMultiplier",
+      "low": 43.007476524053175,
+      "high": 35.84346203595125,
+      "spread": 7.164014488101927
+    },
+    {
+      "parameter": "initialDom",
+      "low": 38.64316662609231,
+      "high": 38.6733314804397,
+      "spread": 0.030164854347390246
+    },
+    {
+      "parameter": "initialSoc0to50",
+      "low": 38.65824905326632,
+      "high": 38.65824905326611,
+      "spread": 2.0605739337042905e-13
+    },
+    {
+      "parameter": "landFactorMultiplier",
+      "low": 38.65824905326622,
+      "high": 38.65824905326622,
+      "spread": 0
+    }
+  ],
+  "substitutionCases": [],
+  "draws": [
+    {
+      "index": 0,
+      "parameters": {
+        "growthMultiplier": 0.9965117898856988,
+        "breedingGain": 0.24487332904209325,
+        "initialSoc0to50": 83.95732714430778,
+        "initialDom": 14.152086719104773,
+        "soilRateMultiplier": 0.8841650915641367,
+        "landFactorMultiplier": 1.6128483913544187,
+        "clearcutHumusLoss": 0.27782944970422246,
+        "ccfGrowthFactor": 1.1741298477751116
+      },
+      "net": 48.72420065636585,
+      "gross": 178.20714403190505
+    },
+    {
+      "index": 1,
+      "parameters": {
+        "growthMultiplier": 1.029826394507836,
+        "breedingGain": 0.05487063720556762,
+        "initialSoc0to50": 89.59973523516965,
+        "initialDom": 11.725261340588986,
+        "soilRateMultiplier": 1.2727381602326204,
+        "landFactorMultiplier": 0.29302990285395936,
+        "clearcutHumusLoss": 0.09088716655942335,
+        "ccfGrowthFactor": 0.8626759920953191
+      },
+      "net": 37.21972135269817,
+      "gross": 164.8690299290433
+    },
+    {
+      "index": 2,
+      "parameters": {
+        "growthMultiplier": 0.858175759252481,
+        "breedingGain": 0.12188495263171717,
+        "initialSoc0to50": 89.71395192624186,
+        "initialDom": 9.230510567358579,
+        "soilRateMultiplier": 1.1864522202889929,
+        "landFactorMultiplier": 1.0617156409934978,
+        "clearcutHumusLoss": 0.126255625158592,
+        "ccfGrowthFactor": 1.0937310065142811
+      },
+      "net": 51.026992672780636,
+      "gross": 145.66168012203892
+    },
+    {
+      "index": 3,
+      "parameters": {
+        "growthMultiplier": 0.8139313568393846,
+        "breedingGain": 0.09496833702587537,
+        "initialSoc0to50": 98.69290483675286,
+        "initialDom": 5.0526019668814115,
+        "soilRateMultiplier": 0.9677035599475857,
+        "landFactorMultiplier": 0.5364990925372695,
+        "clearcutHumusLoss": 0.09617734140874745,
+        "ccfGrowthFactor": 1.1665811043098073
+      },
+      "net": 54.659379593790824,
+      "gross": 143.16007447874298
+    },
+    {
+      "index": 4,
+      "parameters": {
+        "growthMultiplier": 1.111995411209864,
+        "breedingGain": 0.1898002820014426,
+        "initialSoc0to50": 94.16292629237432,
+        "initialDom": 9.742678169050123,
+        "soilRateMultiplier": 1.0983218677325568,
+        "landFactorMultiplier": 0.06863864587103308,
+        "clearcutHumusLoss": 0.1452501528495304,
+        "ccfGrowthFactor": 0.8771071640014271
+      },
+      "net": 26.64601728752075,
+      "gross": 182.3800182461963
+    },
+    {
+      "index": 5,
+      "parameters": {
+        "growthMultiplier": 1.0856578855356929,
+        "breedingGain": 0.0410409405064911,
+        "initialSoc0to50": 76.45910317314701,
+        "initialDom": 7.32988541274608,
+        "soilRateMultiplier": 0.9760149121708309,
+        "landFactorMultiplier": 1.6549469030906039,
+        "clearcutHumusLoss": 0.1724436154988325,
+        "ccfGrowthFactor": 0.9730991813066794
+      },
+      "net": 42.37995036318492,
+      "gross": 182.72195908198984
+    },
+    {
+      "index": 6,
+      "parameters": {
+        "growthMultiplier": 1.0128542218571965,
+        "breedingGain": 0.05329098556808276,
+        "initialSoc0to50": 63.91697266131814,
+        "initialDom": 13.275901150336722,
+        "soilRateMultiplier": 0.7978475471280034,
+        "landFactorMultiplier": 1.5956870365716895,
+        "clearcutHumusLoss": 0.26203028219315455,
+        "ccfGrowthFactor": 1.0760735123083578
+      },
+      "net": 55.537904005879895,
+      "gross": 180.04458291602927
+    },
+    {
+      "index": 7,
+      "parameters": {
+        "growthMultiplier": 1.187928544791066,
+        "breedingGain": 0.19109574099206839,
+        "initialSoc0to50": 92.86369948211359,
+        "initialDom": 9.955141202381128,
+        "soilRateMultiplier": 1.2941414853281459,
+        "landFactorMultiplier": 0.48827177776547614,
+        "clearcutHumusLoss": 0.28500801087675426,
+        "ccfGrowthFactor": 0.8656922419933836
+      },
+      "net": 24.46159436975434,
+      "gross": 192.31133274975116
+    },
+    {
+      "index": 8,
+      "parameters": {
+        "growthMultiplier": 0.9522681058893795,
+        "breedingGain": 0.029382338922005147,
+        "initialSoc0to50": 62.66269570129225,
+        "initialDom": 8.833099182129445,
+        "soilRateMultiplier": 1.1983635822612997,
+        "landFactorMultiplier": 0.09586589227728837,
+        "clearcutHumusLoss": 0.18471265465932446,
+        "ccfGrowthFactor": 0.8199834832743363
+      },
+      "net": 45.16529440652113,
+      "gross": 152.74789807766183
+    },
+    {
+      "index": 9,
+      "parameters": {
+        "growthMultiplier": 0.8221650367511757,
+        "breedingGain": 0.1940264643417322,
+        "initialSoc0to50": 85.73003606532438,
+        "initialDom": 10.046909961065467,
+        "soilRateMultiplier": 1.1746848665077778,
+        "landFactorMultiplier": 0.7492317379146698,
+        "clearcutHumusLoss": 0.18801005075329158,
+        "ccfGrowthFactor": 1.0187858492110535
+      },
+      "net": 48.25702985213735,
+      "gross": 137.23154345331818
+    },
+    {
+      "index": 10,
+      "parameters": {
+        "growthMultiplier": 1.0215847324110654,
+        "breedingGain": 0.15647154891212267,
+        "initialSoc0to50": 65.82766973453545,
+        "initialDom": 5.959957415325334,
+        "soilRateMultiplier": 0.7830849355170357,
+        "landFactorMultiplier": 0.8547479817461863,
+        "clearcutHumusLoss": 0.08908339246499963,
+        "ccfGrowthFactor": 0.8614609694821411
+      },
+      "net": 33.633177002472465,
+      "gross": 175.40638207395293
+    },
+    {
+      "index": 11,
+      "parameters": {
+        "growthMultiplier": 0.9594938009893668,
+        "breedingGain": 0.08058404236453498,
+        "initialSoc0to50": 87.59425672553334,
+        "initialDom": 7.38841331212825,
+        "soilRateMultiplier": 0.7896439769599964,
+        "landFactorMultiplier": 0.4561418530101946,
+        "clearcutHumusLoss": 0.09810931591873669,
+        "ccfGrowthFactor": 1.1107235003320965
+      },
+      "net": 50.952694090404705,
+      "gross": 174.49238137624687
+    },
+    {
+      "index": 12,
+      "parameters": {
+        "growthMultiplier": 0.8719626163187059,
+        "breedingGain": 0.06986484966887474,
+        "initialSoc0to50": 91.64739420932165,
+        "initialDom": 12.67432173830457,
+        "soilRateMultiplier": 1.0808297505787778,
+        "landFactorMultiplier": 0.9117731314327102,
+        "clearcutHumusLoss": 0.11728080984294137,
+        "ccfGrowthFactor": 1.0446905627883099
+      },
+      "net": 51.759451037354786,
+      "gross": 148.08398025601167
+    },
+    {
+      "index": 13,
+      "parameters": {
+        "growthMultiplier": 1.1961863380518478,
+        "breedingGain": 0.18553646045529604,
+        "initialSoc0to50": 77.26915494014975,
+        "initialDom": 11.317601839145937,
+        "soilRateMultiplier": 1.1592488603140736,
+        "landFactorMultiplier": 1.2457721605205734,
+        "clearcutHumusLoss": 0.23774082096297205,
+        "ccfGrowthFactor": 1.1221515919969534
+      },
+      "net": 33.688700486263606,
+      "gross": 204.4227551339924
+    },
+    {
+      "index": 14,
+      "parameters": {
+        "growthMultiplier": 1.1669949087772693,
+        "breedingGain": 0.13236704651262698,
+        "initialSoc0to50": 64.81031112674827,
+        "initialDom": 5.337892699972144,
+        "soilRateMultiplier": 1.115692660658351,
+        "landFactorMultiplier": 0.610190274192064,
+        "clearcutHumusLoss": 0.05197248800277521,
+        "ccfGrowthFactor": 1.135244673556008
+      },
+      "net": 31.193732662657528,
+      "gross": 198.54502037632784
+    },
+    {
+      "index": 15,
+      "parameters": {
+        "growthMultiplier": 1.0387513665446022,
+        "breedingGain": 0.10111051278477134,
+        "initialSoc0to50": 66.60789711175312,
+        "initialDom": 7.437303864971909,
+        "soilRateMultiplier": 0.7882768648722048,
+        "landFactorMultiplier": 1.9388649320972036,
+        "clearcutHumusLoss": 0.20982459017041036,
+        "ccfGrowthFactor": 1.1084911924750487
+      },
+      "net": 51.7764231027319,
+      "gross": 187.17241550737288
+    },
+    {
+      "index": 16,
+      "parameters": {
+        "growthMultiplier": 1.1319444852379092,
+        "breedingGain": 0.18647893533011484,
+        "initialSoc0to50": 92.34261144531047,
+        "initialDom": 7.568353716724232,
+        "soilRateMultiplier": 1.2599202961422633,
+        "landFactorMultiplier": 0.6224789927618986,
+        "clearcutHumusLoss": 0.27533495783973194,
+        "ccfGrowthFactor": 0.891193707488128
+      },
+      "net": 29.612166761222433,
+      "gross": 184.87890990237798
+    },
+    {
+      "index": 17,
+      "parameters": {
+        "growthMultiplier": 0.8747065980864136,
+        "breedingGain": 0.16862115673939115,
+        "initialSoc0to50": 72.12303341293591,
+        "initialDom": 12.639884845812048,
+        "soilRateMultiplier": 0.805605260732591,
+        "landFactorMultiplier": 0.3781852509928285,
+        "clearcutHumusLoss": 0.06374090143799549,
+        "ccfGrowthFactor": 1.0827024377533234
+      },
+      "net": 47.13700320193906,
+      "gross": 157.45891015822775
+    },
+    {
+      "index": 18,
+      "parameters": {
+        "growthMultiplier": 0.8974509083545854,
+        "breedingGain": 0.23501370103053887,
+        "initialSoc0to50": 77.54484063487325,
+        "initialDom": 5.722434244935357,
+        "soilRateMultiplier": 0.8599032346030071,
+        "landFactorMultiplier": 1.3727970552517945,
+        "clearcutHumusLoss": 0.02626552229112349,
+        "ccfGrowthFactor": 0.8701235823540628
+      },
+      "net": 33.15531747635666,
+      "gross": 153.24896741954166
+    },
+    {
+      "index": 19,
+      "parameters": {
+        "growthMultiplier": 1.0283203989878529,
+        "breedingGain": 0.11132435428339704,
+        "initialSoc0to50": 89.88953552219755,
+        "initialDom": 6.743576230019244,
+        "soilRateMultiplier": 1.2692317361377718,
+        "landFactorMultiplier": 0.0763399796687736,
+        "clearcutHumusLoss": 0.2260791919850817,
+        "ccfGrowthFactor": 1.1560298714633972
+      },
+      "net": 47.27282328825103,
+      "gross": 175.1420923343271
+    },
+    {
+      "index": 20,
+      "parameters": {
+        "growthMultiplier": 1.0795663361051993,
+        "breedingGain": 0.14790059967731395,
+        "initialSoc0to50": 82.17805674776173,
+        "initialDom": 9.285227632090027,
+        "soilRateMultiplier": 0.8972372456217272,
+        "landFactorMultiplier": 0.15926137491624104,
+        "clearcutHumusLoss": 0.27115874543342217,
+        "ccfGrowthFactor": 0.9784190335223684
+      },
+      "net": 41.42730495278546,
+      "gross": 184.02296291583585
+    },
+    {
+      "index": 21,
+      "parameters": {
+        "growthMultiplier": 0.967388662535086,
+        "breedingGain": 0.22088764527188687,
+        "initialSoc0to50": 86.3765040855651,
+        "initialDom": 11.466380201300126,
+        "soilRateMultiplier": 0.7222993315624989,
+        "landFactorMultiplier": 0.0025640402218414238,
+        "clearcutHumusLoss": 0.24915162151928597,
+        "ccfGrowthFactor": 1.1820139966497663
+      },
+      "net": 52.757506438210854,
+      "gross": 177.15787929229577
+    },
+    {
+      "index": 22,
+      "parameters": {
+        "growthMultiplier": 1.008059447704727,
+        "breedingGain": 0.057850654604635565,
+        "initialSoc0to50": 95.81825950994244,
+        "initialDom": 6.054107189202114,
+        "soilRateMultiplier": 1.1851292512252258,
+        "landFactorMultiplier": 1.6938535334684275,
+        "clearcutHumusLoss": 0.06185755396791137,
+        "ccfGrowthFactor": 1.0215826009396551
+      },
+      "net": 41.32334400754318,
+      "gross": 166.90931325478823
+    },
+    {
+      "index": 23,
+      "parameters": {
+        "growthMultiplier": 0.9720362153588212,
+        "breedingGain": 0.11183521035718513,
+        "initialSoc0to50": 93.72627228411147,
+        "initialDom": 6.405982563301222,
+        "soilRateMultiplier": 0.9427030747356184,
+        "landFactorMultiplier": 0.5914105379197281,
+        "clearcutHumusLoss": 0.25824588814057275,
+        "ccfGrowthFactor": 1.1367207708593923
+      },
+      "net": 54.99880101971584,
+      "gross": 172.57005339963035
+    },
+    {
+      "index": 24,
+      "parameters": {
+        "growthMultiplier": 1.1951459219038951,
+        "breedingGain": 0.03974336059900452,
+        "initialSoc0to50": 93.98869393440691,
+        "initialDom": 5.4972688959696825,
+        "soilRateMultiplier": 0.718747666996569,
+        "landFactorMultiplier": 0.2971293907630752,
+        "clearcutHumusLoss": 0.15978639768172798,
+        "ccfGrowthFactor": 0.8270921196279233
+      },
+      "net": 35.17718996429562,
+      "gross": 204.91558685175147
+    },
+    {
+      "index": 25,
+      "parameters": {
+        "growthMultiplier": 0.833032639454541,
+        "breedingGain": 0.0072509694498421595,
+        "initialSoc0to50": 62.46631458285265,
+        "initialDom": 14.623014098051499,
+        "soilRateMultiplier": 0.846233133349233,
+        "landFactorMultiplier": 0.23371364554259344,
+        "clearcutHumusLoss": 0.26618755771678476,
+        "ccfGrowthFactor": 0.9216130319771765
+      },
+      "net": 61.79732541132627,
+      "gross": 145.66400720216924
+    },
+    {
+      "index": 26,
+      "parameters": {
+        "growthMultiplier": 0.969497105694245,
+        "breedingGain": 0.16741057727358566,
+        "initialSoc0to50": 95.49780306984758,
+        "initialDom": 9.638154158365069,
+        "soilRateMultiplier": 1.004928462643511,
+        "landFactorMultiplier": 1.5432065674685873,
+        "clearcutHumusLoss": 0.20017853745439423,
+        "ccfGrowthFactor": 1.1173088406198075
+      },
+      "net": 48.23612239982916,
+      "gross": 169.70008279089694
+    },
+    {
+      "index": 27,
+      "parameters": {
+        "growthMultiplier": 0.8777589312798227,
+        "breedingGain": 0.2013386057653861,
+        "initialSoc0to50": 79.11856342314422,
+        "initialDom": 14.973014543293175,
+        "soilRateMultiplier": 0.8743137419813138,
+        "landFactorMultiplier": 1.20625318934799,
+        "clearcutHumusLoss": 0.18377802975464874,
+        "ccfGrowthFactor": 0.9059220786504739
+      },
+      "net": 45.72286266536259,
+      "gross": 150.56203654436865
+    },
+    {
+      "index": 28,
+      "parameters": {
+        "growthMultiplier": 1.0272411012821976,
+        "breedingGain": 0.17646164700158806,
+        "initialSoc0to50": 63.432111666006676,
+        "initialDom": 8.135653548770279,
+        "soilRateMultiplier": 0.9925376200786559,
+        "landFactorMultiplier": 0.17247260069052572,
+        "clearcutHumusLoss": 0.028191633773894862,
+        "ccfGrowthFactor": 0.9492672039155877
+      },
+      "net": 30.205193386451658,
+      "gross": 172.6261601765927
+    },
+    {
+      "index": 29,
+      "parameters": {
+        "growthMultiplier": 1.1038543599766855,
+        "breedingGain": 0.020079233475598812,
+        "initialSoc0to50": 78.56263189878518,
+        "initialDom": 14.573510448180969,
+        "soilRateMultiplier": 1.0777991306084005,
+        "landFactorMultiplier": 0.6835526155609841,
+        "clearcutHumusLoss": 0.010330428268298419,
+        "ccfGrowthFactor": 1.1052667730971735
+      },
+      "net": 40.63529389691659,
+      "gross": 187.65401605059822
+    },
+    {
+      "index": 30,
+      "parameters": {
+        "growthMultiplier": 0.911511523588706,
+        "breedingGain": 0.14491428583505694,
+        "initialSoc0to50": 85.8780333624236,
+        "initialDom": 13.454968554287916,
+        "soilRateMultiplier": 1.2761240970810832,
+        "landFactorMultiplier": 1.4815472921873152,
+        "clearcutHumusLoss": 0.2775529276034831,
+        "ccfGrowthFactor": 0.9965224794712413
+      },
+      "net": 48.000052355810396,
+      "gross": 150.91413555115403
+    },
+    {
+      "index": 31,
+      "parameters": {
+        "growthMultiplier": 1.04526064153506,
+        "breedingGain": 0.24011027367350835,
+        "initialSoc0to50": 80.15858658443904,
+        "initialDom": 11.269521746544342,
+        "soilRateMultiplier": 1.0551594604618004,
+        "landFactorMultiplier": 0.917898421854261,
+        "clearcutHumusLoss": 0.13257185531401774,
+        "ccfGrowthFactor": 1.089467780017003
+      },
+      "net": 33.021411930834745,
+      "gross": 177.9637779107477
+    },
+    {
+      "index": 32,
+      "parameters": {
+        "growthMultiplier": 1.0077886265607958,
+        "breedingGain": 0.21764227583003048,
+        "initialSoc0to50": 90.60270960490016,
+        "initialDom": 5.090270517976023,
+        "soilRateMultiplier": 1.1568514940603563,
+        "landFactorMultiplier": 0.9593378510180628,
+        "clearcutHumusLoss": 0.27379561197312796,
+        "ccfGrowthFactor": 1.1982123814206715
+      },
+      "net": 45.00685732843611,
+      "gross": 175.04392827233335
+    },
+    {
+      "index": 33,
+      "parameters": {
+        "growthMultiplier": 1.0680048564994649,
+        "breedingGain": 0.16438234526845008,
+        "initialSoc0to50": 60.065258426911896,
+        "initialDom": 14.454026836920093,
+        "soilRateMultiplier": 0.8002919115875556,
+        "landFactorMultiplier": 1.7240066894628399,
+        "clearcutHumusLoss": 0.26333440327125573,
+        "ccfGrowthFactor": 1.1760549177743087
+      },
+      "net": 53.000996374884295,
+      "gross": 194.76574468124832
+    },
+    {
+      "index": 34,
+      "parameters": {
+        "growthMultiplier": 0.820696210456299,
+        "breedingGain": 0.2165417503692879,
+        "initialSoc0to50": 81.05663240727154,
+        "initialDom": 14.540013318955971,
+        "soilRateMultiplier": 1.0899163132198737,
+        "landFactorMultiplier": 1.6362292811518273,
+        "clearcutHumusLoss": 0.15079869201590554,
+        "ccfGrowthFactor": 1.1994600743055344
+      },
+      "net": 50.63842524086588,
+      "gross": 142.2066928396596
+    },
+    {
+      "index": 35,
+      "parameters": {
+        "growthMultiplier": 1.1290876256756746,
+        "breedingGain": 0.09860985949649148,
+        "initialSoc0to50": 90.86105246915395,
+        "initialDom": 6.472323016123482,
+        "soilRateMultiplier": 0.8149293806169225,
+        "landFactorMultiplier": 0.09057429499080172,
+        "clearcutHumusLoss": 0.11348064799749408,
+        "ccfGrowthFactor": 0.9404837978738214
+      },
+      "net": 34.414109943329464,
+      "gross": 193.803559892979
+    },
+    {
+      "index": 36,
+      "parameters": {
+        "growthMultiplier": 0.816770746875045,
+        "breedingGain": 0.18405760381983782,
+        "initialSoc0to50": 60.758996030454,
+        "initialDom": 13.040481539628672,
+        "soilRateMultiplier": 0.7599277717572477,
+        "landFactorMultiplier": 1.804490238584549,
+        "clearcutHumusLoss": 0.048186849361445634,
+        "ccfGrowthFactor": 0.8070903998428549
+      },
+      "net": 40.58695371303621,
+      "gross": 141.1786171301458
+    },
+    {
+      "index": 37,
+      "parameters": {
+        "growthMultiplier": 1.12684145294661,
+        "breedingGain": 0.1697360240582384,
+        "initialSoc0to50": 87.86829141645285,
+        "initialDom": 9.980193943883933,
+        "soilRateMultiplier": 0.7069889442465864,
+        "landFactorMultiplier": 0.25907129037659615,
+        "clearcutHumusLoss": 0.1762820809389268,
+        "ccfGrowthFactor": 1.157135439763806
+      },
+      "net": 43.43855758954294,
+      "gross": 204.41823421295305
+    },
+    {
+      "index": 38,
+      "parameters": {
+        "growthMultiplier": 1.1970474639354505,
+        "breedingGain": 0.11281940972753546,
+        "initialSoc0to50": 72.33736710488301,
+        "initialDom": 12.495660273771136,
+        "soilRateMultiplier": 1.032435884091501,
+        "landFactorMultiplier": 1.2863577667721984,
+        "clearcutHumusLoss": 0.12946015738089045,
+        "ccfGrowthFactor": 0.9029665704034414
+      },
+      "net": 26.310706846067887,
+      "gross": 196.2446436386109
+    },
+    {
+      "index": 39,
+      "parameters": {
+        "growthMultiplier": 1.1864800567462224,
+        "breedingGain": 0.21356906093683392,
+        "initialSoc0to50": 91.27220208934887,
+        "initialDom": 7.855809861839589,
+        "soilRateMultiplier": 1.2344368705293163,
+        "landFactorMultiplier": 0.9979353583166812,
+        "clearcutHumusLoss": 0.19516632339536955,
+        "ccfGrowthFactor": 0.8740296948577453
+      },
+      "net": 20.782802383202444,
+      "gross": 192.8340293744204
+    },
+    {
+      "index": 40,
+      "parameters": {
+        "growthMultiplier": 0.8868367221391964,
+        "breedingGain": 0.0024016986076276226,
+        "initialSoc0to50": 88.5242774568178,
+        "initialDom": 5.808900560668917,
+        "soilRateMultiplier": 1.1997447086232569,
+        "landFactorMultiplier": 0.10417475755821215,
+        "clearcutHumusLoss": 0.10043826504224852,
+        "ccfGrowthFactor": 0.8718989944587521
+      },
+      "net": 48.27644703110784,
+      "gross": 142.83663866069452
+    },
+    {
+      "index": 41,
+      "parameters": {
+        "growthMultiplier": 1.1680256618587008,
+        "breedingGain": 0.04353083938030977,
+        "initialSoc0to50": 65.5083177270717,
+        "initialDom": 13.43574941973202,
+        "soilRateMultiplier": 0.9613194945673967,
+        "landFactorMultiplier": 0.5194143785520282,
+        "clearcutHumusLoss": 0.2895139867642683,
+        "ccfGrowthFactor": 1.0964470581537171
+      },
+      "net": 47.705080000116325,
+      "gross": 201.1558489779194
+    },
+    {
+      "index": 42,
+      "parameters": {
+        "growthMultiplier": 1.0809940905517579,
+        "breedingGain": 0.1355136757888431,
+        "initialSoc0to50": 93.19449043181521,
+        "initialDom": 8.813977001591411,
+        "soilRateMultiplier": 0.8309078656400742,
+        "landFactorMultiplier": 1.427082542613789,
+        "clearcutHumusLoss": 0.13740840928176112,
+        "ccfGrowthFactor": 0.9332407238165615
+      },
+      "net": 36.886169894021535,
+      "gross": 186.12587283692687
+    },
+    {
+      "index": 43,
+      "parameters": {
+        "growthMultiplier": 0.8849664572211623,
+        "breedingGain": 0.15843344828340378,
+        "initialSoc0to50": 82.44330414559954,
+        "initialDom": 10.20252476283531,
+        "soilRateMultiplier": 1.2773557308848469,
+        "landFactorMultiplier": 1.073056083643678,
+        "clearcutHumusLoss": 0.2338569214295603,
+        "ccfGrowthFactor": 1.1644135598027787
+      },
+      "net": 51.38981039737638,
+      "gross": 150.36433333268963
+    },
+    {
+      "index": 44,
+      "parameters": {
+        "growthMultiplier": 0.9710937412011844,
+        "breedingGain": 0.15407137359352419,
+        "initialSoc0to50": 71.38633509010106,
+        "initialDom": 5.39486393396146,
+        "soilRateMultiplier": 1.0074408904765733,
+        "landFactorMultiplier": 1.510949367118883,
+        "clearcutHumusLoss": 0.2561696175036559,
+        "ccfGrowthFactor": 0.9272022696619387
+      },
+      "net": 44.68272619068254,
+      "gross": 163.95528558302112
+    },
+    {
+      "index": 45,
+      "parameters": {
+        "growthMultiplier": 1.1100373940102144,
+        "breedingGain": 0.08426042225755737,
+        "initialSoc0to50": 81.60530973698769,
+        "initialDom": 8.086816908444234,
+        "soilRateMultiplier": 0.7290096542394167,
+        "landFactorMultiplier": 0.041371160941707785,
+        "clearcutHumusLoss": 0.11434145498515136,
+        "ccfGrowthFactor": 1.0293711289588827
+      },
+      "net": 39.548992477593494,
+      "gross": 196.2318115541853
+    },
+    {
+      "index": 46,
+      "parameters": {
+        "growthMultiplier": 1.0837307720157696,
+        "breedingGain": 0.20250929615303903,
+        "initialSoc0to50": 94.54825078286376,
+        "initialDom": 5.279663924102351,
+        "soilRateMultiplier": 0.7748114832018472,
+        "landFactorMultiplier": 0.9681131505167286,
+        "clearcutHumusLoss": 0.280410114181268,
+        "ccfGrowthFactor": 1.1199364010430144
+      },
+      "net": 47.31572446011461,
+      "gross": 194.4778115432595
+    },
+    {
+      "index": 47,
+      "parameters": {
+        "growthMultiplier": 1.1344964329917275,
+        "breedingGain": 0.02319671685472713,
+        "initialSoc0to50": 64.2091022652312,
+        "initialDom": 8.178718100416518,
+        "soilRateMultiplier": 1.1688982166038842,
+        "landFactorMultiplier": 1.3608380283585575,
+        "clearcutHumusLoss": 0.2860772376384375,
+        "ccfGrowthFactor": 0.9122579262144427
+      },
+      "net": 42.73772052200985,
+      "gross": 186.09856299921876
+    },
+    {
+      "index": 48,
+      "parameters": {
+        "growthMultiplier": 1.0322284501096874,
+        "breedingGain": 0.23057977554913123,
+        "initialSoc0to50": 91.1941068701708,
+        "initialDom": 5.240701585598799,
+        "soilRateMultiplier": 1.2515038657882542,
+        "landFactorMultiplier": 1.115085743538657,
+        "clearcutHumusLoss": 0.07129932120969897,
+        "ccfGrowthFactor": 1.0847954348926578
+      },
+      "net": 29.245212452279567,
+      "gross": 171.37762983469585
+    },
+    {
+      "index": 49,
+      "parameters": {
+        "growthMultiplier": 1.0724504247948061,
+        "breedingGain": 0.1034853959179145,
+        "initialSoc0to50": 72.61423291995015,
+        "initialDom": 14.85573856118208,
+        "soilRateMultiplier": 1.1238227113250105,
+        "landFactorMultiplier": 1.8798103458684636,
+        "clearcutHumusLoss": 0.016124126736667677,
+        "ccfGrowthFactor": 1.0362165904163703
+      },
+      "net": 32.13714835447832,
+      "gross": 177.18005026198438
+    },
+    {
+      "index": 50,
+      "parameters": {
+        "growthMultiplier": 1.1304928849724092,
+        "breedingGain": 0.14724844710303842,
+        "initialSoc0to50": 87.67745234985341,
+        "initialDom": 11.070825357774083,
+        "soilRateMultiplier": 1.151520938955946,
+        "landFactorMultiplier": 0.573857226416294,
+        "clearcutHumusLoss": 0.08644683108686876,
+        "ccfGrowthFactor": 1.1622527365958377
+      },
+      "net": 33.83111291777767,
+      "gross": 192.0929477503004
+    },
+    {
+      "index": 51,
+      "parameters": {
+        "growthMultiplier": 0.9969347727364948,
+        "breedingGain": 0.032231819289563646,
+        "initialSoc0to50": 91.84908487590292,
+        "initialDom": 12.873388308235008,
+        "soilRateMultiplier": 1.2547824479068368,
+        "landFactorMultiplier": 1.8069469420115638,
+        "clearcutHumusLoss": 0.23529334182612727,
+        "ccfGrowthFactor": 1.071398613792553
+      },
+      "net": 48.914545892306826,
+      "gross": 164.12456684573257
+    },
+    {
+      "index": 52,
+      "parameters": {
+        "growthMultiplier": 0.9892600963965379,
+        "breedingGain": 0.14172610610603442,
+        "initialSoc0to50": 91.00177533302485,
+        "initialDom": 14.295515868616349,
+        "soilRateMultiplier": 0.8243185474450001,
+        "landFactorMultiplier": 1.0013261473122839,
+        "clearcutHumusLoss": 0.2703718879799453,
+        "ccfGrowthFactor": 1.0129309543295677
+      },
+      "net": 49.69157619658287,
+      "gross": 172.87261910372948
+    },
+    {
+      "index": 53,
+      "parameters": {
+        "growthMultiplier": 1.1997635314379296,
+        "breedingGain": 0.0830245290703715,
+        "initialSoc0to50": 96.03220502765907,
+        "initialDom": 13.808469701634749,
+        "soilRateMultiplier": 1.2024230774915852,
+        "landFactorMultiplier": 1.9013154731146642,
+        "clearcutHumusLoss": 0.2543568865702582,
+        "ccfGrowthFactor": 0.9526187064566329
+      },
+      "net": 33.43261940139581,
+      "gross": 195.91952992646986
+    },
+    {
+      "index": 54,
+      "parameters": {
+        "growthMultiplier": 0.8500525216630195,
+        "breedingGain": 0.24059205203070633,
+        "initialSoc0to50": 78.63943256808852,
+        "initialDom": 12.74638839526233,
+        "soilRateMultiplier": 0.9627838462854925,
+        "landFactorMultiplier": 0.7023807157856936,
+        "clearcutHumusLoss": 0.16304538256554224,
+        "ccfGrowthFactor": 1.0632729557441052
+      },
+      "net": 46.745927941492695,
+      "gross": 147.2250956887862
+    },
+    {
+      "index": 55,
+      "parameters": {
+        "growthMultiplier": 1.181586064919611,
+        "breedingGain": 0.20588421608454155,
+        "initialSoc0to50": 78.20245983020868,
+        "initialDom": 7.973016708783689,
+        "soilRateMultiplier": 0.7372561543174014,
+        "landFactorMultiplier": 1.0669786997132178,
+        "clearcutHumusLoss": 0.09329237262300012,
+        "ccfGrowthFactor": 1.1129027844435768
+      },
+      "net": 30.839845116772512,
+      "gross": 211.1774052374327
+    },
+    {
+      "index": 56,
+      "parameters": {
+        "growthMultiplier": 1.124013512747115,
+        "breedingGain": 0.08705749194245982,
+        "initialSoc0to50": 89.00049581639905,
+        "initialDom": 11.662572654213363,
+        "soilRateMultiplier": 1.2717115859011756,
+        "landFactorMultiplier": 0.21067895898158895,
+        "clearcutHumusLoss": 0.1964242469464807,
+        "ccfGrowthFactor": 1.001993229634536
+      },
+      "net": 34.75821956808262,
+      "gross": 182.33114257455807
+    },
+    {
+      "index": 57,
+      "parameters": {
+        "growthMultiplier": 0.863414766657661,
+        "breedingGain": 0.1793088718168292,
+        "initialSoc0to50": 84.13019818061002,
+        "initialDom": 7.065063227510109,
+        "soilRateMultiplier": 1.2440845428211107,
+        "landFactorMultiplier": 1.2199384065515915,
+        "clearcutHumusLoss": 0.10804582028504228,
+        "ccfGrowthFactor": 1.1019731314314414
+      },
+      "net": 45.99746916544164,
+      "gross": 145.1506012057533
+    },
+    {
+      "index": 58,
+      "parameters": {
+        "growthMultiplier": 1.0004957555775036,
+        "breedingGain": 0.08572126563126403,
+        "initialSoc0to50": 87.20218162950914,
+        "initialDom": 11.24160853964895,
+        "soilRateMultiplier": 1.1351630497225416,
+        "landFactorMultiplier": 1.5041487014568702,
+        "clearcutHumusLoss": 0.19888085797610983,
+        "ccfGrowthFactor": 0.9439801575681486
+      },
+      "net": 44.18297482669506,
+      "gross": 166.00103786704835
+    },
+    {
+      "index": 59,
+      "parameters": {
+        "growthMultiplier": 1.108879202710159,
+        "breedingGain": 0.10724348589701549,
+        "initialSoc0to50": 87.34593798384594,
+        "initialDom": 9.464914164782385,
+        "soilRateMultiplier": 1.18855857098024,
+        "landFactorMultiplier": 0.1423885311523918,
+        "clearcutHumusLoss": 0.10707950109372177,
+        "ccfGrowthFactor": 1.0888420381346804
+      },
+      "net": 37.14588890918196,
+      "gross": 186.53022792371468
+    },
+    {
+      "index": 60,
+      "parameters": {
+        "growthMultiplier": 0.8612934105822205,
+        "breedingGain": 0.05246996838809537,
+        "initialSoc0to50": 96.6517862229739,
+        "initialDom": 10.928423205778017,
+        "soilRateMultiplier": 0.8327706172916804,
+        "landFactorMultiplier": 1.708132096726331,
+        "clearcutHumusLoss": 0.05662538722572208,
+        "ccfGrowthFactor": 0.8476039105164092
+      },
+      "net": 46.49025002819373,
+      "gross": 148.2625126592708
+    },
+    {
+      "index": 61,
+      "parameters": {
+        "growthMultiplier": 0.9292330988704635,
+        "breedingGain": 0.09752044463493803,
+        "initialSoc0to50": 68.83794017550827,
+        "initialDom": 8.446846479082524,
+        "soilRateMultiplier": 1.0136817397811684,
+        "landFactorMultiplier": 0.4103463792689581,
+        "clearcutHumusLoss": 0.18920297932081667,
+        "ccfGrowthFactor": 0.8535949450375484
+      },
+      "net": 46.43390076427384,
+      "gross": 155.44542588973056
+    },
+    {
+      "index": 62,
+      "parameters": {
+        "growthMultiplier": 1.1191938037220097,
+        "breedingGain": 0.027507039604870442,
+        "initialSoc0to50": 68.53531017964997,
+        "initialDom": 13.730323837326068,
+        "soilRateMultiplier": 0.9725487958641679,
+        "landFactorMultiplier": 0.060318913812807295,
+        "clearcutHumusLoss": 0.03783771693160815,
+        "ccfGrowthFactor": 1.0604361306672216
+      },
+      "net": 39.371507134026885,
+      "gross": 191.5174962309768
+    },
+    {
+      "index": 63,
+      "parameters": {
+        "growthMultiplier": 1.0561089185797754,
+        "breedingGain": 0.22834918314174502,
+        "initialSoc0to50": 61.370741792343324,
+        "initialDom": 12.076767809685407,
+        "soilRateMultiplier": 1.2573657832514074,
+        "landFactorMultiplier": 0.5631567943873961,
+        "clearcutHumusLoss": 0.14212810520075436,
+        "ccfGrowthFactor": 0.8220760865457124
+      },
+      "net": 22.96007620857725,
+      "gross": 167.86740641516266
+    },
+    {
+      "index": 64,
+      "parameters": {
+        "growthMultiplier": 0.8964592319855001,
+        "breedingGain": 0.09662306147197341,
+        "initialSoc0to50": 70.23670802500419,
+        "initialDom": 9.055049083708582,
+        "soilRateMultiplier": 1.1823213164283515,
+        "landFactorMultiplier": 1.7526129076959478,
+        "clearcutHumusLoss": 0.28938584249162885,
+        "ccfGrowthFactor": 1.1402292177128401
+      },
+      "net": 56.58973347442501,
+      "gross": 153.70646216265678
+    },
+    {
+      "index": 65,
+      "parameters": {
+        "growthMultiplier": 0.9008392982046644,
+        "breedingGain": 0.11342829607497151,
+        "initialSoc0to50": 60.173250126317726,
+        "initialDom": 12.559707858645197,
+        "soilRateMultiplier": 0.9350636083525388,
+        "landFactorMultiplier": 0.10950350994062319,
+        "clearcutHumusLoss": 0.2575714540258559,
+        "ccfGrowthFactor": 0.8897056405592594
+      },
+      "net": 50.64674345992541,
+      "gross": 152.793337951169
+    },
+    {
+      "index": 66,
+      "parameters": {
+        "growthMultiplier": 0.8143143557135772,
+        "breedingGain": 0.022033967098877838,
+        "initialSoc0to50": 63.84868544075289,
+        "initialDom": 11.828191453596446,
+        "soilRateMultiplier": 0.8892206203541718,
+        "landFactorMultiplier": 1.759615164668503,
+        "clearcutHumusLoss": 0.26099760583101667,
+        "ccfGrowthFactor": 1.0554872524549865
+      },
+      "net": 65.00100938731943,
+      "gross": 145.15325534540565
+    },
+    {
+      "index": 67,
+      "parameters": {
+        "growthMultiplier": 0.8821190002887306,
+        "breedingGain": 0.10495097994930802,
+        "initialSoc0to50": 86.51306030304113,
+        "initialDom": 6.00431869809654,
+        "soilRateMultiplier": 0.8787670003384846,
+        "landFactorMultiplier": 1.2518043606905849,
+        "clearcutHumusLoss": 0.2724502930368544,
+        "ccfGrowthFactor": 1.115442533127134
+      },
+      "net": 59.86823952201249,
+      "gross": 158.1167131401395
+    },
+    {
+      "index": 68,
+      "parameters": {
+        "growthMultiplier": 1.1442499121181755,
+        "breedingGain": 0.09382679144096073,
+        "initialSoc0to50": 61.00872056638764,
+        "initialDom": 5.689335823972215,
+        "soilRateMultiplier": 1.2430029982535418,
+        "landFactorMultiplier": 0.2017872200376587,
+        "clearcutHumusLoss": 0.15432324800003697,
+        "ccfGrowthFactor": 0.8582326080351778
+      },
+      "net": 29.295920180251205,
+      "gross": 183.4708570465965
+    },
+    {
+      "index": 69,
+      "parameters": {
+        "growthMultiplier": 1.0537202086714388,
+        "breedingGain": 0.04910750778867623,
+        "initialSoc0to50": 63.68658265702834,
+        "initialDom": 12.353321657956258,
+        "soilRateMultiplier": 1.0697261425786564,
+        "landFactorMultiplier": 1.5185974826326856,
+        "clearcutHumusLoss": 0.08746300435450394,
+        "ccfGrowthFactor": 0.9827967093158805
+      },
+      "net": 40.848428327819164,
+      "gross": 176.33368628962367
+    },
+    {
+      "index": 70,
+      "parameters": {
+        "growthMultiplier": 1.1047585050378985,
+        "breedingGain": 0.014712419098259488,
+        "initialSoc0to50": 99.87930068913556,
+        "initialDom": 6.528768424905138,
+        "soilRateMultiplier": 0.9806832756910808,
+        "landFactorMultiplier": 1.6592066299563157,
+        "clearcutHumusLoss": 0.24745470443776865,
+        "ccfGrowthFactor": 0.9350484911770763
+      },
+      "net": 46.26535901814741,
+      "gross": 186.07692493052753
+    },
+    {
+      "index": 71,
+      "parameters": {
+        "growthMultiplier": 0.8687191208489822,
+        "breedingGain": 0.24929879310252545,
+        "initialSoc0to50": 71.58826296290499,
+        "initialDom": 6.173056456455015,
+        "soilRateMultiplier": 1.0453636043073857,
+        "landFactorMultiplier": 1.3565018283898098,
+        "clearcutHumusLoss": 0.08862557654811098,
+        "ccfGrowthFactor": 0.8523657385314437
+      },
+      "net": 34.975826193881275,
+      "gross": 142.45141448397794
+    },
+    {
+      "index": 72,
+      "parameters": {
+        "growthMultiplier": 1.156650436329437,
+        "breedingGain": 0.14052249493443014,
+        "initialSoc0to50": 98.95034601944644,
+        "initialDom": 6.949393599998075,
+        "soilRateMultiplier": 1.1942412829230307,
+        "landFactorMultiplier": 0.02725766267576546,
+        "clearcutHumusLoss": 0.18213538229920231,
+        "ccfGrowthFactor": 0.8961140255163628
+      },
+      "net": 29.16172258963156,
+      "gross": 189.26241172106066
+    },
+    {
+      "index": 73,
+      "parameters": {
+        "growthMultiplier": 0.9573945954078227,
+        "breedingGain": 0.19436574543169627,
+        "initialSoc0to50": 97.85410416872764,
+        "initialDom": 9.097650097191945,
+        "soilRateMultiplier": 1.0821835925264167,
+        "landFactorMultiplier": 1.683304576910814,
+        "clearcutHumusLoss": 0.13961523469597523,
+        "ccfGrowthFactor": 0.8443258322109615
+      },
+      "net": 34.7754221861269,
+      "gross": 156.58380439489
+    },
+    {
+      "index": 74,
+      "parameters": {
+        "growthMultiplier": 1.1166710266610607,
+        "breedingGain": 0.12993462933445699,
+        "initialSoc0to50": 64.61248931522277,
+        "initialDom": 12.046662511320392,
+        "soilRateMultiplier": 1.0857091632537048,
+        "landFactorMultiplier": 0.2561106229022698,
+        "clearcutHumusLoss": 0.08125084576395238,
+        "ccfGrowthFactor": 1.1834053026188485
+      },
+      "net": 36.98513933599231,
+      "gross": 191.85887849946087
+    },
+    {
+      "index": 75,
+      "parameters": {
+        "growthMultiplier": 1.0396423806192616,
+        "breedingGain": 0.16516552437360588,
+        "initialSoc0to50": 95.1595851064485,
+        "initialDom": 7.228804885553473,
+        "soilRateMultiplier": 0.9033311298213448,
+        "landFactorMultiplier": 1.0232802198443096,
+        "clearcutHumusLoss": 0.16176374760489123,
+        "ccfGrowthFactor": 1.1582663889330433
+      },
+      "net": 44.8651204859933,
+      "gross": 184.51765309767
+    },
+    {
+      "index": 76,
+      "parameters": {
+        "growthMultiplier": 1.1728361701421819,
+        "breedingGain": 0.19335356436977236,
+        "initialSoc0to50": 70.77044882033078,
+        "initialDom": 8.53167492619832,
+        "soilRateMultiplier": 1.0298165082363995,
+        "landFactorMultiplier": 0.8034329859183345,
+        "clearcutHumusLoss": 0.1269850958989082,
+        "ccfGrowthFactor": 0.8795904591832369
+      },
+      "net": 21.664135902744817,
+      "gross": 192.63468670798946
+    },
+    {
+      "index": 77,
+      "parameters": {
+        "growthMultiplier": 0.9226885430754919,
+        "breedingGain": 0.05066537978609631,
+        "initialSoc0to50": 69.18265995285765,
+        "initialDom": 10.762021861246467,
+        "soilRateMultiplier": 1.1761793286103057,
+        "landFactorMultiplier": 1.3760680447758205,
+        "clearcutHumusLoss": 0.12117183649879734,
+        "ccfGrowthFactor": 0.8764576913410566
+      },
+      "net": 45.39574716653753,
+      "gross": 150.055048849803
+    },
+    {
+      "index": 78,
+      "parameters": {
+        "growthMultiplier": 0.9515122799395612,
+        "breedingGain": 0.006560843592978927,
+        "initialSoc0to50": 78.02483311334072,
+        "initialDom": 8.597411841483336,
+        "soilRateMultiplier": 1.2975550496241341,
+        "landFactorMultiplier": 0.7169559342892171,
+        "clearcutHumusLoss": 0.1153241806695405,
+        "ccfGrowthFactor": 1.1320973246965877
+      },
+      "net": 52.261295449246326,
+      "gross": 158.81861087211104
+    },
+    {
+      "index": 79,
+      "parameters": {
+        "growthMultiplier": 1.1709482590522384,
+        "breedingGain": 0.22955537987263597,
+        "initialSoc0to50": 74.49226357333828,
+        "initialDom": 13.175860647288573,
+        "soilRateMultiplier": 1.2402862817629283,
+        "landFactorMultiplier": 0.12923363150730438,
+        "clearcutHumusLoss": 0.022710621941678253,
+        "ccfGrowthFactor": 0.8860955008720339
+      },
+      "net": 13.729763331141166,
+      "gross": 189.01820918648937
+    },
+    {
+      "index": 80,
+      "parameters": {
+        "growthMultiplier": 1.0177865996472975,
+        "breedingGain": 0.036546286823977425,
+        "initialSoc0to50": 76.12674486674223,
+        "initialDom": 9.853188756487725,
+        "soilRateMultiplier": 0.9892293396640526,
+        "landFactorMultiplier": 0.9745700875701004,
+        "clearcutHumusLoss": 0.11098324702270475,
+        "ccfGrowthFactor": 0.9311346295689873
+      },
+      "net": 43.623202380101034,
+      "gross": 171.3502194612672
+    },
+    {
+      "index": 81,
+      "parameters": {
+        "growthMultiplier": 1.0028791138076485,
+        "breedingGain": 0.015927814815086094,
+        "initialSoc0to50": 76.3921212457717,
+        "initialDom": 9.552497513677736,
+        "soilRateMultiplier": 0.7585777139851415,
+        "landFactorMultiplier": 0.2676295817054779,
+        "clearcutHumusLoss": 0.024740076361831596,
+        "ccfGrowthFactor": 0.8682200935843867
+      },
+      "net": 38.894492393222755,
+      "gross": 174.17307392946788
+    },
+    {
+      "index": 82,
+      "parameters": {
+        "growthMultiplier": 1.1210986681755457,
+        "breedingGain": 0.15935020215420082,
+        "initialSoc0to50": 92.71416773492092,
+        "initialDom": 12.285815534405629,
+        "soilRateMultiplier": 0.7115637310342208,
+        "landFactorMultiplier": 0.9227621890495357,
+        "clearcutHumusLoss": 0.19763999753949973,
+        "ccfGrowthFactor": 1.187016395177852
+      },
+      "net": 47.41406630296002,
+      "gross": 204.96178993886235
+    },
+    {
+      "index": 83,
+      "parameters": {
+        "growthMultiplier": 0.8345941082039645,
+        "breedingGain": 0.2355167385853747,
+        "initialSoc0to50": 72.46875813278166,
+        "initialDom": 5.558363067848404,
+        "soilRateMultiplier": 0.7436289567214771,
+        "landFactorMultiplier": 0.9056341366140259,
+        "clearcutHumusLoss": 0.19001595218187503,
+        "ccfGrowthFactor": 1.1444616689201212
+      },
+      "net": 54.385659269060206,
+      "gross": 153.7658647203392
+    },
+    {
+      "index": 84,
+      "parameters": {
+        "growthMultiplier": 1.090748797373817,
+        "breedingGain": 0.20780694207360284,
+        "initialSoc0to50": 79.03147790853836,
+        "initialDom": 6.985933836222102,
+        "soilRateMultiplier": 1.1674667074159515,
+        "landFactorMultiplier": 0.2784504404262407,
+        "clearcutHumusLoss": 0.2247705716115888,
+        "ccfGrowthFactor": 0.924890175710243
+      },
+      "net": 30.50420915999542,
+      "gross": 179.8571273168156
+    },
+    {
+      "index": 85,
+      "parameters": {
+        "growthMultiplier": 1.1492185305512976,
+        "breedingGain": 0.155613984573165,
+        "initialSoc0to50": 60.35533627291443,
+        "initialDom": 6.151862367360081,
+        "soilRateMultiplier": 0.905283319087539,
+        "landFactorMultiplier": 0.8164513304127468,
+        "clearcutHumusLoss": 0.102471555642569,
+        "ccfGrowthFactor": 1.1379766198297148
+      },
+      "net": 35.1570665515981,
+      "gross": 201.26463065735174
+    },
+    {
+      "index": 86,
+      "parameters": {
+        "growthMultiplier": 1.0518144709581976,
+        "breedingGain": 0.040451685707694196,
+        "initialSoc0to50": 79.71181302233163,
+        "initialDom": 9.40712439305571,
+        "soilRateMultiplier": 1.0988606101922413,
+        "landFactorMultiplier": 1.3329478067662421,
+        "clearcutHumusLoss": 0.16571892295833093,
+        "ccfGrowthFactor": 0.8085596325050575
+      },
+      "net": 37.50639715443188,
+      "gross": 168.90169007918257
+    },
+    {
+      "index": 87,
+      "parameters": {
+        "growthMultiplier": 0.9162707014384068,
+        "breedingGain": 0.15460358361337967,
+        "initialSoc0to50": 90.24745911148784,
+        "initialDom": 13.53350843998669,
+        "soilRateMultiplier": 1.2467436555258247,
+        "landFactorMultiplier": 1.3208557128346001,
+        "clearcutHumusLoss": 0.17157267599432088,
+        "ccfGrowthFactor": 1.0095881184679456
+      },
+      "net": 42.8506740414328,
+      "gross": 150.283496163604
+    },
+    {
+      "index": 88,
+      "parameters": {
+        "growthMultiplier": 1.0585374916790897,
+        "breedingGain": 0.05384410638544068,
+        "initialSoc0to50": 77.39297113588691,
+        "initialDom": 14.810671342293062,
+        "soilRateMultiplier": 1.12463294415993,
+        "landFactorMultiplier": 1.4178864894456638,
+        "clearcutHumusLoss": 0.2528532688887026,
+        "ccfGrowthFactor": 0.9384409436417627
+      },
+      "net": 45.52016655178288,
+      "gross": 176.06138720926248
+    },
+    {
+      "index": 89,
+      "parameters": {
+        "growthMultiplier": 0.9171888005967048,
+        "breedingGain": 0.065704895337376,
+        "initialSoc0to50": 97.32420810130861,
+        "initialDom": 12.996930690824229,
+        "soilRateMultiplier": 1.1715737605367393,
+        "landFactorMultiplier": 0.5404230191124952,
+        "clearcutHumusLoss": 0.12043100524069814,
+        "ccfGrowthFactor": 0.8813675501194667
+      },
+      "net": 44.95980116706128,
+      "gross": 149.3407683510402
+    },
+    {
+      "index": 90,
+      "parameters": {
+        "growthMultiplier": 1.1604311657232755,
+        "breedingGain": 0.018254813710200324,
+        "initialSoc0to50": 68.29020473665878,
+        "initialDom": 14.740798212778827,
+        "soilRateMultiplier": 0.803950097748384,
+        "landFactorMultiplier": 1.8510868152461626,
+        "clearcutHumusLoss": 0.07823154163543222,
+        "ccfGrowthFactor": 1.0323744168785196
+      },
+      "net": 40.750261526555704,
+      "gross": 203.55073399684392
+    },
+    {
+      "index": 91,
+      "parameters": {
+        "growthMultiplier": 1.074203512504755,
+        "breedingGain": 0.22872511744662916,
+        "initialSoc0to50": 74.54388943104277,
+        "initialDom": 8.582710403361489,
+        "soilRateMultiplier": 0.9388295657294293,
+        "landFactorMultiplier": 0.5262043418952089,
+        "clearcutHumusLoss": 0.13359730750671586,
+        "ccfGrowthFactor": 1.099787106871736
+      },
+      "net": 34.185352783175844,
+      "gross": 186.1540456158315
+    },
+    {
+      "index": 92,
+      "parameters": {
+        "growthMultiplier": 0.8043468990279508,
+        "breedingGain": 0.11025908680312568,
+        "initialSoc0to50": 87.02157516861917,
+        "initialDom": 6.0799458130168205,
+        "soilRateMultiplier": 0.9528286408536587,
+        "landFactorMultiplier": 0.5538717519320926,
+        "clearcutHumusLoss": 0.23313923873292877,
+        "ccfGrowthFactor": 1.0228007396755856
+      },
+      "net": 57.993845572296465,
+      "gross": 140.1615642402939
+    },
+    {
+      "index": 93,
+      "parameters": {
+        "growthMultiplier": 1.076128970323407,
+        "breedingGain": 0.1797619036078686,
+        "initialSoc0to50": 97.67438265298551,
+        "initialDom": 8.690903849737879,
+        "soilRateMultiplier": 0.9402665520992741,
+        "landFactorMultiplier": 1.9241891904803197,
+        "clearcutHumusLoss": 0.07699523921146464,
+        "ccfGrowthFactor": 0.8059474196947122
+      },
+      "net": 23.1957497436645,
+      "gross": 175.23018837957355
+    },
+    {
+      "index": 94,
+      "parameters": {
+        "growthMultiplier": 0.976936587043383,
+        "breedingGain": 0.2186981538973214,
+        "initialSoc0to50": 99.7578886480187,
+        "initialDom": 8.298496539337066,
+        "soilRateMultiplier": 1.2089756567944279,
+        "landFactorMultiplier": 0.6734126383616967,
+        "clearcutHumusLoss": 0.15851859609456367,
+        "ccfGrowthFactor": 0.9455726717638754
+      },
+      "net": 34.38517222960204,
+      "gross": 160.51232011929784
+    },
+    {
+      "index": 95,
+      "parameters": {
+        "growthMultiplier": 0.9639540937663696,
+        "breedingGain": 0.05909646612008146,
+        "initialSoc0to50": 75.88739173774229,
+        "initialDom": 7.750729215640604,
+        "soilRateMultiplier": 1.2328066225520162,
+        "landFactorMultiplier": 1.7758678166774189,
+        "clearcutHumusLoss": 0.25912673201264624,
+        "ccfGrowthFactor": 0.9202406218959368
+      },
+      "net": 47.491566218806966,
+      "gross": 157.19636284329718
+    },
+    {
+      "index": 96,
+      "parameters": {
+        "growthMultiplier": 1.123225014804484,
+        "breedingGain": 0.17519850106123158,
+        "initialSoc0to50": 74.95518539846671,
+        "initialDom": 13.882189618152552,
+        "soilRateMultiplier": 0.9276648300559828,
+        "landFactorMultiplier": 1.337322827495882,
+        "clearcutHumusLoss": 0.13174150474205817,
+        "ccfGrowthFactor": 0.9368872030234343
+      },
+      "net": 28.856402415770958,
+      "gross": 188.104815914186
+    },
+    {
+      "index": 97,
+      "parameters": {
+        "growthMultiplier": 0.9765543047917162,
+        "breedingGain": 0.1253930250600206,
+        "initialSoc0to50": 67.73322464767261,
+        "initialDom": 14.505478413175297,
+        "soilRateMultiplier": 0.7195787293983812,
+        "landFactorMultiplier": 0.24058157712352113,
+        "clearcutHumusLoss": 0.16466750090658025,
+        "ccfGrowthFactor": 1.153061585834439
+      },
+      "net": 53.298423661454535,
+      "gross": 179.8620674657768
+    },
+    {
+      "index": 98,
+      "parameters": {
+        "growthMultiplier": 1.014341989649256,
+        "breedingGain": 0.06041784298145103,
+        "initialSoc0to50": 99.59518002728146,
+        "initialDom": 10.19003198685823,
+        "soilRateMultiplier": 0.856035650800186,
+        "landFactorMultiplier": 0.32546557312161895,
+        "clearcutHumusLoss": 0.05620208929221917,
+        "ccfGrowthFactor": 1.0122144831293554
+      },
+      "net": 42.44980630956816,
+      "gross": 176.80358184575186
+    },
+    {
+      "index": 99,
+      "parameters": {
+        "growthMultiplier": 0.8400902822206263,
+        "breedingGain": 0.0900737518807091,
+        "initialSoc0to50": 77.00816587457666,
+        "initialDom": 9.131265627574976,
+        "soilRateMultiplier": 0.7538014757983547,
+        "landFactorMultiplier": 1.4973481229244499,
+        "clearcutHumusLoss": 0.22670490262626117,
+        "ccfGrowthFactor": 0.8095865446135577
+      },
+      "net": 52.183040740581994,
+      "gross": 144.7223530263843
+    },
+    {
+      "index": 100,
+      "parameters": {
+        "growthMultiplier": 1.0492461099889625,
+        "breedingGain": 0.21159936330809614,
+        "initialSoc0to50": 67.05398056517879,
+        "initialDom": 10.816869116897578,
+        "soilRateMultiplier": 0.8705636398735805,
+        "landFactorMultiplier": 0.2836229813929094,
+        "clearcutHumusLoss": 0.1673529444583437,
+        "ccfGrowthFactor": 1.0673135538705538
+      },
+      "net": 36.20962473929862,
+      "gross": 180.5746604736623
+    },
+    {
+      "index": 101,
+      "parameters": {
+        "growthMultiplier": 0.9156017088862427,
+        "breedingGain": 0.2269965084026353,
+        "initialSoc0to50": 67.82584912398306,
+        "initialDom": 11.485496892710216,
+        "soilRateMultiplier": 0.8780002415278432,
+        "landFactorMultiplier": 0.34805431433051126,
+        "clearcutHumusLoss": 0.10603020395074055,
+        "ccfGrowthFactor": 1.0271824520728843
+      },
+      "net": 40.34228226984955,
+      "gross": 158.68619422287907
+    },
+    {
+      "index": 102,
+      "parameters": {
+        "growthMultiplier": 1.107571931714847,
+        "breedingGain": 0.09165370798496042,
+        "initialSoc0to50": 77.77742653350288,
+        "initialDom": 9.42127606906979,
+        "soilRateMultiplier": 1.2239475986505568,
+        "landFactorMultiplier": 1.2719405097468552,
+        "clearcutHumusLoss": 0.2160617876907054,
+        "ccfGrowthFactor": 0.8033861186784634
+      },
+      "net": 31.028993239314737,
+      "gross": 175.2715795260221
+    },
+    {
+      "index": 103,
+      "parameters": {
+        "growthMultiplier": 1.185100800924556,
+        "breedingGain": 0.03759612912949706,
+        "initialSoc0to50": 78.3657384237813,
+        "initialDom": 7.7735879069769,
+        "soilRateMultiplier": 0.930535881338983,
+        "landFactorMultiplier": 1.2644973083242803,
+        "clearcutHumusLoss": 0.03324647906065365,
+        "ccfGrowthFactor": 0.9182268516953628
+      },
+      "net": 28.72495307947736,
+      "gross": 197.56948341361428
+    },
+    {
+      "index": 104,
+      "parameters": {
+        "growthMultiplier": 1.06542200844342,
+        "breedingGain": 0.15213373041001432,
+        "initialSoc0to50": 87.11809266020282,
+        "initialDom": 8.970013137859496,
+        "soilRateMultiplier": 1.222492094908739,
+        "landFactorMultiplier": 1.2411457283797063,
+        "clearcutHumusLoss": 0.2213957275063876,
+        "ccfGrowthFactor": 0.817783297106871
+      },
+      "net": 30.48543265584837,
+      "gross": 169.87181041460852
+    },
+    {
+      "index": 105,
+      "parameters": {
+        "growthMultiplier": 0.8436183583424282,
+        "breedingGain": 0.07226791590233006,
+        "initialSoc0to50": 88.69761708778242,
+        "initialDom": 12.200987970200003,
+        "soilRateMultiplier": 1.2805264203245317,
+        "landFactorMultiplier": 1.471253358397007,
+        "clearcutHumusLoss": 0.2982286670880057,
+        "ccfGrowthFactor": 0.8513936341623776
+      },
+      "net": 51.5605256207711,
+      "gross": 134.71089821162934
+    },
+    {
+      "index": 106,
+      "parameters": {
+        "growthMultiplier": 1.0901157874432101,
+        "breedingGain": 0.1528939600304966,
+        "initialSoc0to50": 90.14778739736357,
+        "initialDom": 7.071555367383553,
+        "soilRateMultiplier": 0.8530292136349089,
+        "landFactorMultiplier": 0.4494216314451478,
+        "clearcutHumusLoss": 0.03878355101323905,
+        "ccfGrowthFactor": 1.033424042498882
+      },
+      "net": 30.359954684228548,
+      "gross": 188.1376276903387
+    },
+    {
+      "index": 107,
+      "parameters": {
+        "growthMultiplier": 1.0816613742514165,
+        "breedingGain": 0.12935870083583723,
+        "initialSoc0to50": 89.11938285851647,
+        "initialDom": 5.3647432765410485,
+        "soilRateMultiplier": 0.834077960194918,
+        "landFactorMultiplier": 1.3135768314296001,
+        "clearcutHumusLoss": 0.010864436987321823,
+        "ccfGrowthFactor": 0.8115915904192662
+      },
+      "net": 23.281840936651975,
+      "gross": 180.41806311113956
+    },
+    {
+      "index": 108,
+      "parameters": {
+        "growthMultiplier": 1.0573806420081382,
+        "breedingGain": 0.17084456275347293,
+        "initialSoc0to50": 96.12461460212216,
+        "initialDom": 14.305094561632359,
+        "soilRateMultiplier": 1.0165646649396876,
+        "landFactorMultiplier": 1.5474194909093058,
+        "clearcutHumusLoss": 0.042630022882713094,
+        "ccfGrowthFactor": 1.030789148914846
+      },
+      "net": 29.438853667937202,
+      "gross": 176.58109451152785
+    },
+    {
+      "index": 109,
+      "parameters": {
+        "growthMultiplier": 0.8268026613604889,
+        "breedingGain": 0.09334415514354077,
+        "initialSoc0to50": 62.04300503788545,
+        "initialDom": 11.356029612670682,
+        "soilRateMultiplier": 1.1417500421310252,
+        "landFactorMultiplier": 0.33527583367140323,
+        "clearcutHumusLoss": 0.29122899163512556,
+        "ccfGrowthFactor": 1.1639547190028678
+      },
+      "net": 59.55828972643508,
+      "gross": 141.64948983328227
+    },
+    {
+      "index": 110,
+      "parameters": {
+        "growthMultiplier": 1.1151818135989742,
+        "breedingGain": 0.009713673474607276,
+        "initialSoc0to50": 95.00353443796484,
+        "initialDom": 13.752190703071392,
+        "soilRateMultiplier": 0.7244213396324994,
+        "landFactorMultiplier": 1.1314728701963759,
+        "clearcutHumusLoss": 0.06319835093154325,
+        "ccfGrowthFactor": 1.0521174324334424
+      },
+      "net": 42.9855357511878,
+      "gross": 199.85300348040465
+    },
+    {
+      "index": 111,
+      "parameters": {
+        "growthMultiplier": 1.0226244408117053,
+        "breedingGain": 0.026996394288516967,
+        "initialSoc0to50": 92.3893447840237,
+        "initialDom": 6.214683911348402,
+        "soilRateMultiplier": 0.9709107642092931,
+        "landFactorMultiplier": 1.0450011098782852,
+        "clearcutHumusLoss": 0.22736660192449562,
+        "ccfGrowthFactor": 1.1606253597197793
+      },
+      "net": 56.767736352599016,
+      "gross": 180.97452117929492
+    },
+    {
+      "index": 112,
+      "parameters": {
+        "growthMultiplier": 0.8182234993615567,
+        "breedingGain": 0.21248412481463674,
+        "initialSoc0to50": 75.0191716997142,
+        "initialDom": 14.237318170107756,
+        "soilRateMultiplier": 0.8223493535913803,
+        "landFactorMultiplier": 1.0084061475427006,
+        "clearcutHumusLoss": 0.2832326970390568,
+        "ccfGrowthFactor": 0.8812485597311025
+      },
+      "net": 52.49149220096224,
+      "gross": 141.43389437111364
+    },
+    {
+      "index": 113,
+      "parameters": {
+        "growthMultiplier": 1.0157015891712944,
+        "breedingGain": 0.03604043159225512,
+        "initialSoc0to50": 97.12059317986132,
+        "initialDom": 9.669020319697665,
+        "soilRateMultiplier": 0.9669169055825477,
+        "landFactorMultiplier": 1.2343283347217948,
+        "clearcutHumusLoss": 0.1408593422420381,
+        "ccfGrowthFactor": 0.9667781966632901
+      },
+      "net": 46.126278833093814,
+      "gross": 172.5980988107711
+    },
+    {
+      "index": 114,
+      "parameters": {
+        "growthMultiplier": 1.1905351678811713,
+        "breedingGain": 0.011431453310024153,
+        "initialSoc0to50": 98.1807459202173,
+        "initialDom": 10.694068583934495,
+        "soilRateMultiplier": 0.948404040596688,
+        "landFactorMultiplier": 1.4442434959291859,
+        "clearcutHumusLoss": 0.1865306762729233,
+        "ccfGrowthFactor": 1.0493576279095578
+      },
+      "net": 44.747440604879486,
+      "gross": 204.9023686205629
+    },
+    {
+      "index": 115,
+      "parameters": {
+        "growthMultiplier": 0.9499040254046122,
+        "breedingGain": 0.0012220009064094484,
+        "initialSoc0to50": 74.01293195442122,
+        "initialDom": 14.387812802751796,
+        "soilRateMultiplier": 0.7043995443538733,
+        "landFactorMultiplier": 0.15240393140084052,
+        "clearcutHumusLoss": 0.2683362851765196,
+        "ccfGrowthFactor": 0.88323269751927
+      },
+      "net": 58.30845697529236,
+      "gross": 168.9123960719475
+    },
+    {
+      "index": 116,
+      "parameters": {
+        "growthMultiplier": 1.0946555646343767,
+        "breedingGain": 0.028347773986297398,
+        "initialSoc0to50": 77.11212061301921,
+        "initialDom": 10.42356982228739,
+        "soilRateMultiplier": 1.1962995310266706,
+        "landFactorMultiplier": 1.1059671614893887,
+        "clearcutHumusLoss": 0.2132357488312664,
+        "ccfGrowthFactor": 0.9990652259504713
+      },
+      "net": 42.01137728701319,
+      "gross": 179.00849237258365
+    },
+    {
+      "index": 117,
+      "parameters": {
+        "growthMultiplier": 1.1910973336234747,
+        "breedingGain": 0.1747619014824977,
+        "initialSoc0to50": 89.32546302072296,
+        "initialDom": 12.833298378673135,
+        "soilRateMultiplier": 1.285128740763139,
+        "landFactorMultiplier": 1.874168769831158,
+        "clearcutHumusLoss": 0.2443644000977656,
+        "ccfGrowthFactor": 0.8385297276006896
+      },
+      "net": 22.788245491762552,
+      "gross": 190.9695569554218
+    },
+    {
+      "index": 118,
+      "parameters": {
+        "growthMultiplier": 1.0696497314595035,
+        "breedingGain": 0.10168335354910596,
+        "initialSoc0to50": 76.06224944647693,
+        "initialDom": 6.266319517799275,
+        "soilRateMultiplier": 0.9961524938435105,
+        "landFactorMultiplier": 0.5990249198675883,
+        "clearcutHumusLoss": 0.20590462374721027,
+        "ccfGrowthFactor": 1.194114984438056
+      },
+      "net": 50.09665294478374,
+      "gross": 189.412332863115
+    },
+    {
+      "index": 119,
+      "parameters": {
+        "growthMultiplier": 0.9243394142293255,
+        "breedingGain": 0.010181164695495681,
+        "initialSoc0to50": 86.83359287188068,
+        "initialDom": 5.852604121391778,
+        "soilRateMultiplier": 0.8812755704846496,
+        "landFactorMultiplier": 0.3974172680773336,
+        "clearcutHumusLoss": 0.09568937079902752,
+        "ccfGrowthFactor": 1.0241645523186889
+      },
+      "net": 51.7201465196637,
+      "gross": 161.7833348068639
+    },
+    {
+      "index": 120,
+      "parameters": {
+        "growthMultiplier": 1.0046553434425731,
+        "breedingGain": 0.24161907656525727,
+        "initialSoc0to50": 97.4454875523952,
+        "initialDom": 13.226759233757548,
+        "soilRateMultiplier": 1.033514154214572,
+        "landFactorMultiplier": 0.6037096943091456,
+        "clearcutHumusLoss": 0.2970402712665418,
+        "ccfGrowthFactor": 0.9747690615080501
+      },
+      "net": 40.09522224021978,
+      "gross": 170.295536056562
+    },
+    {
+      "index": 121,
+      "parameters": {
+        "growthMultiplier": 0.8105537524279498,
+        "breedingGain": 0.1085138122537046,
+        "initialSoc0to50": 68.0052673704995,
+        "initialDom": 14.434152671701668,
+        "soilRateMultiplier": 1.137057006554096,
+        "landFactorMultiplier": 1.1565055032951932,
+        "clearcutHumusLoss": 0.22016065610569058,
+        "ccfGrowthFactor": 1.1336869117432797
+      },
+      "net": 57.779292794570594,
+      "gross": 138.9284872142204
+    },
+    {
+      "index": 122,
+      "parameters": {
+        "growthMultiplier": 1.1343270717134146,
+        "breedingGain": 0.17121555269932287,
+        "initialSoc0to50": 70.89669628800038,
+        "initialDom": 9.181065563816446,
+        "soilRateMultiplier": 1.0445069166808025,
+        "landFactorMultiplier": 0.4028757751293597,
+        "clearcutHumusLoss": 0.06770984200520615,
+        "ccfGrowthFactor": 1.053400944830355
+      },
+      "net": 29.48227386955553,
+      "gross": 192.61405665698544
+    },
+    {
+      "index": 123,
+      "parameters": {
+        "growthMultiplier": 1.1516539073883905,
+        "breedingGain": 0.04577863784220426,
+        "initialSoc0to50": 93.54802581048716,
+        "initialDom": 7.966648803931093,
+        "soilRateMultiplier": 1.2899928719156377,
+        "landFactorMultiplier": 0.6538336189823895,
+        "clearcutHumusLoss": 0.14952846216465332,
+        "ccfGrowthFactor": 0.940864839553251
+      },
+      "net": 33.41773402131771,
+      "gross": 184.9044210231852
+    },
+    {
+      "index": 124,
+      "parameters": {
+        "growthMultiplier": 0.8538216683911742,
+        "breedingGain": 0.02071617758110733,
+        "initialSoc0to50": 75.16737223984819,
+        "initialDom": 6.427258514004279,
+        "soilRateMultiplier": 1.2911866732747512,
+        "landFactorMultiplier": 1.5617699945523782,
+        "clearcutHumusLoss": 0.03099617749749086,
+        "ccfGrowthFactor": 0.8294105603818025
+      },
+      "net": 43.84273278511825,
+      "gross": 132.978792134153
+    },
+    {
+      "index": 125,
+      "parameters": {
+        "growthMultiplier": 0.9380272864062136,
+        "breedingGain": 0.17736304749655574,
+        "initialSoc0to50": 81.14903760866582,
+        "initialDom": 7.379748506618853,
+        "soilRateMultiplier": 1.228858178025621,
+        "landFactorMultiplier": 0.4322512269245635,
+        "clearcutHumusLoss": 0.20944617148315955,
+        "ccfGrowthFactor": 0.8317463771694747
+      },
+      "net": 39.17773066151706,
+      "gross": 152.24996680643468
+    },
+    {
+      "index": 126,
+      "parameters": {
+        "growthMultiplier": 0.8453488815073797,
+        "breedingGain": 0.03208829875916308,
+        "initialSoc0to50": 85.13910214562202,
+        "initialDom": 14.103193527053008,
+        "soilRateMultiplier": 1.1434490578973056,
+        "landFactorMultiplier": 0.5023839014211262,
+        "clearcutHumusLoss": 0.2041618441717219,
+        "ccfGrowthFactor": 1.0726045010840608
+      },
+      "net": 57.63865291150359,
+      "gross": 142.57059126925745
+    },
+    {
+      "index": 127,
+      "parameters": {
+        "growthMultiplier": 0.9852493247082748,
+        "breedingGain": 0.21055776801040338,
+        "initialSoc0to50": 69.27470890983386,
+        "initialDom": 10.297773979609701,
+        "soilRateMultiplier": 1.21246981533277,
+        "landFactorMultiplier": 1.1954427269592998,
+        "clearcutHumusLoss": 0.18102722307203292,
+        "ccfGrowthFactor": 1.1923115368877917
+      },
+      "net": 42.55753124581293,
+      "gross": 169.26031843363043
+    },
+    {
+      "index": 128,
+      "parameters": {
+        "growthMultiplier": 0.9820293560816935,
+        "breedingGain": 0.15039856112684902,
+        "initialSoc0to50": 66.53563846324687,
+        "initialDom": 10.315225704534896,
+        "soilRateMultiplier": 1.264811413652751,
+        "landFactorMultiplier": 0.4706453462513309,
+        "clearcutHumusLoss": 0.004280663906320114,
+        "ccfGrowthFactor": 0.9884381690306328
+      },
+      "net": 34.090905533671005,
+      "gross": 160.89851789622477
+    },
+    {
+      "index": 129,
+      "parameters": {
+        "growthMultiplier": 0.8321066782104026,
+        "breedingGain": 0.2231302083587252,
+        "initialSoc0to50": 66.8710148944956,
+        "initialDom": 8.886497637486173,
+        "soilRateMultiplier": 1.117782980654738,
+        "landFactorMultiplier": 1.970597795163485,
+        "clearcutHumusLoss": 0.17393351826049183,
+        "ccfGrowthFactor": 1.1849204580266814
+      },
+      "net": 50.39165497136041,
+      "gross": 144.1629924617911
+    },
+    {
+      "index": 130,
+      "parameters": {
+        "growthMultiplier": 0.8469877689447458,
+        "breedingGain": 0.24559941985580735,
+        "initialSoc0to50": 78.89659402564575,
+        "initialDom": 9.834267095766336,
+        "soilRateMultiplier": 1.0640617955472407,
+        "landFactorMultiplier": 1.7675928679709614,
+        "clearcutHumusLoss": 0.2314927033985441,
+        "ccfGrowthFactor": 0.9606994911733636
+      },
+      "net": 46.88807572193275,
+      "gross": 143.84052882525117
+    },
+    {
+      "index": 131,
+      "parameters": {
+        "growthMultiplier": 1.1618380499938212,
+        "breedingGain": 0.2067296452823939,
+        "initialSoc0to50": 80.67324657909921,
+        "initialDom": 8.34791956578556,
+        "soilRateMultiplier": 1.1399861612073436,
+        "landFactorMultiplier": 0.9911011043168401,
+        "clearcutHumusLoss": 0.16934195112098677,
+        "ccfGrowthFactor": 0.9078249700651213
+      },
+      "net": 23.394864778112378,
+      "gross": 190.51735860226478
+    },
+    {
+      "index": 132,
+      "parameters": {
+        "growthMultiplier": 0.9937458273201628,
+        "breedingGain": 0.06150371967396495,
+        "initialSoc0to50": 99.50596888047585,
+        "initialDom": 10.858480487731867,
+        "soilRateMultiplier": 0.9595093495523542,
+        "landFactorMultiplier": 1.9360501903083787,
+        "clearcutHumusLoss": 0.12289361320936222,
+        "ccfGrowthFactor": 0.8714384524795605
+      },
+      "net": 40.54608792237883,
+      "gross": 164.65824880349086
+    },
+    {
+      "index": 133,
+      "parameters": {
+        "growthMultiplier": 1.0466330669736634,
+        "breedingGain": 0.08954307328076538,
+        "initialSoc0to50": 92.58831886345433,
+        "initialDom": 6.09975216148996,
+        "soilRateMultiplier": 0.7685458945899881,
+        "landFactorMultiplier": 0.6702686965891189,
+        "clearcutHumusLoss": 0.08526184238762653,
+        "ccfGrowthFactor": 0.8599933056782902
+      },
+      "net": 36.28929643836716,
+      "gross": 180.60811801504514
+    },
+    {
+      "index": 134,
+      "parameters": {
+        "growthMultiplier": 0.8991589261913759,
+        "breedingGain": 0.20327247895329492,
+        "initialSoc0to50": 61.54615633164212,
+        "initialDom": 14.908187231094416,
+        "soilRateMultiplier": 0.8636787573281253,
+        "landFactorMultiplier": 1.0337783097711508,
+        "clearcutHumusLoss": 0.091991417389454,
+        "ccfGrowthFactor": 0.8136788506868471
+      },
+      "net": 35.54312986261724,
+      "gross": 149.7006174299541
+    },
+    {
+      "index": 135,
+      "parameters": {
+        "growthMultiplier": 0.9274982842580357,
+        "breedingGain": 0.14104705691124764,
+        "initialSoc0to50": 63.23545706571167,
+        "initialDom": 11.018168871423768,
+        "soilRateMultiplier": 1.02090581527209,
+        "landFactorMultiplier": 1.4463410101998306,
+        "clearcutHumusLoss": 0.07402577945895246,
+        "ccfGrowthFactor": 0.9139633443199273
+      },
+      "net": 38.33076260257821,
+      "gross": 153.56158236252534
+    },
+    {
+      "index": 136,
+      "parameters": {
+        "growthMultiplier": 1.1930042215288266,
+        "breedingGain": 0.06725016832638175,
+        "initialSoc0to50": 96.81670844140172,
+        "initialDom": 9.906036223292176,
+        "soilRateMultiplier": 0.8134297179996792,
+        "landFactorMultiplier": 0.8875594571545662,
+        "clearcutHumusLoss": 0.25337421194808485,
+        "ccfGrowthFactor": 0.8399445629820548
+      },
+      "net": 36.56711466360921,
+      "gross": 200.00507007587905
+    },
+    {
+      "index": 137,
+      "parameters": {
+        "growthMultiplier": 0.9469140333876567,
+        "breedingGain": 0.1360388579641949,
+        "initialSoc0to50": 68.1258476963194,
+        "initialDom": 11.168075624791527,
+        "soilRateMultiplier": 1.1270694748638561,
+        "landFactorMultiplier": 1.815890621568542,
+        "clearcutHumusLoss": 0.08329620816812167,
+        "ccfGrowthFactor": 1.0481511641886754
+      },
+      "net": 43.716375584534326,
+      "gross": 160.8948914843082
+    },
+    {
+      "index": 138,
+      "parameters": {
+        "growthMultiplier": 0.8251385474060954,
+        "breedingGain": 0.03510490925327758,
+        "initialSoc0to50": 61.86799807182979,
+        "initialDom": 6.693205566116376,
+        "soilRateMultiplier": 0.7914633157844946,
+        "landFactorMultiplier": 1.8240545784428832,
+        "clearcutHumusLoss": 0.06916879240034177,
+        "ccfGrowthFactor": 0.8990306068331847
+      },
+      "net": 51.2051392771345,
+      "gross": 145.71286355918716
+    },
+    {
+      "index": 139,
+      "parameters": {
+        "growthMultiplier": 0.8756998620770902,
+        "breedingGain": 0.2378446128429914,
+        "initialSoc0to50": 80.42319272852183,
+        "initialDom": 10.583955007159602,
+        "soilRateMultiplier": 0.7125417660481617,
+        "landFactorMultiplier": 0.171656171185532,
+        "clearcutHumusLoss": 0.0013006841365495348,
+        "ccfGrowthFactor": 1.1895998906056775
+      },
+      "net": 44.00570948672908,
+      "gross": 165.79799964206242
+    },
+    {
+      "index": 140,
+      "parameters": {
+        "growthMultiplier": 0.8366505087138649,
+        "breedingGain": 0.11878447899766797,
+        "initialSoc0to50": 82.58458588952635,
+        "initialDom": 9.361492469570294,
+        "soilRateMultiplier": 1.219180425615923,
+        "landFactorMultiplier": 0.08229171831771964,
+        "clearcutHumusLoss": 0.018487989613458922,
+        "ccfGrowthFactor": 1.1472296314987034
+      },
+      "net": 47.82876197827936,
+      "gross": 140.40294373349215
+    },
+    {
+      "index": 141,
+      "parameters": {
+        "growthMultiplier": 0.8057426852246863,
+        "breedingGain": 0.023959905911397072,
+        "initialSoc0to50": 86.16730949237535,
+        "initialDom": 8.663478492717331,
+        "soilRateMultiplier": 1.0411369638286487,
+        "landFactorMultiplier": 1.8611317803661223,
+        "clearcutHumusLoss": 0.011732492783721682,
+        "ccfGrowthFactor": 1.1705801640935534
+      },
+      "net": 56.38752057493693,
+      "gross": 141.0781712067757
+    },
+    {
+      "index": 142,
+      "parameters": {
+        "growthMultiplier": 0.8489521271152626,
+        "breedingGain": 0.017087159624225023,
+        "initialSoc0to50": 98.47607335363136,
+        "initialDom": 5.453672441608433,
+        "soilRateMultiplier": 1.0042696758189777,
+        "landFactorMultiplier": 0.7813613089601859,
+        "clearcutHumusLoss": 0.0805515214123261,
+        "ccfGrowthFactor": 1.1456135838365298
+      },
+      "net": 55.772141944404986,
+      "gross": 147.70846219537867
+    },
+    {
+      "index": 143,
+      "parameters": {
+        "growthMultiplier": 0.8416831776441541,
+        "breedingGain": 0.005480262423816384,
+        "initialSoc0to50": 73.31844156477018,
+        "initialDom": 13.992996332381153,
+        "soilRateMultiplier": 1.1641513115060662,
+        "landFactorMultiplier": 0.7073383541228395,
+        "clearcutHumusLoss": 0.06640636118008843,
+        "ccfGrowthFactor": 1.0159332792205533
+      },
+      "net": 53.72555095221075,
+      "gross": 140.12708875448007
+    },
+    {
+      "index": 144,
+      "parameters": {
+        "growthMultiplier": 1.1460834369750956,
+        "breedingGain": 0.19144225684044613,
+        "initialSoc0to50": 96.29467009352084,
+        "initialDom": 10.442377626131929,
+        "soilRateMultiplier": 0.9253345962186359,
+        "landFactorMultiplier": 0.036751842071680585,
+        "clearcutHumusLoss": 0.03223361694681443,
+        "ccfGrowthFactor": 0.9832260330502323
+      },
+      "net": 21.286682585172436,
+      "gross": 192.27385421354745
+    },
+    {
+      "index": 145,
+      "parameters": {
+        "growthMultiplier": 0.9784590918497997,
+        "breedingGain": 0.21958910681451016,
+        "initialSoc0to50": 66.92786516636261,
+        "initialDom": 11.201495246959894,
+        "soilRateMultiplier": 1.2877801397840813,
+        "landFactorMultiplier": 0.8310125442530989,
+        "clearcutHumusLoss": 0.16107022556652736,
+        "ccfGrowthFactor": 1.1783586528654268
+      },
+      "net": 39.874473407965596,
+      "gross": 165.74431712575267
+    },
+    {
+      "index": 146,
+      "parameters": {
+        "growthMultiplier": 0.9590231032911106,
+        "breedingGain": 0.2472801341646118,
+        "initialSoc0to50": 85.46708210800716,
+        "initialDom": 6.82967508803813,
+        "soilRateMultiplier": 0.8363489178002055,
+        "landFactorMultiplier": 0.21296302595510497,
+        "clearcutHumusLoss": 0.21383030751348997,
+        "ccfGrowthFactor": 0.8300267877071748
+      },
+      "net": 36.984594289760544,
+      "gross": 161.73787094796106
+    },
+    {
+      "index": 147,
+      "parameters": {
+        "growthMultiplier": 1.1258418282424827,
+        "breedingGain": 0.20472404429460767,
+        "initialSoc0to50": 97.01165287038748,
+        "initialDom": 13.48825059563751,
+        "soilRateMultiplier": 1.0364894962724065,
+        "landFactorMultiplier": 1.0492099690018222,
+        "clearcutHumusLoss": 0.1936590106816766,
+        "ccfGrowthFactor": 0.9702903093490022
+      },
+      "net": 28.92978056996647,
+      "gross": 187.2598013903373
+    },
+    {
+      "index": 148,
+      "parameters": {
+        "growthMultiplier": 0.9215974805538281,
+        "breedingGain": 0.1953142767645204,
+        "initialSoc0to50": 71.51922457087494,
+        "initialDom": 6.994564255091973,
+        "soilRateMultiplier": 1.1214847692936019,
+        "landFactorMultiplier": 0.82255091429397,
+        "clearcutHumusLoss": 0.2692374438795923,
+        "ccfGrowthFactor": 1.0430534109837026
+      },
+      "net": 47.46684211791089,
+      "gross": 157.00378121331352
+    },
+    {
+      "index": 149,
+      "parameters": {
+        "growthMultiplier": 0.8934657049547241,
+        "breedingGain": 0.05099087397411495,
+        "initialSoc0to50": 74.14573295987793,
+        "initialDom": 5.508291941305288,
+        "soilRateMultiplier": 0.8654694976414248,
+        "landFactorMultiplier": 1.3460094196198042,
+        "clearcutHumusLoss": 0.059749128213479705,
+        "ccfGrowthFactor": 1.0353880342514459
+      },
+      "net": 48.434394729727394,
+      "gross": 156.34887223954195
+    },
+    {
+      "index": 150,
+      "parameters": {
+        "growthMultiplier": 0.9400177978564898,
+        "breedingGain": 0.014573900326013245,
+        "initialSoc0to50": 79.30451421805628,
+        "initialDom": 12.790694954692299,
+        "soilRateMultiplier": 0.9993919089547489,
+        "landFactorMultiplier": 0.6944850624277024,
+        "clearcutHumusLoss": 0.1482495758794357,
+        "ccfGrowthFactor": 0.8432049620070757
+      },
+      "net": 48.963908601925006,
+      "gross": 157.05779887592473
+    },
+    {
+      "index": 151,
+      "parameters": {
+        "growthMultiplier": 0.9027841091152368,
+        "breedingGain": 0.22407036038498518,
+        "initialSoc0to50": 90.63308697874163,
+        "initialDom": 12.120311227008642,
+        "soilRateMultiplier": 0.7419068001707273,
+        "landFactorMultiplier": 1.1731809033153695,
+        "clearcutHumusLoss": 0.17857555390992275,
+        "ccfGrowthFactor": 1.1683028802894113
+      },
+      "net": 53.15786805582437,
+      "gross": 167.06981889550292
+    },
+    {
+      "index": 152,
+      "parameters": {
+        "growthMultiplier": 1.112700865750594,
+        "breedingGain": 0.20963264008673832,
+        "initialSoc0to50": 72.90908468894486,
+        "initialDom": 10.356369326009371,
+        "soilRateMultiplier": 1.001473880238882,
+        "landFactorMultiplier": 1.4325932128940622,
+        "clearcutHumusLoss": 0.10368180201112409,
+        "ccfGrowthFactor": 1.1811049487550918
+      },
+      "net": 33.304708987270644,
+      "gross": 193.18402693698386
+    },
+    {
+      "index": 153,
+      "parameters": {
+        "growthMultiplier": 1.1474254435543116,
+        "breedingGain": 0.08876052828463799,
+        "initialSoc0to50": 73.75018429534975,
+        "initialDom": 14.954279603571194,
+        "soilRateMultiplier": 0.7671150599198882,
+        "landFactorMultiplier": 0.7405440161255683,
+        "clearcutHumusLoss": 0.23874828946072738,
+        "ccfGrowthFactor": 1.1257973211511854
+      },
+      "net": 48.89544797799167,
+      "gross": 204.9391671026931
+    },
+    {
+      "index": 154,
+      "parameters": {
+        "growthMultiplier": 0.8068899083478756,
+        "breedingGain": 0.13432585834812016,
+        "initialSoc0to50": 82.84780632962793,
+        "initialDom": 9.310089425089245,
+        "soilRateMultiplier": 0.7141805422326797,
+        "landFactorMultiplier": 0.7559449512827996,
+        "clearcutHumusLoss": 0.23576152242931128,
+        "ccfGrowthFactor": 1.1164117966793128
+      },
+      "net": 62.472311710028464,
+      "gross": 150.0299291671006
+    },
+    {
+      "index": 155,
+      "parameters": {
+        "growthMultiplier": 1.1004278235766833,
+        "breedingGain": 0.06373767255036,
+        "initialSoc0to50": 83.38874941222457,
+        "initialDom": 11.38358749460167,
+        "soilRateMultiplier": 0.8449367092844113,
+        "landFactorMultiplier": 0.8093367977253365,
+        "clearcutHumusLoss": 0.11241080855606923,
+        "ccfGrowthFactor": 0.9148345250821877
+      },
+      "net": 37.52507201527479,
+      "gross": 187.5403815627234
+    },
+    {
+      "index": 156,
+      "parameters": {
+        "growthMultiplier": 1.1699861232635158,
+        "breedingGain": 0.18141215751484197,
+        "initialSoc0to50": 62.335346887557535,
+        "initialDom": 7.202962414130525,
+        "soilRateMultiplier": 0.9146334025477699,
+        "landFactorMultiplier": 1.5776046027403936,
+        "clearcutHumusLoss": 0.17939407334097268,
+        "ccfGrowthFactor": 0.9924663678713841
+      },
+      "net": 30.08496923504764,
+      "gross": 198.40992675707255
+    },
+    {
+      "index": 157,
+      "parameters": {
+        "growthMultiplier": 0.9921030037479796,
+        "breedingGain": 0.0868171290421742,
+        "initialSoc0to50": 67.54057423760969,
+        "initialDom": 12.587930131967369,
+        "soilRateMultiplier": 1.0712565796546187,
+        "landFactorMultiplier": 1.4604475124124292,
+        "clearcutHumusLoss": 0.0009627108753193169,
+        "ccfGrowthFactor": 0.8409481276969019
+      },
+      "net": 33.2264364339825,
+      "gross": 161.32252589181678
+    },
+    {
+      "index": 158,
+      "parameters": {
+        "growthMultiplier": 0.9807053637909121,
+        "breedingGain": 0.06161301466613622,
+        "initialSoc0to50": 77.84798286473233,
+        "initialDom": 14.19118225987404,
+        "soilRateMultiplier": 1.0952866055919004,
+        "landFactorMultiplier": 0.11800244757978362,
+        "clearcutHumusLoss": 0.002377553889982664,
+        "ccfGrowthFactor": 0.9168334248290194
+      },
+      "net": 37.76463498135442,
+      "gross": 161.04846237265127
+    },
+    {
+      "index": 159,
+      "parameters": {
+        "growthMultiplier": 0.9426446236560878,
+        "breedingGain": 0.24612025065903254,
+        "initialSoc0to50": 81.81030092178844,
+        "initialDom": 8.907983944245643,
+        "soilRateMultiplier": 0.7556025574254818,
+        "landFactorMultiplier": 1.464561736516771,
+        "clearcutHumusLoss": 0.2299789084540862,
+        "ccfGrowthFactor": 1.0834871354778444
+      },
+      "net": 48.26291099842363,
+      "gross": 169.22511215633094
+    },
+    {
+      "index": 160,
+      "parameters": {
+        "growthMultiplier": 0.8657279014118103,
+        "breedingGain": 0.019252560204449765,
+        "initialSoc0to50": 84.94027770244429,
+        "initialDom": 7.508673293286847,
+        "soilRateMultiplier": 1.1148329199071667,
+        "landFactorMultiplier": 1.8423101615226187,
+        "clearcutHumusLoss": 0.040737626139161875,
+        "ccfGrowthFactor": 0.8857092127302167
+      },
+      "net": 46.15166481998879,
+      "gross": 140.6702884739314
+    },
+    {
+      "index": 161,
+      "parameters": {
+        "growthMultiplier": 0.9299032584505766,
+        "breedingGain": 0.09270084175568627,
+        "initialSoc0to50": 61.66622447432019,
+        "initialDom": 12.524162625477402,
+        "soilRateMultiplier": 1.217933556247226,
+        "landFactorMultiplier": 0.2463433790144336,
+        "clearcutHumusLoss": 0.07854922541600899,
+        "ccfGrowthFactor": 1.0689689114453358
+      },
+      "net": 46.65228056128348,
+      "gross": 156.17018143286847
+    },
+    {
+      "index": 162,
+      "parameters": {
+        "growthMultiplier": 0.9365561846181663,
+        "breedingGain": 0.21501087258388907,
+        "initialSoc0to50": 86.60683265370608,
+        "initialDom": 13.602907169179161,
+        "soilRateMultiplier": 0.8280378880832359,
+        "landFactorMultiplier": 1.952935655015608,
+        "clearcutHumusLoss": 0.2992575867384403,
+        "ccfGrowthFactor": 1.1205960221541318
+      },
+      "net": 54.05204972552307,
+      "gross": 168.29037763072841
+    },
+    {
+      "index": 163,
+      "parameters": {
+        "growthMultiplier": 0.892114784160367,
+        "breedingGain": 0.1574019570073233,
+        "initialSoc0to50": 80.5210172950683,
+        "initialDom": 5.210382712775754,
+        "soilRateMultiplier": 0.956532697320108,
+        "landFactorMultiplier": 0.01050550405489048,
+        "clearcutHumusLoss": 0.1554655802598063,
+        "ccfGrowthFactor": 1.0782577820729784
+      },
+      "net": 48.98636293172409,
+      "gross": 155.4499836617051
+    },
+    {
+      "index": 164,
+      "parameters": {
+        "growthMultiplier": 0.9323657056407683,
+        "breedingGain": 0.15030344308524946,
+        "initialSoc0to50": 88.27854217426648,
+        "initialDom": 12.447810055764421,
+        "soilRateMultiplier": 0.8950249294137393,
+        "landFactorMultiplier": 0.05374289016253897,
+        "clearcutHumusLoss": 0.21697997506062164,
+        "ccfGrowthFactor": 1.1772046107631469
+      },
+      "net": 55.08714229726894,
+      "gross": 167.899453930371
+    },
+    {
+      "index": 165,
+      "parameters": {
+        "growthMultiplier": 1.0096764365807758,
+        "breedingGain": 0.12076321478571117,
+        "initialSoc0to50": 64.40804997509986,
+        "initialDom": 11.004379584601338,
+        "soilRateMultiplier": 0.9105147034715628,
+        "landFactorMultiplier": 0.38946053645304346,
+        "clearcutHumusLoss": 0.2961659281371794,
+        "ccfGrowthFactor": 1.093856120838609
+      },
+      "net": 51.77852555186247,
+      "gross": 176.6618260119504
+    },
+    {
+      "index": 166,
+      "parameters": {
+        "growthMultiplier": 0.8306634298409336,
+        "breedingGain": 0.1337234061950312,
+        "initialSoc0to50": 83.6676502422415,
+        "initialDom": 13.959925580793424,
+        "soilRateMultiplier": 0.9125599321363552,
+        "landFactorMultiplier": 1.8890591013532685,
+        "clearcutHumusLoss": 0.24665075117873128,
+        "ccfGrowthFactor": 0.9678870817548159
+      },
+      "net": 55.07211427365061,
+      "gross": 143.64102002077703
+    },
+    {
+      "index": 167,
+      "parameters": {
+        "growthMultiplier": 0.802440771401598,
+        "breedingGain": 0.09968757314800314,
+        "initialSoc0to50": 81.92590763552289,
+        "initialDom": 7.7191137418685685,
+        "soilRateMultiplier": 0.9851239348292438,
+        "landFactorMultiplier": 0.5110030331507005,
+        "clearcutHumusLoss": 0.06528567215909788,
+        "ccfGrowthFactor": 1.0154215360398666
+      },
+      "net": 50.75592087434485,
+      "gross": 137.6770039612076
+    },
+    {
+      "index": 168,
+      "parameters": {
+        "growthMultiplier": 1.1183896084443403,
+        "breedingGain": 0.03065526587192835,
+        "initialSoc0to50": 67.41247892678075,
+        "initialDom": 13.341776147335622,
+        "soilRateMultiplier": 0.8916561582969734,
+        "landFactorMultiplier": 1.7832274848824454,
+        "clearcutHumusLoss": 0.21495664204830972,
+        "ccfGrowthFactor": 1.1958986818473931
+      },
+      "net": 53.5488977698696,
+      "gross": 199.39844913692238
+    },
+    {
+      "index": 169,
+      "parameters": {
+        "growthMultiplier": 0.8799158154528414,
+        "breedingGain": 0.11489900700280486,
+        "initialSoc0to50": 99.34981250513374,
+        "initialDom": 9.70335341489772,
+        "soilRateMultiplier": 0.7632328989408051,
+        "landFactorMultiplier": 1.5284028876885714,
+        "clearcutHumusLoss": 0.15150483596826234,
+        "ccfGrowthFactor": 0.9708327775078942
+      },
+      "net": 52.0118927135735,
+      "gross": 157.54202532850775
+    },
+    {
+      "index": 170,
+      "parameters": {
+        "growthMultiplier": 0.9654238379411254,
+        "breedingGain": 0.1266071123736765,
+        "initialSoc0to50": 70.48419722577819,
+        "initialDom": 14.789959440249731,
+        "soilRateMultiplier": 1.1072575579975819,
+        "landFactorMultiplier": 1.6049278434475127,
+        "clearcutHumusLoss": 0.027197224757128425,
+        "ccfGrowthFactor": 0.865234172185592
+      },
+      "net": 33.96962093804456,
+      "gross": 156.81075779788807
+    },
+    {
+      "index": 171,
+      "parameters": {
+        "growthMultiplier": 0.8121735277374683,
+        "breedingGain": 0.07896649444910508,
+        "initialSoc0to50": 69.81413070228882,
+        "initialDom": 12.897095859389083,
+        "soilRateMultiplier": 0.7798274474438585,
+        "landFactorMultiplier": 0.2233928282639681,
+        "clearcutHumusLoss": 0.24026136995735214,
+        "ccfGrowthFactor": 0.8251752795615176
+      },
+      "net": 57.207505132361106,
+      "gross": 141.9941770401892
+    },
+    {
+      "index": 172,
+      "parameters": {
+        "growthMultiplier": 1.1755924617184064,
+        "breedingGain": 0.13791972422404797,
+        "initialSoc0to50": 80.84485971368849,
+        "initialDom": 11.123826060156716,
+        "soilRateMultiplier": 0.8106507538142977,
+        "landFactorMultiplier": 1.6756471100652561,
+        "clearcutHumusLoss": 0.014735724510319414,
+        "ccfGrowthFactor": 1.0185436296786066
+      },
+      "net": 26.52537371812813,
+      "gross": 204.6850517559733
+    },
+    {
+      "index": 173,
+      "parameters": {
+        "growthMultiplier": 1.0062427540444332,
+        "breedingGain": 0.0006398286350304261,
+        "initialSoc0to50": 65.39807897333958,
+        "initialDom": 13.153075132804588,
+        "soilRateMultiplier": 0.8177644722152763,
+        "landFactorMultiplier": 0.8437768085805146,
+        "clearcutHumusLoss": 0.04777241978326856,
+        "ccfGrowthFactor": 1.1427049267233087
+      },
+      "net": 51.0241042091899,
+      "gross": 181.8160925947744
+    },
+    {
+      "index": 174,
+      "parameters": {
+        "growthMultiplier": 1.0430670049663604,
+        "breedingGain": 0.12274029229956795,
+        "initialSoc0to50": 95.69280385989259,
+        "initialDom": 13.071600081993893,
+        "soilRateMultiplier": 0.8486025056959988,
+        "landFactorMultiplier": 1.1416078283727984,
+        "clearcutHumusLoss": 0.18618751267395053,
+        "ccfGrowthFactor": 0.9808928665468557
+      },
+      "net": 43.259463543615496,
+      "gross": 180.45190440497055
+    },
+    {
+      "index": 175,
+      "parameters": {
+        "growthMultiplier": 1.0711894349264184,
+        "breedingGain": 0.11918667114764503,
+        "initialSoc0to50": 69.40743361126806,
+        "initialDom": 7.8157635872685205,
+        "soilRateMultiplier": 1.1531744061567224,
+        "landFactorMultiplier": 0.4189673178952944,
+        "clearcutHumusLoss": 0.2928419060945089,
+        "ccfGrowthFactor": 0.9859058562135032
+      },
+      "net": 40.94595708661996,
+      "gross": 177.66079257040806
+    },
+    {
+      "index": 176,
+      "parameters": {
+        "growthMultiplier": 0.8525133966013527,
+        "breedingGain": 0.04412611731640936,
+        "initialSoc0to50": 99.21483996065945,
+        "initialDom": 7.499893635567787,
+        "soilRateMultiplier": 0.842135746515305,
+        "landFactorMultiplier": 0.6391879126131244,
+        "clearcutHumusLoss": 0.034484157715360196,
+        "ccfGrowthFactor": 1.0921340197386598
+      },
+      "net": 53.69874887313734,
+      "gross": 154.49708151643017
+    },
+    {
+      "index": 177,
+      "parameters": {
+        "growthMultiplier": 1.011633623988382,
+        "breedingGain": 0.1992573067414014,
+        "initialSoc0to50": 75.65642399269564,
+        "initialDom": 6.51282587598871,
+        "soilRateMultiplier": 0.8511648223515293,
+        "landFactorMultiplier": 1.1486768587401457,
+        "clearcutHumusLoss": 0.05489145030214786,
+        "ccfGrowthFactor": 0.824910599645591
+      },
+      "net": 28.096956330356466,
+      "gross": 170.30960394005496
+    },
+    {
+      "index": 178,
+      "parameters": {
+        "growthMultiplier": 0.845282709168896,
+        "breedingGain": 0.16145709474199066,
+        "initialSoc0to50": 65.63255673809181,
+        "initialDom": 9.599219027186336,
+        "soilRateMultiplier": 0.7655808730118223,
+        "landFactorMultiplier": 0.4384831518109422,
+        "clearcutHumusLoss": 0.1705183448920252,
+        "ccfGrowthFactor": 1.0869563804324571
+      },
+      "net": 55.27737961357173,
+      "gross": 154.22963657283418
+    },
+    {
+      "index": 179,
+      "parameters": {
+        "growthMultiplier": 0.9860189575927507,
+        "breedingGain": 0.12779209944915237,
+        "initialSoc0to50": 60.532510434532014,
+        "initialDom": 13.912958209411954,
+        "soilRateMultiplier": 1.2503106217105597,
+        "landFactorMultiplier": 1.3969847034804843,
+        "clearcutHumusLoss": 0.08274718263519389,
+        "ccfGrowthFactor": 0.9620431247658416
+      },
+      "net": 37.32718324278511,
+      "gross": 160.97227891718856
+    },
+    {
+      "index": 180,
+      "parameters": {
+        "growthMultiplier": 0.9094255521042215,
+        "breedingGain": 0.10765529380364569,
+        "initialSoc0to50": 94.50699314893427,
+        "initialDom": 13.096143418360953,
+        "soilRateMultiplier": 0.8030009790038093,
+        "landFactorMultiplier": 1.4038644545198622,
+        "clearcutHumusLoss": 0.23959421474355622,
+        "ccfGrowthFactor": 1.00003717060099
+      },
+      "net": 55.14485595890467,
+      "gross": 161.29997484350514
+    },
+    {
+      "index": 181,
+      "parameters": {
+        "growthMultiplier": 0.8941067836305593,
+        "breedingGain": 0.24846629163607759,
+        "initialSoc0to50": 62.65124476332858,
+        "initialDom": 14.050892887262307,
+        "soilRateMultiplier": 0.7490328471370957,
+        "landFactorMultiplier": 0.467542473683352,
+        "clearcutHumusLoss": 0.2503818215207502,
+        "ccfGrowthFactor": 1.112339602665088
+      },
+      "net": 53.8598668849856,
+      "gross": 162.95731451453514
+    },
+    {
+      "index": 182,
+      "parameters": {
+        "growthMultiplier": 0.9041674435105961,
+        "breedingGain": 0.04649358044571272,
+        "initialSoc0to50": 93.0401589603207,
+        "initialDom": 10.498884618937154,
+        "soilRateMultiplier": 1.2813405291861273,
+        "landFactorMultiplier": 1.8958095757952833,
+        "clearcutHumusLoss": 0.2756794342185458,
+        "ccfGrowthFactor": 1.046556191374839
+      },
+      "net": 53.773758492541795,
+      "gross": 148.93097273446247
+    },
+    {
+      "index": 183,
+      "parameters": {
+        "growthMultiplier": 1.0932051424537348,
+        "breedingGain": 0.14570839073985553,
+        "initialSoc0to50": 70.38278292890027,
+        "initialDom": 9.79798860662413,
+        "soilRateMultiplier": 1.0478229709717197,
+        "landFactorMultiplier": 0.7763532277112972,
+        "clearcutHumusLoss": 0.15319358230344732,
+        "ccfGrowthFactor": 0.8497255535239674
+      },
+      "net": 30.31477514851385,
+      "gross": 178.92884051453944
+    },
+    {
+      "index": 184,
+      "parameters": {
+        "growthMultiplier": 1.0471302751608165,
+        "breedingGain": 0.14313620592724874,
+        "initialSoc0to50": 79.47881627074821,
+        "initialDom": 8.026615538647093,
+        "soilRateMultiplier": 1.0876923302294017,
+        "landFactorMultiplier": 1.5629662420615205,
+        "clearcutHumusLoss": 0.13871840330375562,
+        "ccfGrowthFactor": 0.9014338806824526
+      },
+      "net": 33.93564467974703,
+      "gross": 172.42055600194064
+    },
+    {
+      "index": 185,
+      "parameters": {
+        "growthMultiplier": 1.163364272871695,
+        "breedingGain": 0.0037560932087217225,
+        "initialSoc0to50": 69.98837477156485,
+        "initialDom": 13.857205152917231,
+        "soilRateMultiplier": 0.9445233407923297,
+        "landFactorMultiplier": 0.3139151619761833,
+        "clearcutHumusLoss": 0.11852933889776977,
+        "ccfGrowthFactor": 0.9651776367456477
+      },
+      "net": 37.851007515247545,
+      "gross": 194.56580726834758
+    },
+    {
+      "index": 186,
+      "parameters": {
+        "growthMultiplier": 0.8652713200001018,
+        "breedingGain": 0.18722959865135635,
+        "initialSoc0to50": 76.67291513600503,
+        "initialDom": 12.306746858248516,
+        "soilRateMultiplier": 1.0245461093449193,
+        "landFactorMultiplier": 0.7297844342501776,
+        "clearcutHumusLoss": 0.20801922778773588,
+        "ccfGrowthFactor": 0.976810837339508
+      },
+      "net": 47.80647156380673,
+      "gross": 146.72926097208813
+    },
+    {
+      "index": 187,
+      "parameters": {
+        "growthMultiplier": 1.0331117723369971,
+        "breedingGain": 0.14428032420414638,
+        "initialSoc0to50": 83.21888195099746,
+        "initialDom": 11.620529456313307,
+        "soilRateMultiplier": 0.9181335527286137,
+        "landFactorMultiplier": 1.629637167778128,
+        "clearcutHumusLoss": 0.28418576765425313,
+        "ccfGrowthFactor": 1.0748881089886708
+      },
+      "net": 47.233080214346536,
+      "gross": 178.83054679212307
+    },
+    {
+      "index": 188,
+      "parameters": {
+        "growthMultiplier": 1.181033843271507,
+        "breedingGain": 0.047621557084085,
+        "initialSoc0to50": 81.44358066005225,
+        "initialDom": 10.94563589689642,
+        "soilRateMultiplier": 1.2990166840902022,
+        "landFactorMultiplier": 0.4837743962325476,
+        "clearcutHumusLoss": 0.05843050556704838,
+        "ccfGrowthFactor": 1.0980844059493393
+      },
+      "net": 33.77739859067976,
+      "gross": 194.25664286475708
+    },
+    {
+      "index": 189,
+      "parameters": {
+        "growthMultiplier": 1.1532817660401633,
+        "breedingGain": 0.1884348188104923,
+        "initialSoc0to50": 70.10481658708159,
+        "initialDom": 7.171156617087036,
+        "soilRateMultiplier": 0.727604633467672,
+        "landFactorMultiplier": 1.955461383167858,
+        "clearcutHumusLoss": 0.006518346627217397,
+        "ccfGrowthFactor": 1.0659769171270455
+      },
+      "net": 26.714092131655196,
+      "gross": 207.4503833258287
+    },
+    {
+      "index": 190,
+      "parameters": {
+        "growthMultiplier": 0.9197667679418373,
+        "breedingGain": 0.23730330750277062,
+        "initialSoc0to50": 75.4911073511903,
+        "initialDom": 14.667846925558479,
+        "soilRateMultiplier": 1.1465391488562091,
+        "landFactorMultiplier": 0.6610105676609237,
+        "clearcutHumusLoss": 0.049273975774212886,
+        "ccfGrowthFactor": 0.9436270577793039
+      },
+      "net": 32.79731391434326,
+      "gross": 150.91760744229197
+    },
+    {
+      "index": 191,
+      "parameters": {
+        "growthMultiplier": 0.998967949081998,
+        "breedingGain": 0.2315855331687544,
+        "initialSoc0to50": 76.7891893133492,
+        "initialDom": 11.796844733944454,
+        "soilRateMultiplier": 1.1480040124799415,
+        "landFactorMultiplier": 1.9199961680133129,
+        "clearcutHumusLoss": 0.2415647030454238,
+        "ccfGrowthFactor": 0.8210498053758783
+      },
+      "net": 33.768606712800484,
+      "gross": 163.47855878206784
+    },
+    {
+      "index": 192,
+      "parameters": {
+        "growthMultiplier": 1.1790863065067243,
+        "breedingGain": 0.1602880973723586,
+        "initialSoc0to50": 96.48000965302344,
+        "initialDom": 6.651282229922799,
+        "soilRateMultiplier": 0.7004271583076842,
+        "landFactorMultiplier": 1.1889346528678288,
+        "clearcutHumusLoss": 0.20322966870089657,
+        "ccfGrowthFactor": 0.8969622812648596
+      },
+      "net": 31.728807165084238,
+      "gross": 202.1104879075474
+    },
+    {
+      "index": 193,
+      "parameters": {
+        "growthMultiplier": 0.9535375732215471,
+        "breedingGain": 0.11660055480570009,
+        "initialSoc0to50": 88.08425698880455,
+        "initialDom": 10.120968367809837,
+        "soilRateMultiplier": 0.8202941326371729,
+        "landFactorMultiplier": 1.21724380347041,
+        "clearcutHumusLoss": 0.1775910958015629,
+        "ccfGrowthFactor": 0.9543641947355355
+      },
+      "net": 47.14316802220432,
+      "gross": 165.89087888560135
+    },
+    {
+      "index": 194,
+      "parameters": {
+        "growthMultiplier": 1.0867756462637772,
+        "breedingGain": 0.07072628866967534,
+        "initialSoc0to50": 90.36514408191579,
+        "initialDom": 6.349973889582543,
+        "soilRateMultiplier": 1.213392616816782,
+        "landFactorMultiplier": 1.5361572807996708,
+        "clearcutHumusLoss": 0.20694972359924577,
+        "ccfGrowthFactor": 0.9037007416587585
+      },
+      "net": 38.318792121545336,
+      "gross": 176.92466885889482
+    },
+    {
+      "index": 195,
+      "parameters": {
+        "growthMultiplier": 0.8716646547982236,
+        "breedingGain": 0.2340110004804501,
+        "initialSoc0to50": 80.10392647069239,
+        "initialDom": 5.646997505227773,
+        "soilRateMultiplier": 1.1330838647478232,
+        "landFactorMultiplier": 1.747587985077189,
+        "clearcutHumusLoss": 0.11664841767869802,
+        "ccfGrowthFactor": 0.957849539678864
+      },
+      "net": 40.58070106194097,
+      "gross": 145.8036666270504
+    },
+    {
+      "index": 196,
+      "parameters": {
+        "growthMultiplier": 0.8196041046197934,
+        "breedingGain": 0.208810386449386,
+        "initialSoc0to50": 61.0993196729396,
+        "initialDom": 10.643658431126823,
+        "soilRateMultiplier": 1.1599382164469716,
+        "landFactorMultiplier": 1.7375402565376135,
+        "clearcutHumusLoss": 0.19151441400717886,
+        "ccfGrowthFactor": 0.9630616635709884
+      },
+      "net": 46.14287691135915,
+      "gross": 135.35051951382243
+    },
+    {
+      "index": 197,
+      "parameters": {
+        "growthMultiplier": 0.8888235757814983,
+        "breedingGain": 0.1490908675641549,
+        "initialSoc0to50": 98.02874191198498,
+        "initialDom": 11.953094665559547,
+        "soilRateMultiplier": 1.073473731888953,
+        "landFactorMultiplier": 1.3015266249331034,
+        "clearcutHumusLoss": 0.2882228128832139,
+        "ccfGrowthFactor": 1.0041878388310579
+      },
+      "net": 52.83318140159561,
+      "gross": 152.07542449537675
+    },
+    {
+      "index": 198,
+      "parameters": {
+        "growthMultiplier": 0.92610729753942,
+        "breedingGain": 0.12485610157295923,
+        "initialSoc0to50": 97.60511081698496,
+        "initialDom": 12.713815878150854,
+        "soilRateMultiplier": 1.1908439776681916,
+        "landFactorMultiplier": 0.1856223006725486,
+        "clearcutHumusLoss": 0.005847670987623133,
+        "ccfGrowthFactor": 1.1545794829118676
+      },
+      "net": 42.98986129858307,
+      "gross": 156.50742638330814
+    },
+    {
+      "index": 199,
+      "parameters": {
+        "growthMultiplier": 1.0366246750043502,
+        "breedingGain": 0.19807526134172804,
+        "initialSoc0to50": 72.75185124020936,
+        "initialDom": 12.010088659362737,
+        "soilRateMultiplier": 1.103484365813165,
+        "landFactorMultiplier": 1.9984237740645767,
+        "clearcutHumusLoss": 0.22298077509567518,
+        "ccfGrowthFactor": 1.1066368820309436
+      },
+      "net": 41.11845211986052,
+      "gross": 177.80447428813565
+    },
+    {
+      "index": 200,
+      "parameters": {
+        "growthMultiplier": 1.0187612588299089,
+        "breedingGain": 0.06787965332523527,
+        "initialSoc0to50": 66.2217079837501,
+        "initialDom": 8.398251253993294,
+        "soilRateMultiplier": 1.1618897678214126,
+        "landFactorMultiplier": 1.833189990145911,
+        "clearcutHumusLoss": 0.19309808967182107,
+        "ccfGrowthFactor": 1.1921253613352745
+      },
+      "net": 50.56754152729495,
+      "gross": 175.14404348119746
+    },
+    {
+      "index": 201,
+      "parameters": {
+        "growthMultiplier": 0.8296414424523392,
+        "breedingGain": 0.07773336491300142,
+        "initialSoc0to50": 72.02776875779819,
+        "initialDom": 6.8803509284043685,
+        "soilRateMultiplier": 1.1295238861110193,
+        "landFactorMultiplier": 1.85714392313821,
+        "clearcutHumusLoss": 0.24577660477771132,
+        "ccfGrowthFactor": 1.0058542623155518
+      },
+      "net": 55.891377566653894,
+      "gross": 139.22236740838892
+    },
+    {
+      "index": 202,
+      "parameters": {
+        "growthMultiplier": 0.8567326529075218,
+        "breedingGain": 0.16620329565239444,
+        "initialSoc0to50": 71.84566892898147,
+        "initialDom": 8.7726845387715,
+        "soilRateMultiplier": 1.2255245654598186,
+        "landFactorMultiplier": 1.1015309151407564,
+        "clearcutHumusLoss": 0.13590268968982855,
+        "ccfGrowthFactor": 1.0091717206323665
+      },
+      "net": 45.97786205940447,
+      "gross": 142.1700622511989
+    },
+    {
+      "index": 203,
+      "parameters": {
+        "growthMultiplier": 1.1390071760091813,
+        "breedingGain": 0.18944170057488918,
+        "initialSoc0to50": 64.26903849780501,
+        "initialDom": 5.155980813506176,
+        "soilRateMultiplier": 1.076024543489075,
+        "landFactorMultiplier": 0.7610931641611387,
+        "clearcutHumusLoss": 0.10143828906020644,
+        "ccfGrowthFactor": 1.188202838811776
+      },
+      "net": 33.78916559727575,
+      "gross": 197.71302621204012
+    },
+    {
+      "index": 204,
+      "parameters": {
+        "growthMultiplier": 0.8834207724605222,
+        "breedingGain": 0.008052056813312447,
+        "initialSoc0to50": 83.75087747932412,
+        "initialDom": 9.502308240817001,
+        "soilRateMultiplier": 1.1793590681043498,
+        "landFactorMultiplier": 0.3379952092527674,
+        "clearcutHumusLoss": 0.023841051670842717,
+        "ccfGrowthFactor": 1.1246678514173254
+      },
+      "net": 52.272952086209315,
+      "gross": 149.06971482942728
+    },
+    {
+      "index": 205,
+      "parameters": {
+        "growthMultiplier": 1.065900484510712,
+        "breedingGain": 0.24374224236998998,
+        "initialSoc0to50": 94.33055483499629,
+        "initialDom": 10.593157707053251,
+        "soilRateMultiplier": 0.9828779825797028,
+        "landFactorMultiplier": 1.9648446332994354,
+        "clearcutHumusLoss": 0.15650642314321886,
+        "ccfGrowthFactor": 0.8878832758680801
+      },
+      "net": 27.918945704509873,
+      "gross": 177.4087558744686
+    },
+    {
+      "index": 206,
+      "parameters": {
+        "growthMultiplier": 0.9057331488242198,
+        "breedingGain": 0.11772803477310845,
+        "initialSoc0to50": 83.06518072098697,
+        "initialDom": 8.243023614904814,
+        "soilRateMultiplier": 1.0224909636210213,
+        "landFactorMultiplier": 1.6454853867398924,
+        "clearcutHumusLoss": 0.053526877048352614,
+        "ccfGrowthFactor": 0.9483120074397448
+      },
+      "net": 41.10014237784251,
+      "gross": 151.23348192824864
+    },
+    {
+      "index": 207,
+      "parameters": {
+        "growthMultiplier": 1.0601997718902567,
+        "breedingGain": 0.19919431977973545,
+        "initialSoc0to50": 73.5931483008244,
+        "initialDom": 6.786024581479069,
+        "soilRateMultiplier": 1.0095839308480208,
+        "landFactorMultiplier": 0.6283357626161887,
+        "clearcutHumusLoss": 0.14720448423304333,
+        "ccfGrowthFactor": 0.8144651597314806
+      },
+      "net": 27.361985359677817,
+      "gross": 173.0632255832781
+    },
+    {
+      "index": 208,
+      "parameters": {
+        "growthMultiplier": 0.9080007571203169,
+        "breedingGain": 0.06287764876628898,
+        "initialSoc0to50": 95.31253914436093,
+        "initialDom": 12.415656393532117,
+        "soilRateMultiplier": 0.7958453076222213,
+        "landFactorMultiplier": 0.9481612409763329,
+        "clearcutHumusLoss": 0.0468700361359879,
+        "ccfGrowthFactor": 1.149102251331351
+      },
+      "net": 52.317939841408204,
+      "gross": 166.29788554216833
+    },
+    {
+      "index": 209,
+      "parameters": {
+        "growthMultiplier": 1.1649182169123378,
+        "breedingGain": 0.21418276332815367,
+        "initialSoc0to50": 62.87872203898587,
+        "initialDom": 8.727149964133787,
+        "soilRateMultiplier": 0.7782360168781451,
+        "landFactorMultiplier": 1.0305052043713658,
+        "clearcutHumusLoss": 0.10954232930671423,
+        "ccfGrowthFactor": 0.9576142499267007
+      },
+      "net": 23.71131201160576,
+      "gross": 198.70099508751392
+    },
+    {
+      "index": 210,
+      "parameters": {
+        "growthMultiplier": 0.9346496507576376,
+        "breedingGain": 0.02457331211599012,
+        "initialSoc0to50": 83.56602338055382,
+        "initialDom": 12.952252030981981,
+        "soilRateMultiplier": 0.7307553326265406,
+        "landFactorMultiplier": 0.8617446223015577,
+        "clearcutHumusLoss": 0.012897647154113656,
+        "ccfGrowthFactor": 0.8947952968410391
+      },
+      "net": 43.06273997001898,
+      "gross": 165.98936278122858
+    },
+    {
+      "index": 211,
+      "parameters": {
+        "growthMultiplier": 0.9665553604776506,
+        "breedingGain": 0.12360097390364899,
+        "initialSoc0to50": 85.49622542224824,
+        "initialDom": 13.669220705442058,
+        "soilRateMultiplier": 1.2073819062974507,
+        "landFactorMultiplier": 1.6692827823062544,
+        "clearcutHumusLoss": 0.00848620459837548,
+        "ccfGrowthFactor": 0.9942192021571827
+      },
+      "net": 36.633782284394314,
+      "gross": 158.65069032556414
+    },
+    {
+      "index": 212,
+      "parameters": {
+        "growthMultiplier": 1.142966180154326,
+        "breedingGain": 0.013495592033905268,
+        "initialSoc0to50": 73.24467597612966,
+        "initialDom": 12.1786738240462,
+        "soilRateMultiplier": 0.7751994003223444,
+        "landFactorMultiplier": 0.42527391865041864,
+        "clearcutHumusLoss": 0.20102840500931052,
+        "ccfGrowthFactor": 1.1045018995962892
+      },
+      "net": 54.565794242688156,
+      "gross": 207.4641706315051
+    },
+    {
+      "index": 213,
+      "parameters": {
+        "growthMultiplier": 0.8689423672156409,
+        "breedingGain": 0.18277054984037022,
+        "initialSoc0to50": 85.16190551908949,
+        "initialDom": 13.582721982693329,
+        "soilRateMultiplier": 0.7844260630217832,
+        "landFactorMultiplier": 1.1837394448502891,
+        "clearcutHumusLoss": 0.2648692298287642,
+        "ccfGrowthFactor": 1.0766305315413773
+      },
+      "net": 57.986357924695625,
+      "gross": 157.87995872659764
+    },
+    {
+      "index": 214,
+      "parameters": {
+        "growthMultiplier": 0.800848032959766,
+        "breedingGain": 0.23856807496372312,
+        "initialSoc0to50": 79.92773934438446,
+        "initialDom": 10.102169310112004,
+        "soilRateMultiplier": 0.7376144440191638,
+        "landFactorMultiplier": 1.120398674338503,
+        "clearcutHumusLoss": 0.2508322465968376,
+        "ccfGrowthFactor": 0.835397209450457
+      },
+      "net": 51.09892107657066,
+      "gross": 139.87387719962052
+    },
+    {
+      "index": 215,
+      "parameters": {
+        "growthMultiplier": 1.0242730024430784,
+        "breedingGain": 0.07464491466657819,
+        "initialSoc0to50": 93.40440188090724,
+        "initialDom": 5.019310834859425,
+        "soilRateMultiplier": 0.7710402587194038,
+        "landFactorMultiplier": 1.168935211500866,
+        "clearcutHumusLoss": 0.14578106785638736,
+        "ccfGrowthFactor": 1.1291294922815722
+      },
+      "net": 51.479053406997515,
+      "gross": 186.50982820827738
+    },
+    {
+      "index": 216,
+      "parameters": {
+        "growthMultiplier": 1.174130003321261,
+        "breedingGain": 0.07525523609774609,
+        "initialSoc0to50": 79.65913582949725,
+        "initialDom": 13.38757489931595,
+        "soilRateMultiplier": 0.9949475830668234,
+        "landFactorMultiplier": 0.5576365414326574,
+        "clearcutHumusLoss": 0.29493008540575827,
+        "ccfGrowthFactor": 1.0378906522149918
+      },
+      "net": 44.63189539920777,
+      "gross": 201.11148180618108
+    },
+    {
+      "index": 217,
+      "parameters": {
+        "growthMultiplier": 0.9618159131223365,
+        "breedingGain": 0.08291450421165791,
+        "initialSoc0to50": 65.07128484870918,
+        "initialDom": 7.926069616187306,
+        "soilRateMultiplier": 0.9538594778199694,
+        "landFactorMultiplier": 0.6440100010513561,
+        "clearcutHumusLoss": 0.04198358602525332,
+        "ccfGrowthFactor": 0.9295744887636829
+      },
+      "net": 39.98382276464713,
+      "gross": 162.51255530268358
+    },
+    {
+      "index": 218,
+      "parameters": {
+        "growthMultiplier": 0.9439501570355787,
+        "breedingGain": 0.2226057036907605,
+        "initialSoc0to50": 74.7939029058034,
+        "initialDom": 10.543333314672054,
+        "soilRateMultiplier": 1.2669304316736087,
+        "landFactorMultiplier": 1.0806777830293868,
+        "clearcutHumusLoss": 0.07524841421409291,
+        "ccfGrowthFactor": 1.1269097894364677
+      },
+      "net": 38.370039608557505,
+      "gross": 159.19350859226392
+    },
+    {
+      "index": 219,
+      "parameters": {
+        "growthMultiplier": 0.9341683452843427,
+        "breedingGain": 0.04841189078820207,
+        "initialSoc0to50": 91.88151141857816,
+        "initialDom": 9.167831826016482,
+        "soilRateMultiplier": 1.065938575374639,
+        "landFactorMultiplier": 0.3549061857393099,
+        "clearcutHumusLoss": 0.27913226751616094,
+        "ccfGrowthFactor": 1.0508109923342999
+      },
+      "net": 57.10758693338202,
+      "gross": 160.86361074541438
+    },
+    {
+      "index": 220,
+      "parameters": {
+        "growthMultiplier": 1.1418482727396622,
+        "breedingGain": 0.081083936338473,
+        "initialSoc0to50": 67.199685965752,
+        "initialDom": 11.545616740850164,
+        "soilRateMultiplier": 0.8937182452053094,
+        "landFactorMultiplier": 0.7667779029561643,
+        "clearcutHumusLoss": 0.051140067509186336,
+        "ccfGrowthFactor": 0.9912442896562424
+      },
+      "net": 31.068351398775793,
+      "gross": 193.23491830600665
+    },
+    {
+      "index": 221,
+      "parameters": {
+        "growthMultiplier": 1.0968718016280037,
+        "breedingGain": 0.13677779043814553,
+        "initialSoc0to50": 64.91451480625983,
+        "initialDom": 11.579208506591385,
+        "soilRateMultiplier": 0.901098966605241,
+        "landFactorMultiplier": 0.7222566779164481,
+        "clearcutHumusLoss": 0.021579234631917642,
+        "ccfGrowthFactor": 0.9327991551504965
+      },
+      "net": 27.52570268230182,
+      "gross": 185.0436837789069
+    },
+    {
+      "index": 222,
+      "parameters": {
+        "growthMultiplier": 0.9550327314547757,
+        "breedingGain": 0.03856605144233072,
+        "initialSoc0to50": 65.186271907005,
+        "initialDom": 14.36207723082589,
+        "soilRateMultiplier": 0.9229411881184205,
+        "landFactorMultiplier": 1.715393259170014,
+        "clearcutHumusLoss": 0.2813508840250506,
+        "ccfGrowthFactor": 1.1722176639661483
+      },
+      "net": 61.84885052939024,
+      "gross": 170.89385962206845
+    },
+    {
+      "index": 223,
+      "parameters": {
+        "growthMultiplier": 1.034514850362393,
+        "breedingGain": 0.057007835410786356,
+        "initialSoc0to50": 73.6924825051392,
+        "initialDom": 5.876002457680443,
+        "soilRateMultiplier": 1.0577885946775496,
+        "landFactorMultiplier": 1.9085238400566595,
+        "clearcutHumusLoss": 0.029875604859444137,
+        "ccfGrowthFactor": 1.0574475959412666
+      },
+      "net": 38.54131891296527,
+      "gross": 173.4601606361336
+    },
+    {
+      "index": 224,
+      "parameters": {
+        "growthMultiplier": 1.1404652142424312,
+        "breedingGain": 0.07225221276394223,
+        "initialSoc0to50": 68.99323465419002,
+        "initialDom": 14.698728394805585,
+        "soilRateMultiplier": 0.9065665150947098,
+        "landFactorMultiplier": 0.936126191767471,
+        "clearcutHumusLoss": 0.2937097321031615,
+        "ccfGrowthFactor": 0.8467652872852341
+      },
+      "net": 39.39876770668717,
+      "gross": 189.18571339709632
+    },
+    {
+      "index": 225,
+      "parameters": {
+        "growthMultiplier": 1.0259539033180771,
+        "breedingGain": 0.17296623322931737,
+        "initialSoc0to50": 91.45558752112265,
+        "initialDom": 11.439737359351057,
+        "soilRateMultiplier": 1.0383189607180612,
+        "landFactorMultiplier": 0.8383679917133122,
+        "clearcutHumusLoss": 0.15734493218114948,
+        "ccfGrowthFactor": 0.8001267996787647
+      },
+      "net": 32.64519560083278,
+      "gross": 168.06992957762654
+    },
+    {
+      "index": 226,
+      "parameters": {
+        "growthMultiplier": 0.9465769611608266,
+        "breedingGain": 0.025569477590124734,
+        "initialSoc0to50": 75.37050812363304,
+        "initialDom": 10.892500548561657,
+        "soilRateMultiplier": 0.7451292626192298,
+        "landFactorMultiplier": 1.7934880238462938,
+        "clearcutHumusLoss": 0.01953107395556799,
+        "ccfGrowthFactor": 0.8366446497755533
+      },
+      "net": 41.82617935638539,
+      "gross": 166.43143306599734
+    },
+    {
+      "index": 227,
+      "parameters": {
+        "growthMultiplier": 1.1501018282269797,
+        "breedingGain": 0.18257317867255551,
+        "initialSoc0to50": 89.49047177909961,
+        "initialDom": 5.187418010300462,
+        "soilRateMultiplier": 0.9172252141694116,
+        "landFactorMultiplier": 0.022703437847667374,
+        "clearcutHumusLoss": 0.12403603209304492,
+        "ccfGrowthFactor": 1.0250479073572933
+      },
+      "net": 29.783746381885216,
+      "gross": 196.6375179421226
+    },
+    {
+      "index": 228,
+      "parameters": {
+        "growthMultiplier": 0.8079782189674006,
+        "breedingGain": 0.17218660017761067,
+        "initialSoc0to50": 63.44033986399154,
+        "initialDom": 13.28571779559752,
+        "soilRateMultiplier": 1.1109516153359436,
+        "landFactorMultiplier": 0.8778726425007335,
+        "clearcutHumusLoss": 0.07249442742131577,
+        "ccfGrowthFactor": 0.9904105488218192
+      },
+      "net": 45.220625079960584,
+      "gross": 133.99639733430777
+    },
+    {
+      "index": 229,
+      "parameters": {
+        "growthMultiplier": 1.1360523702267529,
+        "breedingGain": 0.10391564760061556,
+        "initialSoc0to50": 84.75747895292443,
+        "initialDom": 11.98737664049986,
+        "soilRateMultiplier": 1.1093179730965859,
+        "landFactorMultiplier": 0.13569091773933906,
+        "clearcutHumusLoss": 0.09485454345940525,
+        "ccfGrowthFactor": 0.8331212051725743
+      },
+      "net": 27.863298693040253,
+      "gross": 184.224776512517
+    },
+    {
+      "index": 230,
+      "parameters": {
+        "growthMultiplier": 1.061218368019763,
+        "breedingGain": 0.011940010686885216,
+        "initialSoc0to50": 84.2854927375447,
+        "initialDom": 11.702668093375905,
+        "soilRateMultiplier": 0.8724597627258845,
+        "landFactorMultiplier": 1.5810006655483448,
+        "clearcutHumusLoss": 0.0369696572473913,
+        "ccfGrowthFactor": 0.907518479535429
+      },
+      "net": 38.7614921794311,
+      "gross": 180.7144516741509
+    },
+    {
+      "index": 231,
+      "parameters": {
+        "growthMultiplier": 0.8548688881121053,
+        "breedingGain": 0.22462114340714834,
+        "initialSoc0to50": 82.72631096155237,
+        "initialDom": 12.250364342889952,
+        "soilRateMultiplier": 0.7498072118694835,
+        "landFactorMultiplier": 0.4998633597169828,
+        "clearcutHumusLoss": 0.1312055047636022,
+        "ccfGrowthFactor": 0.9218921600055182
+      },
+      "net": 44.600527259624826,
+      "gross": 150.5257559959229
+    },
+    {
+      "index": 232,
+      "parameters": {
+        "growthMultiplier": 0.9879650221060728,
+        "breedingGain": 0.12837899657984053,
+        "initialSoc0to50": 98.8985195193527,
+        "initialDom": 7.692147945463148,
+        "soilRateMultiplier": 0.9331807755954287,
+        "landFactorMultiplier": 1.3053754389748065,
+        "clearcutHumusLoss": 0.13700976029249431,
+        "ccfGrowthFactor": 1.0063503512901661
+      },
+      "net": 43.415953783653364,
+      "gross": 170.26131133970557
+    },
+    {
+      "index": 233,
+      "parameters": {
+        "growthMultiplier": 0.9951127543557959,
+        "breedingGain": 0.07942233288622447,
+        "initialSoc0to50": 84.45699698484532,
+        "initialDom": 9.014959287542297,
+        "soilRateMultiplier": 1.261728118821702,
+        "landFactorMultiplier": 1.7017239097294805,
+        "clearcutHumusLoss": 0.06807846123647322,
+        "ccfGrowthFactor": 0.9758281867485493
+      },
+      "net": 39.256114738998924,
+      "gross": 162.05510928107884
+    },
+    {
+      "index": 234,
+      "parameters": {
+        "growthMultiplier": 0.8385957236867398,
+        "breedingGain": 0.06481143446671922,
+        "initialSoc0to50": 66.3461506879321,
+        "initialDom": 7.619146879906111,
+        "soilRateMultiplier": 0.868488798825092,
+        "landFactorMultiplier": 0.3636329718920024,
+        "clearcutHumusLoss": 0.17464557190915,
+        "ccfGrowthFactor": 1.1501059430323948
+      },
+      "net": 59.08032624507628,
+      "gross": 150.16787816568032
+    },
+    {
+      "index": 235,
+      "parameters": {
+        "growthMultiplier": 0.8244996174329572,
+        "breedingGain": 0.1630724950871354,
+        "initialSoc0to50": 66.06630710106401,
+        "initialDom": 11.841631752186004,
+        "soilRateMultiplier": 1.0512688119964877,
+        "landFactorMultiplier": 0.3102752637842059,
+        "clearcutHumusLoss": 0.16791008036743732,
+        "ccfGrowthFactor": 0.8568710513118276
+      },
+      "net": 45.12754845090443,
+      "gross": 134.80556566145216
+    },
+    {
+      "index": 236,
+      "parameters": {
+        "growthMultiplier": 0.9738656171681214,
+        "breedingGain": 0.0561024722401271,
+        "initialSoc0to50": 69.65149625706545,
+        "initialDom": 8.210423379314307,
+        "soilRateMultiplier": 0.8854221059611518,
+        "landFactorMultiplier": 1.2744535013898712,
+        "clearcutHumusLoss": 0.12792517394891548,
+        "ccfGrowthFactor": 0.8554149457653694
+      },
+      "net": 43.52003940172203,
+      "gross": 164.63520001798753
+    },
+    {
+      "index": 237,
+      "parameters": {
+        "growthMultiplier": 1.1592575413273152,
+        "breedingGain": 0.13095777330727287,
+        "initialSoc0to50": 74.26144215409295,
+        "initialDom": 7.588456983512515,
+        "soilRateMultiplier": 1.2388958785615616,
+        "landFactorMultiplier": 1.9810517192981933,
+        "clearcutHumusLoss": 0.21141552153676457,
+        "ccfGrowthFactor": 1.0581105401441164
+      },
+      "net": 35.67554678371656,
+      "gross": 194.40786727183308
+    },
+    {
+      "index": 238,
+      "parameters": {
+        "growthMultiplier": 0.8790420816472762,
+        "breedingGain": 0.09893928932524432,
+        "initialSoc0to50": 92.11993970082403,
+        "initialDom": 8.42820059978294,
+        "soilRateMultiplier": 0.9779458951816196,
+        "landFactorMultiplier": 0.7920686164397921,
+        "clearcutHumusLoss": 0.24274264350460725,
+        "ccfGrowthFactor": 1.141040836794491
+      },
+      "net": 57.46088535868091,
+      "gross": 154.37268178188893
+    },
+    {
+      "index": 239,
+      "parameters": {
+        "growthMultiplier": 1.0991597105079562,
+        "breedingGain": 0.2203958826478356,
+        "initialSoc0to50": 93.77626053214044,
+        "initialDom": 10.022026857277524,
+        "soilRateMultiplier": 1.204899657943861,
+        "landFactorMultiplier": 1.093698290622342,
+        "clearcutHumusLoss": 0.007460811390046729,
+        "ccfGrowthFactor": 1.041037995480656
+      },
+      "net": 22.516740753897285,
+      "gross": 181.7211949797946
+    },
+    {
+      "index": 240,
+      "parameters": {
+        "growthMultiplier": 0.983818977820556,
+        "breedingGain": 0.10596729754502121,
+        "initialSoc0to50": 71.10146088089095,
+        "initialDom": 11.887359793136056,
+        "soilRateMultiplier": 1.0153403091489963,
+        "landFactorMultiplier": 0.8948349416205019,
+        "clearcutHumusLoss": 0.2023742414948174,
+        "ccfGrowthFactor": 0.9094095019412635
+      },
+      "net": 43.95651151856643,
+      "gross": 164.60265679992276
+    },
+    {
+      "index": 241,
+      "parameters": {
+        "growthMultiplier": 1.0971177155090117,
+        "breedingGain": 0.22583447608371898,
+        "initialSoc0to50": 63.00296286910452,
+        "initialDom": 8.494556128125623,
+        "soilRateMultiplier": 0.8099656080690693,
+        "landFactorMultiplier": 0.873593748328858,
+        "clearcutHumusLoss": 0.09954464097545497,
+        "ccfGrowthFactor": 1.0612142657497317
+      },
+      "net": 31.25701914462873,
+      "gross": 191.97336575393837
+    },
+    {
+      "index": 242,
+      "parameters": {
+        "growthMultiplier": 0.9415848707219994,
+        "breedingGain": 0.19679018809461013,
+        "initialSoc0to50": 88.40312351894681,
+        "initialDom": 5.922884129358863,
+        "soilRateMultiplier": 1.09289782264932,
+        "landFactorMultiplier": 1.2945252684476145,
+        "clearcutHumusLoss": 0.1436114093830838,
+        "ccfGrowthFactor": 1.169751380095113
+      },
+      "net": 46.19231285594181,
+      "gross": 164.5162848508751
+    },
+    {
+      "index": 243,
+      "parameters": {
+        "growthMultiplier": 1.1774919890191087,
+        "breedingGain": 0.06869843944241438,
+        "initialSoc0to50": 81.36209365187824,
+        "initialDom": 7.1107768696128915,
+        "soilRateMultiplier": 0.9871936436062242,
+        "landFactorMultiplier": 1.3870681123698887,
+        "clearcutHumusLoss": 0.1045015682486337,
+        "ccfGrowthFactor": 0.8924079320142483
+      },
+      "net": 28.825613099558893,
+      "gross": 193.40059527414377
+    },
+    {
+      "index": 244,
+      "parameters": {
+        "growthMultiplier": 0.8896011958320742,
+        "breedingGain": 0.11577980088668482,
+        "initialSoc0to50": 94.94178735378227,
+        "initialDom": 6.300945090670211,
+        "soilRateMultiplier": 1.2297492341929683,
+        "landFactorMultiplier": 0.3724210382097226,
+        "clearcutHumusLoss": 0.07339668008689841,
+        "ccfGrowthFactor": 0.8029294953961653
+      },
+      "net": 38.33922729377663,
+      "gross": 140.72808961825643
+    },
+    {
+      "index": 245,
+      "parameters": {
+        "growthMultiplier": 1.0626694099835732,
+        "breedingGain": 0.07341437139780282,
+        "initialSoc0to50": 88.88950480100902,
+        "initialDom": 6.860198403428512,
+        "soilRateMultiplier": 1.0621168698118708,
+        "landFactorMultiplier": 0.9442095529375365,
+        "clearcutHumusLoss": 0.044801416282552964,
+        "ccfGrowthFactor": 1.0797136211687757
+      },
+      "net": 37.66393807292674,
+      "gross": 178.98158107060354
+    },
+    {
+      "index": 246,
+      "parameters": {
+        "growthMultiplier": 1.050003014433969,
+        "breedingGain": 0.23288706997482223,
+        "initialSoc0to50": 72.98297445082426,
+        "initialDom": 7.2684591384222585,
+        "soilRateMultiplier": 0.9506047040400517,
+        "landFactorMultiplier": 1.9883100805782306,
+        "clearcutHumusLoss": 0.04405395323074117,
+        "ccfGrowthFactor": 0.9971194675552397
+      },
+      "net": 28.461252251908082,
+      "gross": 179.69219860381736
+    },
+    {
+      "index": 247,
+      "parameters": {
+        "growthMultiplier": 0.9139559817111149,
+        "breedingGain": 0.04236901722015318,
+        "initialSoc0to50": 98.38183937845315,
+        "initialDom": 10.269727644081286,
+        "soilRateMultiplier": 0.7090764759646845,
+        "landFactorMultiplier": 0.5800417730861227,
+        "clearcutHumusLoss": 0.020372887984194676,
+        "ccfGrowthFactor": 1.06529831554908
+      },
+      "net": 50.26597209301697,
+      "gross": 170.48030449655462
+    },
+    {
+      "index": 248,
+      "parameters": {
+        "growthMultiplier": 1.0406571590170643,
+        "breedingGain": 0.13908362945039698,
+        "initialSoc0to50": 62.00239395053359,
+        "initialDom": 6.563302136191851,
+        "soilRateMultiplier": 0.8592758923730799,
+        "landFactorMultiplier": 1.5891922855262237,
+        "clearcutHumusLoss": 0.22179848825871887,
+        "ccfGrowthFactor": 1.1308090621194424
+      },
+      "net": 49.95528169875182,
+      "gross": 186.22949983384413
+    },
+    {
+      "index": 249,
+      "parameters": {
+        "growthMultiplier": 0.9064381526284706,
+        "breedingGain": 0.004211310717209926,
+        "initialSoc0to50": 70.97313222089724,
+        "initialDom": 5.613858763827011,
+        "soilRateMultiplier": 0.9219376993381957,
+        "landFactorMultiplier": 1.7292432170997927,
+        "clearcutHumusLoss": 0.036214030266091865,
+        "ccfGrowthFactor": 0.8158599206723012
+      },
+      "net": 43.67640889636366,
+      "gross": 151.394761000022
+    },
+    {
+      "index": 250,
+      "parameters": {
+        "growthMultiplier": 0.8594234318170493,
+        "breedingGain": 0.24239815825103506,
+        "initialSoc0to50": 94.79588210382644,
+        "initialDom": 8.06924404036181,
+        "soilRateMultiplier": 1.0530947034725613,
+        "landFactorMultiplier": 1.410239192076915,
+        "clearcutHumusLoss": 0.2182609131058598,
+        "ccfGrowthFactor": 0.9863713868257037
+      },
+      "net": 45.539519304947966,
+      "gross": 145.70283493896136
+    },
+    {
+      "index": 251,
+      "parameters": {
+        "growthMultiplier": 1.0879246155702276,
+        "breedingGain": 0.16332341324800836,
+        "initialSoc0to50": 68.66920065414888,
+        "initialDom": 10.709816734843116,
+        "soilRateMultiplier": 0.8387526883147074,
+        "landFactorMultiplier": 1.4884355725480418,
+        "clearcutHumusLoss": 0.06065706745821444,
+        "ccfGrowthFactor": 0.926373389071523
+      },
+      "net": 28.793755647878527,
+      "gross": 185.33529643699205
+    },
+    {
+      "index": 252,
+      "parameters": {
+        "growthMultiplier": 1.1027400464099628,
+        "breedingGain": 0.07639428820698413,
+        "initialSoc0to50": 60.79179985099472,
+        "initialDom": 5.774452337900584,
+        "soilRateMultiplier": 0.7342650507645885,
+        "landFactorMultiplier": 1.623392323112057,
+        "clearcutHumusLoss": 0.22960713915927045,
+        "ccfGrowthFactor": 0.9502451588617987
+      },
+      "net": 46.54328781949778,
+      "gross": 194.28701794694462
+    },
+    {
+      "index": 253,
+      "parameters": {
+        "growthMultiplier": 1.1558136935746006,
+        "breedingGain": 0.033228070652057795,
+        "initialSoc0to50": 86.02181292790192,
+        "initialDom": 14.096744000662511,
+        "soilRateMultiplier": 1.0261877278808242,
+        "landFactorMultiplier": 0.9838055331001669,
+        "clearcutHumusLoss": 0.26452956090442964,
+        "ccfGrowthFactor": 1.0406091454169655
+      },
+      "net": 46.27076355175303,
+      "gross": 196.62090860345043
+    },
+    {
+      "index": 254,
+      "parameters": {
+        "growthMultiplier": 1.183973793893165,
+        "breedingGain": 0.17871058896434988,
+        "initialSoc0to50": 84.5986828527748,
+        "initialDom": 6.639705786728882,
+        "soilRateMultiplier": 1.0588532046826002,
+        "landFactorMultiplier": 0.18798736661483417,
+        "clearcutHumusLoss": 0.016525527786870952,
+        "ccfGrowthFactor": 0.9552099899341556
+      },
+      "net": 17.71138635314677,
+      "gross": 194.85728134235353
+    },
+    {
+      "index": 255,
+      "parameters": {
+        "growthMultiplier": 1.0779996083056176,
+        "breedingGain": 0.20101188395415193,
+        "initialSoc0to50": 82.28532576962607,
+        "initialDom": 13.704794861578193,
+        "soilRateMultiplier": 1.1012325455689278,
+        "landFactorMultiplier": 1.1331137107226823,
+        "clearcutHumusLoss": 0.124442176764569,
+        "ccfGrowthFactor": 1.100384435912929
+      },
+      "net": 34.81441388622634,
+      "gross": 184.25734630187085
+    }
+  ],
+  "experiments": {
+    "sources": [
+      {
+        "id": "grelle2023",
+        "title": "Grelle m.fl. (2023). From source to sink – recovery of the carbon balance in young forests.",
+        "doi": "10.1016/j.agrformet.2022.109290",
+        "url": "https://doi.org/10.1016/j.agrformet.2022.109290",
+        "location": "Tabell 1 och resultat",
+        "accessed": "2026-12-08",
+        "evidence": "Fältmätningar; blandade bestånd, viss gödsling och olika föryngring."
+      },
+      {
+        "id": "stromgren2026",
+        "title": "Strömgren m.fl. (2026). No effect on soil C stock, but increased tree C stock 17 years after site preparation.",
+        "doi": "10.1016/j.foreco.2026.123745",
+        "url": "https://doi.org/10.1016/j.foreco.2026.123745",
+        "location": "Avsnitt 2.1, 3 och abstract",
+        "accessed": "2026-12-08",
+        "evidence": "Två randomiserade markberedningsförsök; tall, 17 år."
+      },
+      {
+        "id": "roth2023",
+        "title": "Roth m.fl. (2023). Harvesting methods and soil carbon in boreal Scots pine forests.",
+        "doi": "10.1016/j.foreco.2023.121144",
+        "url": "https://doi.org/10.1016/j.foreco.2023.121144",
+        "location": "Metod 2.2 och resultat",
+        "accessed": "2026-12-08",
+        "evidence": "O-horisont och mineraljord 0–10 cm; inte samma djup som modellens SOC."
+      },
+      {
+        "id": "ipcc2019",
+        "title": "IPCC (2019), volym 4, kapitel 12, ekvation 12.2.",
+        "url": "https://www.ipcc-nggip.iges.or.jp/public/2019rf/pdf/4_Volume4/19R_V4_Ch12_HarvestedWoodProducts.pdf",
+        "accessed": "2026-12-08",
+        "evidence": "Beräkningsmetod, inte fältförsök."
+      }
+    ],
+    "records": [
+      {
+        "id": "G23-PS2",
+        "source": "grelle2023",
+        "evidence": "Fältmätning",
+        "site": "Toftaholm PS2",
+        "metric": "Levande trädbiomassa inklusive rötter, t torrsubstans/ha",
+        "observed": 19.6,
+        "standardError": 2,
+        "predicted": 16.527568049573887,
+        "error": -3.0724319504261146,
+        "observedToModelRatio": 1.1858974013121868,
+        "status": "Art-/åldersproxy; ingen exakt validering",
+        "comparability": "partial",
+        "usedForCalibration": false,
+        "limitation": "67 % av biomassan var lövträd. Ren gran är en artproxy; ingen full beståndsvalidering.",
+        "inputs": {
+          "projectName": "Nytt skogsscenario",
+          "areaHa": 1,
+          "analysisYears": 10,
+          "startYear": 2026,
+          "projectType": "new",
+          "region": "south",
+          "disturbanceLevel": "off",
+          "salvageShare": 0.7,
+          "domEquilibrium": true,
+          "projectForestScenario": "natural",
+          "projectSpecies": "spruce",
+          "projectProductivityMethod": "h100",
+          "projectProductivityValue": 33,
+          "projectPineSiteClass": "normal",
+          "projectMixedSpruceShare": 0.5,
+          "projectStartAge": 0,
+          "initialLiveC": 0,
+          "ageShare0to20": 0.3,
+          "ageShare21to40": 0.28,
+          "ageShare41to60": 0.2,
+          "ageShare61to80": 0.12,
+          "ageShare81to100": 0.05,
+          "ageShare101to120": 0.03,
+          "ageShare121to140": 0.02,
+          "landscapeProtectOldest": true,
+          "landscapeBacklogYears": 20,
+          "mixNatural": 0.2,
+          "mixConventional": 0.47,
+          "mixExtended": 0,
+          "mixContinuous": 0.33,
+          "mixIntensive": 0,
+          "referenceScenario": "continuedLandUse",
+          "referenceForestScenario": "conventional",
+          "referenceSpeciesMode": "same",
+          "referenceSpecies": "spruce",
+          "referenceProductivityMode": "same",
+          "referenceProductivityMethod": "h100",
+          "referenceProductivityValue": 24,
+          "referencePineSiteClass": "normal",
+          "referenceMixedSpruceShare": 0.5,
+          "referenceStartAge": 0,
+          "includeSoilDom": false,
+          "currentLandUse": "forest",
+          "soilType": "mineral",
+          "restorationScenario": "notApplicable",
+          "initialSoc0to50": 80,
+          "initialDom": 10,
+          "referenceSoilMethod": "internal",
+          "gisRefSocChange": 0,
+          "gisRefDomChange": 0,
+          "extensionYears": 30,
+          "thinningCount": 0,
+          "thinningShare": 0.25,
+          "ccfMethod": "target",
+          "ccfUpperStock": 250,
+          "ccfLowerStock": 150,
+          "ccfInterval": 20,
+          "ccfRemoval": 0.3,
+          "ccfGrowthFactor": 1.06,
+          "ccfFirstCutFraction": 0.6,
+          "ccfStructuralAge": 70,
+          "breedingGain": 0,
+          "intensiveGrowthBoost": 0.15,
+          "intensiveGrotShare": 0.65,
+          "grotShare": 0.3,
+          "retentionShare": 0,
+          "clearcutHumusLoss": 0.15,
+          "systemBoundary": "ecosystem",
+          "substitutionSet": "lowDecarb",
+          "customDfSawnwood": 0.9,
+          "customDfPaper": 0.1,
+          "customDfEnergy": 0.5,
+          "hwpHalfLifeSawnwood": 35,
+          "hwpHalfLifePaper": 2,
+          "productSawnFinal": 0.3,
+          "productPaperFinal": 0.4,
+          "productSawnCcf": 0.38,
+          "productPaperCcf": 0.32,
+          "productSawnThinning": 0.1,
+          "productPaperThinning": 0.6,
+          "structuralShareProject": 0,
+          "structuralShareReference": 0,
+          "structuralHalfLife": 100,
+          "includeStructural": true,
+          "referenceProtectedShare": 0,
+          "growthMultiplier": 1,
+          "soilRateMultiplier": 1,
+          "landFactorMultiplier": 1
+        }
+      },
+      {
+        "id": "G23-PN",
+        "source": "grelle2023",
+        "evidence": "Fältmätning",
+        "site": "Skyttorp PN",
+        "metric": "Levande trädbiomassa inklusive rötter, t torrsubstans/ha",
+        "observed": 46.1,
+        "standardError": null,
+        "predicted": 22.547629452957516,
+        "error": -23.552370547042486,
+        "observedToModelRatio": 2.0445608304935656,
+        "status": "Art-/åldersproxy; ingen exakt validering",
+        "comparability": "partial",
+        "usedForCalibration": false,
+        "limitation": "Inventering 17 år efter störning, föryngring två år senare. Blandbestånd och Götalandsprofil i Svealand; H100 ligger i övre delen av tabellintervallet.",
+        "inputs": {
+          "projectName": "Nytt skogsscenario",
+          "areaHa": 1,
+          "analysisYears": 15,
+          "startYear": 2026,
+          "projectType": "new",
+          "region": "south",
+          "disturbanceLevel": "off",
+          "salvageShare": 0.7,
+          "domEquilibrium": true,
+          "projectForestScenario": "natural",
+          "projectSpecies": "pine",
+          "projectProductivityMethod": "h100",
+          "projectProductivityValue": 29,
+          "projectPineSiteClass": "normal",
+          "projectMixedSpruceShare": 0.5,
+          "projectStartAge": 0,
+          "initialLiveC": 0,
+          "ageShare0to20": 0.3,
+          "ageShare21to40": 0.28,
+          "ageShare41to60": 0.2,
+          "ageShare61to80": 0.12,
+          "ageShare81to100": 0.05,
+          "ageShare101to120": 0.03,
+          "ageShare121to140": 0.02,
+          "landscapeProtectOldest": true,
+          "landscapeBacklogYears": 20,
+          "mixNatural": 0.2,
+          "mixConventional": 0.47,
+          "mixExtended": 0,
+          "mixContinuous": 0.33,
+          "mixIntensive": 0,
+          "referenceScenario": "continuedLandUse",
+          "referenceForestScenario": "conventional",
+          "referenceSpeciesMode": "same",
+          "referenceSpecies": "spruce",
+          "referenceProductivityMode": "same",
+          "referenceProductivityMethod": "h100",
+          "referenceProductivityValue": 24,
+          "referencePineSiteClass": "normal",
+          "referenceMixedSpruceShare": 0.5,
+          "referenceStartAge": 0,
+          "includeSoilDom": false,
+          "currentLandUse": "forest",
+          "soilType": "mineral",
+          "restorationScenario": "notApplicable",
+          "initialSoc0to50": 80,
+          "initialDom": 10,
+          "referenceSoilMethod": "internal",
+          "gisRefSocChange": 0,
+          "gisRefDomChange": 0,
+          "extensionYears": 30,
+          "thinningCount": 0,
+          "thinningShare": 0.25,
+          "ccfMethod": "target",
+          "ccfUpperStock": 250,
+          "ccfLowerStock": 150,
+          "ccfInterval": 20,
+          "ccfRemoval": 0.3,
+          "ccfGrowthFactor": 1.06,
+          "ccfFirstCutFraction": 0.6,
+          "ccfStructuralAge": 70,
+          "breedingGain": 0,
+          "intensiveGrowthBoost": 0.15,
+          "intensiveGrotShare": 0.65,
+          "grotShare": 0.3,
+          "retentionShare": 0,
+          "clearcutHumusLoss": 0.15,
+          "systemBoundary": "ecosystem",
+          "substitutionSet": "lowDecarb",
+          "customDfSawnwood": 0.9,
+          "customDfPaper": 0.1,
+          "customDfEnergy": 0.5,
+          "hwpHalfLifeSawnwood": 35,
+          "hwpHalfLifePaper": 2,
+          "productSawnFinal": 0.3,
+          "productPaperFinal": 0.4,
+          "productSawnCcf": 0.38,
+          "productPaperCcf": 0.32,
+          "productSawnThinning": 0.1,
+          "productPaperThinning": 0.6,
+          "structuralShareProject": 0,
+          "structuralShareReference": 0,
+          "structuralHalfLife": 100,
+          "includeStructural": true,
+          "referenceProtectedShare": 0,
+          "growthMultiplier": 1,
+          "soilRateMultiplier": 1,
+          "landFactorMultiplier": 1
+        }
+      },
+      {
+        "id": "S26-Hagfors",
+        "source": "stromgren2026",
+        "evidence": "Markberedningsförsök",
+        "site": "Hagfors",
+        "metric": "Kvot trädkol harvat/oharvat vid 17 år",
+        "observed": 1.5,
+        "observationApproximate": true,
+        "predicted": 1,
+        "controlTreeC": 9.06865937656924,
+        "treatedTreeC": 9.06865937656924,
+        "status": "Process saknas",
+        "comparability": "missing_process",
+        "usedForCalibration": false,
+        "limitation": "Försöket visar cirka 50 % högre trädkol. Ingen separat markberedningsrespons finns i motorn; oförändrade indata visar modellens begränsning, inte ett nollfynd.",
+        "inputs": {
+          "projectName": "Nytt skogsscenario",
+          "areaHa": 1,
+          "analysisYears": 17,
+          "startYear": 2026,
+          "projectType": "new",
+          "region": "south",
+          "disturbanceLevel": "off",
+          "salvageShare": 0.7,
+          "domEquilibrium": true,
+          "projectForestScenario": "natural",
+          "projectSpecies": "pine",
+          "projectProductivityMethod": "bonitet",
+          "projectProductivityValue": 5.9,
+          "projectPineSiteClass": "normal",
+          "projectMixedSpruceShare": 0.5,
+          "projectStartAge": 0,
+          "initialLiveC": 0,
+          "ageShare0to20": 0.3,
+          "ageShare21to40": 0.28,
+          "ageShare41to60": 0.2,
+          "ageShare61to80": 0.12,
+          "ageShare81to100": 0.05,
+          "ageShare101to120": 0.03,
+          "ageShare121to140": 0.02,
+          "landscapeProtectOldest": true,
+          "landscapeBacklogYears": 20,
+          "mixNatural": 0.2,
+          "mixConventional": 0.47,
+          "mixExtended": 0,
+          "mixContinuous": 0.33,
+          "mixIntensive": 0,
+          "referenceScenario": "continuedLandUse",
+          "referenceForestScenario": "conventional",
+          "referenceSpeciesMode": "same",
+          "referenceSpecies": "spruce",
+          "referenceProductivityMode": "same",
+          "referenceProductivityMethod": "h100",
+          "referenceProductivityValue": 24,
+          "referencePineSiteClass": "normal",
+          "referenceMixedSpruceShare": 0.5,
+          "referenceStartAge": 0,
+          "includeSoilDom": false,
+          "currentLandUse": "forest",
+          "soilType": "mineral",
+          "restorationScenario": "notApplicable",
+          "initialSoc0to50": 80,
+          "initialDom": 10,
+          "referenceSoilMethod": "internal",
+          "gisRefSocChange": 0,
+          "gisRefDomChange": 0,
+          "extensionYears": 30,
+          "thinningCount": 0,
+          "thinningShare": 0.25,
+          "ccfMethod": "target",
+          "ccfUpperStock": 250,
+          "ccfLowerStock": 150,
+          "ccfInterval": 20,
+          "ccfRemoval": 0.3,
+          "ccfGrowthFactor": 1.06,
+          "ccfFirstCutFraction": 0.6,
+          "ccfStructuralAge": 70,
+          "breedingGain": 0,
+          "intensiveGrowthBoost": 0.15,
+          "intensiveGrotShare": 0.65,
+          "grotShare": 0.3,
+          "retentionShare": 0,
+          "clearcutHumusLoss": 0.15,
+          "systemBoundary": "ecosystem",
+          "substitutionSet": "lowDecarb",
+          "customDfSawnwood": 0.9,
+          "customDfPaper": 0.1,
+          "customDfEnergy": 0.5,
+          "hwpHalfLifeSawnwood": 35,
+          "hwpHalfLifePaper": 2,
+          "productSawnFinal": 0.3,
+          "productPaperFinal": 0.4,
+          "productSawnCcf": 0.38,
+          "productPaperCcf": 0.32,
+          "productSawnThinning": 0.1,
+          "productPaperThinning": 0.6,
+          "structuralShareProject": 0,
+          "structuralShareReference": 0,
+          "structuralHalfLife": 100,
+          "includeStructural": true,
+          "referenceProtectedShare": 0,
+          "growthMultiplier": 1,
+          "soilRateMultiplier": 1,
+          "landFactorMultiplier": 1
+        }
+      },
+      {
+        "id": "S26-Nissafors",
+        "source": "stromgren2026",
+        "evidence": "Markberedningsförsök",
+        "site": "Nissafors",
+        "metric": "Kvot trädkol harvat/oharvat vid 17 år",
+        "observed": 1.5,
+        "observationApproximate": true,
+        "predicted": 1,
+        "controlTreeC": 8.270163980727146,
+        "treatedTreeC": 8.270163980727146,
+        "status": "Process saknas",
+        "comparability": "missing_process",
+        "usedForCalibration": false,
+        "limitation": "Försöket visar cirka 50 % högre trädkol. Ingen separat markberedningsrespons finns i motorn; oförändrade indata visar modellens begränsning, inte ett nollfynd.",
+        "inputs": {
+          "projectName": "Nytt skogsscenario",
+          "areaHa": 1,
+          "analysisYears": 17,
+          "startYear": 2026,
+          "projectType": "new",
+          "region": "south",
+          "disturbanceLevel": "off",
+          "salvageShare": 0.7,
+          "domEquilibrium": true,
+          "projectForestScenario": "natural",
+          "projectSpecies": "pine",
+          "projectProductivityMethod": "bonitet",
+          "projectProductivityValue": 5.5,
+          "projectPineSiteClass": "normal",
+          "projectMixedSpruceShare": 0.5,
+          "projectStartAge": 0,
+          "initialLiveC": 0,
+          "ageShare0to20": 0.3,
+          "ageShare21to40": 0.28,
+          "ageShare41to60": 0.2,
+          "ageShare61to80": 0.12,
+          "ageShare81to100": 0.05,
+          "ageShare101to120": 0.03,
+          "ageShare121to140": 0.02,
+          "landscapeProtectOldest": true,
+          "landscapeBacklogYears": 20,
+          "mixNatural": 0.2,
+          "mixConventional": 0.47,
+          "mixExtended": 0,
+          "mixContinuous": 0.33,
+          "mixIntensive": 0,
+          "referenceScenario": "continuedLandUse",
+          "referenceForestScenario": "conventional",
+          "referenceSpeciesMode": "same",
+          "referenceSpecies": "spruce",
+          "referenceProductivityMode": "same",
+          "referenceProductivityMethod": "h100",
+          "referenceProductivityValue": 24,
+          "referencePineSiteClass": "normal",
+          "referenceMixedSpruceShare": 0.5,
+          "referenceStartAge": 0,
+          "includeSoilDom": false,
+          "currentLandUse": "forest",
+          "soilType": "mineral",
+          "restorationScenario": "notApplicable",
+          "initialSoc0to50": 80,
+          "initialDom": 10,
+          "referenceSoilMethod": "internal",
+          "gisRefSocChange": 0,
+          "gisRefDomChange": 0,
+          "extensionYears": 30,
+          "thinningCount": 0,
+          "thinningShare": 0.25,
+          "ccfMethod": "target",
+          "ccfUpperStock": 250,
+          "ccfLowerStock": 150,
+          "ccfInterval": 20,
+          "ccfRemoval": 0.3,
+          "ccfGrowthFactor": 1.06,
+          "ccfFirstCutFraction": 0.6,
+          "ccfStructuralAge": 70,
+          "breedingGain": 0,
+          "intensiveGrowthBoost": 0.15,
+          "intensiveGrotShare": 0.65,
+          "grotShare": 0.3,
+          "retentionShare": 0,
+          "clearcutHumusLoss": 0.15,
+          "systemBoundary": "ecosystem",
+          "substitutionSet": "lowDecarb",
+          "customDfSawnwood": 0.9,
+          "customDfPaper": 0.1,
+          "customDfEnergy": 0.5,
+          "hwpHalfLifeSawnwood": 35,
+          "hwpHalfLifePaper": 2,
+          "productSawnFinal": 0.3,
+          "productPaperFinal": 0.4,
+          "productSawnCcf": 0.38,
+          "productPaperCcf": 0.32,
+          "productSawnThinning": 0.1,
+          "productPaperThinning": 0.6,
+          "structuralShareProject": 0,
+          "structuralShareReference": 0,
+          "structuralHalfLife": 100,
+          "includeStructural": true,
+          "referenceProtectedShare": 0,
+          "growthMultiplier": 1,
+          "soilRateMultiplier": 1,
+          "landFactorMultiplier": 1
+        }
+      },
+      {
+        "id": "R23-SOC",
+        "source": "roth2023",
+        "evidence": "Avverkningsförsök",
+        "metric": "SOC O-horisont + 0–10 cm",
+        "observed": null,
+        "predicted": null,
+        "status": "Ej jämförbart markdjup",
+        "comparability": "depth_mismatch",
+        "usedForCalibration": false,
+        "limitation": "Ingen signifikant skillnad kan inte översättas till exakt noll; motorn räknar SOC 0–50 cm och saknar djupupplösning."
+      }
+    ],
+    "note": "Fältmätningar och behandlingsförsök särredovisas. Inga nya förval har anpassats till dessa kontrollutfall. Avvikelser och saknade processer ingår inte i simuleringskvantilernas statistiska täckning."
+  }
+}

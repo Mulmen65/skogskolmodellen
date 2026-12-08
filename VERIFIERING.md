@@ -1,3 +1,5 @@
+> Aktuell version är 10.5. Se [UPPDATERING_10_5.md](UPPDATERING_10_5.md) för rättningar, tester och begränsningar. Texten nedan gäller den historiska 10.4-leveransen.
+
 # Verifiering av Streamlit-utgåvan
 
 Datum: 26 oktober 2026. Modell: **10.4**. Apputgåva: **10.4-streamlit.1**.

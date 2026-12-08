@@ -416,7 +416,7 @@ td.negative { color: var(--red); }
 @media (max-width: 750px) { .study-active .study-values { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 
 
-/* Version 10.4: figures for the 40 literature comparisons and active scenario. */
+/* Version 10.5: figures for the 40 literature comparisons and active scenario. */
 .source-insight { margin: 14px 0 18px; padding: 19px; background: var(--surface); border: 1px solid var(--accent-border); border-radius: var(--radius-lg); box-shadow: var(--shadow); }
 .source-insight p { color: var(--ink-soft); line-height: 1.55; margin: 9px 0; font-size: .88rem; }
 .source-insight-head { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; align-items: center; }
@@ -745,6 +745,13 @@ td.negative { color: var(--red); }
           </div>
         </details>
 
+<details open class="input-section"><summary><span>8</span> Uppdatering 10.5 och osäkerhet</summary><div class="section-body">
+<p>Markkol jämförs symmetriskt på befintlig skogsmark. Produktlagren använder exakt avklingning. Ekosystem utesluter produkter. CCF-faktor 1,06 och humusförlust 15 % är scenariovärden. Flerparameteranalys och försökskontroller finns i Streamlit-appen.</p>
+<label class="field"><span>Fri utveckling i skogsreferensen (%)</span><input id="referenceProtectedShare" type="number" min="0" max="100" step="5" value="0"></label>
+<label class="field"><span>Tillväxtmultiplikator</span><input id="growthMultiplier" type="number" min="0.1" max="2" step="0.05" value="1"></label>
+<label class="field"><span>Multiplikator för nedbrytning</span><input id="soilRateMultiplier" type="number" min="0.25" max="2" step="0.05" value="1"></label>
+<label class="field"><span>Multiplikator för markschabloner</span><input id="landFactorMultiplier" type="number" min="0" max="3" step="0.1" value="1"></label>
+</div></details>
         <details open class="input-section">
           <summary><span>4</span> Markkol, DOM och GIS</summary>
           <div class="section-body">
@@ -1117,7 +1124,7 @@ td.negative { color: var(--red); }
 
   <footer class="site-footer">
     <div><strong>Integritet:</strong> beräkningen sker lokalt i webbläsaren. Indata skickas inte till någon databas.</div>
-    <div>Webbversion 4.4 · modell v<span id="modelVersion">10.4</span> · 40 studiebaserade referenskontroller med scenariospann.</div>
+    <div>Webbversion 4.4 · modell v<span id="modelVersion">10.5</span> · 40 studiebaserade referenskontroller med scenariospann.</div>
   </footer>
 
   <dialog id="methodDialog" class="method-dialog">
@@ -1281,7 +1288,7 @@ td.negative { color: var(--red); }
         <section id="ref40" aria-labelledby="checksTitle">
           <span class="section-kicker">40 kontroller · studie mot modell</span>
           <h3 id="checksTitle">Publicerade resultat och simuleringens osäkerhet</h3>
-          <p>27 publicerade tecken ur tabell 13.1, åtta svenska utfall från Stål m.fl. (2024) och fem jämförelser från IVL (2026). Varje rad använder beräknade årsserier från modell 10.4. Ett studiefall kan laddas i huvudmodellen.</p>
+          <p>27 publicerade tecken ur tabell 13.1, åtta svenska utfall från Stål m.fl. (2024) och fem jämförelser från IVL (2026). Varje rad använder beräknade årsserier från modell 10.5. Ett studiefall kan laddas i huvudmodellen.</p>
           <p><strong>Scenariospann, inte konfidensintervall:</strong> lägsta och högsta värde bland grundkörning och fyra körningar med tillväxtfaktor ±0,15 samt blädningsuttagsandel ±8 procentenheter eller målförråd ±30/20 m³sk/ha. Stål och IVL kan ha andra osäkerheter som inte täcks här. ”Förenligt (proxy)” för IVL:s ”likartat” innebär en illustrativ gräns 0,85–1,15, inte ett publicerat intervall. n.d. betyder absolut skillnad högst 2 tC/ha i modellen.</p>
           <p><strong>Kalibrering:</strong> bara Ståls 47 % högre CCF-förråd än vid starten och uttagskvoten 0,85 styr valet av standardfaktor 1,06. Övriga källutfall och tecken har inte använts vid optimeringen. Kvarstående avvikelser visas i tabellen. För finska/norska fall, avvikande mark, tidsperioder och ej modellerade processer är kontrollerna scenarioproxyer.</p>
           <p class="field-help" id="checksStatus" role="status">Starta beräkningen genom att öppna Referenskontroll.</p>
@@ -1299,7 +1306,7 @@ td.negative { color: var(--red); }
             <div id="checkCharts" class="reference-grid"></div>
           </div>
           <details class="validation-table-details"><summary>Visa alla 40 resultat som tabell</summary>
-          <div class="table-scroll"><table class="validation-table"><caption class="field-help" style="caption-side:bottom;text-align:left">Alla 40 rader avser kontinuitetsskogsbruk relativt trakthyggesbruk. Tecken i T01–T27: CCF minus RF för förändring från samma start. I01–I05 simulerar 20 % gemensamt skydd. Scenariospannet gäller modellen ensam.</caption><thead><tr><th>Nr</th><th class="left">Studie och jämförelse</th><th class="left">Publicerat</th><th>Modell 10.4</th><th>Scenariospann</th><th class="left">Tolkning</th><th>Scenario</th></tr></thead><tbody id="checksBody"><tr><td colspan="7">Körs vid öppning …</td></tr></tbody></table></div></details>
+          <div class="table-scroll"><table class="validation-table"><caption class="field-help" style="caption-side:bottom;text-align:left">Alla 40 rader avser kontinuitetsskogsbruk relativt trakthyggesbruk. Tecken i T01–T27: CCF minus RF för förändring från samma start. I01–I05 simulerar 20 % gemensamt skydd. Scenariospannet gäller modellen ensam.</caption><thead><tr><th>Nr</th><th class="left">Studie och jämförelse</th><th class="left">Publicerat</th><th>Modell 10.5</th><th>Scenariospann</th><th class="left">Tolkning</th><th>Scenario</th></tr></thead><tbody id="checksBody"><tr><td colspan="7">Körs vid öppning …</td></tr></tbody></table></div></details>
         </section>
       </div>
       <div class="dialog-footer"><button class="button button-primary" value="cancel">Stäng</button></div>
@@ -1318,7 +1325,7 @@ td.negative { color: var(--red); }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const MODEL_VERSION = '10.4'; // Fit mot Stål 2024, se kalibreringsavsnittet.
+  const MODEL_VERSION = '10.5'; // Fit mot Stål 2024, se kalibreringsavsnittet.
   const CO2_PER_C = 44 / 12;
 
   const SPECIES_LABELS = {
@@ -1524,6 +1531,10 @@ td.negative { color: var(--red); }
     structuralShareReference: 0,
     structuralHalfLife: 100,
     includeStructural: true,
+    referenceProtectedShare: 0,
+    growthMultiplier: 1,
+    soilRateMultiplier: 1,
+    landFactorMultiplier: 1,
   });
 
   function numberOr(value, fallback) {
@@ -1541,6 +1552,10 @@ td.negative { color: var(--red); }
     const d = DEFAULT_INPUTS;
     const i = Object.assign({}, d, raw || {});
     const num = (key, min, max) => clamp(numberOr(i[key], d[key]), min, max);
+    i.referenceProtectedShare = num('referenceProtectedShare', 0, 1);
+    i.growthMultiplier = num('growthMultiplier', 0.1, 2);
+    i.soilRateMultiplier = num('soilRateMultiplier', 0.25, 2);
+    i.landFactorMultiplier = num('landFactorMultiplier', 0, 3);
     i.areaHa = num('areaHa', 0.0001, 1e7);
     i.analysisYears = Math.round(num('analysisYears', 1, 300));
     i.startYear = Math.round(num('startYear', 1900, 2200));
@@ -1808,11 +1823,17 @@ td.negative { color: var(--red); }
   }
 
   const SERIES_KEYS = ['live', 'deadwood', 'humus', 'soc', 'hwpSawn', 'hwpPaper', 'substCum', 'substAnnual',
-    'mortality', 'residue', 'litter', 'harvestStemC', 'harvestTotalC', 'harvestM3', 'energyC', 'sawnIn', 'paperIn', 'structural', 'structIn',
+    'exportC', 'mortality', 'residue', 'litter', 'harvestStemC', 'harvestTotalC', 'harvestM3', 'energyC', 'sawnIn', 'paperIn', 'structural', 'structIn',
     'rh', 'stormC', 'pLit', 'pFine', 'pCoarse', 'pHum'];
 
   // Simulerar ett bestånd med en ren skötselmetod och ett konkret trädslag, år för år.
   // firstActionYear skjuter upp första slutavverkning/blädning (landskapsläge).
+  function fodStep(stock, inflow, halfLife) {
+    const k = Math.LN2 / halfLife, r = Math.exp(-k);
+    const next = stock * r + inflow * (-Math.expm1(-k)) / k;
+    return {stock: next, discarded: Math.max(0, stock + inflow - next)};
+  }
+
   function runForest(opts) {
     const {scenario, config, startAge, initialLiveC, years, params, factors, applyLandUseFactors, includeSoil,
       initialSoc, initialDom, startYear} = opts;
@@ -1948,6 +1969,7 @@ td.negative { color: var(--red); }
         mortRate = mortalityRateAtAge(age, p, mortalityMode, sc);
         effAge = age;
       }
+      increment *= params.growthMultiplier;
       const mortality = liveStart * mortRate;
       live = Math.max(0, liveStart + increment - mortality);
       age += 1;
@@ -1975,12 +1997,11 @@ td.negative { color: var(--red); }
       const paperIn = stemC * paperShare + stormStemSalvaged * params.productPaperThinning;
       const energyIn = stemC * Math.max(0, 1 - sawnShare - paperShare) + grotC
         + stormStemSalvaged * Math.max(0, 1 - params.productPaperThinning);
-      const discardSawn = hwpSawn * kSawn;
-      const discardPaper = hwpPaper * kPaper;
-      const discardStruct = structural * kStruct;
-      hwpSawn = hwpSawn - discardSawn + sawnIn;
-      hwpPaper = hwpPaper - discardPaper + paperIn;
-      structural = structural - discardStruct + structIn;
+      const sw = fodStep(hwpSawn, sawnIn, params.hwpHalfLifeSawnwood);
+      const pp = fodStep(hwpPaper, paperIn, params.hwpHalfLifePaper);
+      const st = fodStep(structural, structIn, params.structuralHalfLife);
+      const discardSawn = sw.discarded, discardPaper = pp.discarded, discardStruct = st.discarded;
+      hwpSawn = sw.stock; hwpPaper = pp.stock; structural = st.stock;
       const df = substitutionFactors(params, startYear + y);
       const substAnnual = sawnTotal * df.sawnwood + paperIn * df.paper + energyIn * df.energy
         + (discardSawn + (carve ? discardStruct : 0)) * df.eolSawnwood + discardPaper * df.eolPaper;
@@ -1994,9 +2015,9 @@ td.negative { color: var(--red); }
         const toCoarse = mortality * coarseFracMort + resCoarse + Math.max(0, stormDead - storm * fineFrac);
         litterIn = litterMax * (1 - Math.exp(-liveStart / SOIL.litterHalfLive)) + SOIL.groundLitter
           + SOIL.groundOpen * Math.exp(-liveStart / SOIL.openHalfLive);
-        const dLit = lit * SOIL.kLitter;
-        const dFine = fine * SOIL.kFine;
-        const dCoarse = coarse * p.deadwoodDecay;
+        const dLit = lit * SOIL.kLitter * params.soilRateMultiplier;
+        const dFine = fine * SOIL.kFine * params.soilRateMultiplier;
+        const dCoarse = coarse * p.deadwoodDecay * params.soilRateMultiplier;
         lit += litterIn - dLit;
         fine += toFine - dFine;
         coarse += toCoarse - dCoarse;
@@ -2008,14 +2029,15 @@ td.negative { color: var(--red); }
           humusLoss = humusLossPerYear;
           humusLossYears -= 1;
         }
-        const dHum = hum * SOIL.kHumus;
+        const dHum = hum * SOIL.kHumus * params.soilRateMultiplier;
         const socIn = dHum * SOIL.sHumus;
-        const socOut = (soc - initialSoc) * SOIL.kSoc;
+        const socOut = (soc - initialSoc) * SOIL.kSoc * params.soilRateMultiplier;
         hum = Math.max(0, hum + humIn + domF - dHum - humusLoss);
         soc = Math.max(0, soc + socF + socIn - socOut);
         rh = (dLit + dFine + dCoarse - humIn) + (dHum - socIn) + socOut + humusLoss;
       }
 
+      out.exportC[y] = stemC + grotC + stormStemSalvaged;
       out.live[y] = live;
       out.age[y] = age;
       out.event[y] = event;
@@ -2223,14 +2245,14 @@ td.negative { color: var(--red); }
     for (let t = 0; t < run.live.length; t += 1) {
       if (t > 0) {
         const df = substitutionFactors(i, i.startYear + t);
-        const extra = poolSawn * Math.pow(1 - kSawn, t - 1) * kSawn * df.eolSawnwood
-          + poolPaper * Math.pow(1 - kPaper, t - 1) * kPaper * df.eolPaper;
+        const extra = poolSawn * Math.exp(-kSawn * (t - 1)) * (-Math.expm1(-kSawn)) * df.eolSawnwood
+          + poolPaper * Math.exp(-kPaper * (t - 1)) * (-Math.expm1(-kPaper)) * df.eolPaper;
         cum += extra;
         run.substAnnual[t] += extra;
       }
       run.substCum[t] += cum;
-      run.hwpSawn[t] += poolSawn * Math.pow(1 - kSawn, t);
-      run.hwpPaper[t] += poolPaper * Math.pow(1 - kPaper, t);
+      run.hwpSawn[t] += poolSawn * Math.exp(-kSawn * t);
+      run.hwpPaper[t] += poolPaper * Math.exp(-kPaper * t);
     }
   }
 
@@ -2263,7 +2285,7 @@ td.negative { color: var(--red); }
   }
 
   function boundaryStock(run, t, boundary, includeStruct) {
-    const struct = includeStruct ? run.structural[t] : 0;
+    const struct = includeStruct && boundary !== 'ecosystem' ? run.structural[t] : 0;
     return boundaryStockBase(run, t, boundary) + struct;
   }
   function boundaryStockBase(run, t, boundary) {
@@ -2291,8 +2313,19 @@ td.negative { color: var(--red); }
     const projectCurve = {bonitet: bonitetFromForestConfig(projectConfig)};
     const refCurve = {bonitet: bonitetFromForestConfig(refConfig)};
     const landKey = landFactorKey(i);
-    const factors = LAND_FACTORS[landKey] || LAND_FACTORS['unknown|mineral|notApplicable'];
-    const warnings = [];
+    const rawFactors = LAND_FACTORS[landKey] || LAND_FACTORS['unknown|mineral|notApplicable'];
+    const scaleFactors = f => Object.fromEntries(Object.entries(f).map(([k,v]) =>
+      [k, typeof v === 'number' ? v * i.landFactorMultiplier : v]));
+    const factors = scaleFactors(rawFactors);
+    // Bakgrund på befintlig skogsmark är gemensam. Övergångsschabloner används bara vid markomställning.
+    const forestFactors = scaleFactors(Object.assign({}, LAND_FACTORS['unknown|mineral|notApplicable'],
+      i.soilType === 'organic' ? {soc1to20:-1.2, soc21to100:-1.2, soc101plus:-1.2, refSoc:-1.2} : {}));
+    const projectFactors = i.currentLandUse === 'forest' ? forestFactors : factors;
+    const warnings = [
+      'Version 10.5: planeringsmodell. Faktor 1,06 och humusförlust 15 % är kvarvarande scenariovärden, inte generellt fältvaliderade konstanter.',
+      'NEP-proxyn återlägger virkesexport till ekosystemets lagerändring; laterala flöden och alla växthusgaser ingår inte.'
+    ];
+    if (i.projectForestScenario === 'intensive') warnings.push('Intensivpåslaget är ett tillväxtscenario. Kvävedos, N2O och gödseltillverkning ingår inte; resultatet är inte gödslingens fulla klimatnetto.');
     const params = i;
     const existing = i.projectType === 'existing';
     const landscape = i.projectType === 'landscape';
@@ -2338,7 +2371,7 @@ td.negative { color: var(--red); }
     capCheck(i.structuralShareProject, 'projektet');
     if (i.referenceScenario === 'conventionalForest') capCheck(i.structuralShareReference, 'referensen');
     if ((i.structuralShareProject > 0 || i.structuralShareReference > 0) && i.includeStructural) {
-      warnings.push('Inbyggt stomvirke ingår i nettoresultatet och redovisas separat. Lagringen i byggnader ingår i den nationella rapporteringen endast som en del av träprodukter och räknas inte som ett separat upptag.');
+      warnings.push((i.systemBoundary === 'ecosystem' ? 'Ekosystemgränsen utesluter stomvirket. ' : '') + 'Inbyggt stomvirke ingår endast inom produktgränser i nettoresultatet och redovisas separat. Lagringen i byggnader ingår i den nationella rapporteringen endast som en del av träprodukter och räknas inte som ett separat upptag.');
     } else if (i.structuralShareProject > 0 || i.structuralShareReference > 0) {
       warnings.push('Inbyggt stomvirke redovisas separat men ingår inte i nettoresultatet, som då beräknas precis som utan stomvirke.');
     }
@@ -2364,12 +2397,18 @@ td.negative { color: var(--red); }
     const initLive = existing ? i.initialLiveC : 0;
     const useEq = i.includeSoilDom && (landscape || (existing && i.currentLandUse === 'forest' && i.domEquilibrium));
     const dom0 = useEq ? spinUpDom(i, projectConfig, common) : null;
-    const prun = new Runner(Object.assign({}, common, {applyLandUseFactors: true, structuralShare: i.structuralShareProject}), i, dom0);
+    const prun = new Runner(Object.assign({}, common, {factors: projectFactors, applyLandUseFactors: true, structuralShare: i.structuralShareProject}), i, dom0);
     const project = prun.management(i.projectForestScenario, projectConfig, startP, initLive, landscape);
-    const rrun = new Runner(Object.assign({}, common, {applyLandUseFactors: false, structuralShare: i.structuralShareReference}), i, dom0);
+    const refParams = Object.assign({}, i, {mixNatural:i.referenceProtectedShare,
+      mixConventional:0, mixExtended:0, mixContinuous:0, mixIntensive:0});
+    const refMixKey = {conventional:'mixConventional', extended:'mixExtended', continuous:'mixContinuous', intensive:'mixIntensive'}[i.referenceForestScenario];
+    if (refMixKey) refParams[refMixKey] = 1 - i.referenceProtectedShare;
+    else refParams.mixNatural = 1;
+    const rrun = new Runner(Object.assign({}, common, {factors:forestFactors, applyLandUseFactors:true,
+      structuralShare:i.structuralShareReference}), refParams, dom0);
     let reference;
     if (i.referenceScenario === 'conventionalForest') {
-      reference = rrun.management(i.referenceForestScenario, refConfig, startR, initLive, landscape);
+      reference = rrun.management(i.referenceProtectedShare > 0 ? 'mix' : i.referenceForestScenario, refConfig, startR, initLive, landscape);
     } else {
       reference = staticReference(i, factors,
         landscape ? project.live[0] : (existing ? i.initialLiveC : 0),
@@ -2390,7 +2429,7 @@ td.negative { color: var(--red); }
 
     const rows = [];
     const boundary = i.systemBoundary;
-    const inc = i.includeStructural;
+    const inc = i.includeStructural && boundary !== 'ecosystem';
     const p0 = {eco: boundaryStock(project, 0, 'ecosystem'), hwp: boundaryStock(project, 0, 'hwp'), sub: boundaryStock(project, 0, 'substitution')};
     const r0 = {eco: boundaryStock(reference, 0, 'ecosystem'), hwp: boundaryStock(reference, 0, 'hwp'), sub: boundaryStock(reference, 0, 'substitution')};
     const netSeries = {ecosystem: [], hwp: [], substitution: [], structural: []};
@@ -2431,6 +2470,7 @@ td.negative { color: var(--red); }
         projectHumusC: project.humus[t],
         projectSocC: project.soc[t],
         projectEcosystemC: pEco,
+        projectNepProxyC: t > 0 ? pEco - boundaryStock(project,t-1,'ecosystem') + project.exportC[t] : 0,
         projectHwpC: project.hwpSawn[t] + project.hwpPaper[t],
         projectHwpSawnC: project.hwpSawn[t],
         projectHwpPaperC: project.hwpPaper[t],
@@ -2463,6 +2503,9 @@ td.negative { color: var(--red); }
         referenceHumusC: reference.humus[t],
         referenceSocC: reference.soc[t],
         referenceEcosystemC: rEco,
+        referenceNepProxyC: t > 0 ? rEco - boundaryStock(reference,t-1,'ecosystem') + reference.exportC[t] : 0,
+        projectExportC: project.exportC[t],
+        referenceExportC: reference.exportC[t],
         referenceHwpC: reference.hwpSawn[t] + reference.hwpPaper[t],
         referenceSubstCumC: reference.substCum[t],
         referenceHarvestStemC: reference.harvestStemC[t],
@@ -2498,6 +2541,7 @@ td.negative { color: var(--red); }
       systemBoundary: boundary,
       systemBoundaryLabel: BOUNDARY_LABELS[boundary],
       projectScenarioLabel: SCENARIO_LABELS[i.projectForestScenario],
+      referenceProtectedShare: i.referenceProtectedShare,
       referenceScenarioLabel: i.referenceScenario === 'conventionalForest' ? SCENARIO_LABELS[i.referenceForestScenario] : null,
       projectBonitet: projectCurve.bonitet,
       referenceBonitet: refCurve.bonitet,
@@ -2581,6 +2625,7 @@ td.negative { color: var(--red); }
     NFI_GOTALAND_MEAN_BONITET,
     NFI_GOTALAND_INCREMENT_BY_AGE,
     LAND_FACTORS,
+    fodStep,
     normaliseInputs,
     bonitetFromForestConfig,
     projectForestConfig,
@@ -2603,8 +2648,7 @@ td.negative { color: var(--red); }
     compareScenarios,
   };
 });
-
-  </script>
+</script>
 <script>
 /* Publicerade tecken är observationer i tabellen, aldrig indata till simuleringen. */
 (function (root, factory) {
@@ -2841,6 +2885,7 @@ td.negative { color: var(--red); }
 
   const $ = (id) => document.getElementById(id);
   const allInputIds = [
+    'referenceProtectedShare','growthMultiplier','soilRateMultiplier','landFactorMultiplier',
     'projectName', 'areaHa', 'analysisYears', 'startYear', 'projectType', 'projectForestScenario', 'region',
     'domEquilibrium', 'disturbanceLevel', 'salvageShare',
     'ageShare0to20', 'ageShare21to40', 'ageShare41to60', 'ageShare61to80', 'ageShare81to100', 'ageShare101to120',
@@ -2862,6 +2907,7 @@ td.negative { color: var(--red); }
     'structuralShareProject', 'structuralShareReference', 'structuralHalfLife', 'includeStructural',
   ];
   const numericIds = new Set([
+    'referenceProtectedShare','growthMultiplier','soilRateMultiplier','landFactorMultiplier',
     'areaHa', 'analysisYears', 'startYear', 'projectProductivityValue', 'projectStartAge', 'initialLiveC',
     'referenceProductivityValue', 'referenceStartAge', 'initialSoc0to50', 'initialDom', 'gisRefSocChange',
     'gisRefDomChange', 'extensionYears', 'thinningCount', 'ccfInterval', 'ccfGrowthFactor', 'ccfStructuralAge',
@@ -2870,6 +2916,7 @@ td.negative { color: var(--red); }
   ]);
   // Visas i procent i gränssnittet men lagras som andel (0–1) i modellen.
   const percentIds = new Set([
+    'referenceProtectedShare',
     'projectMixedSpruceShare', 'referenceMixedSpruceShare',
     'mixNatural', 'mixConventional', 'mixExtended', 'mixContinuous', 'mixIntensive',
     'thinningShare', 'grotShare', 'retentionShare', 'clearcutHumusLoss', 'ccfRemoval', 'ccfFirstCutFraction',
@@ -2884,7 +2931,7 @@ td.negative { color: var(--red); }
     conventional: 'Slutavverkning vid normal omloppstid, med gallringar enligt skötselparametrarna.',
     extended: 'Som trakthygge men slutavverkning senare (standard +30 år).',
     continuous: 'Blädning utan kalhygge när virkesförrådet når målnivån (standard 250 → 150 m³sk/ha).',
-    intensive: 'Trakthygge med extra tillväxt (gödsling m.m.) och högre GROT-uttag.',
+    intensive: 'Trakthygge med antagen extra tillväxt (inget fullständigt gödslingsnetto) och högre GROT-uttag.',
     mix: 'Arealviktad kombination av metoderna, se andelar nedan.',
   };
 
@@ -3810,11 +3857,11 @@ td.negative { color: var(--red); }
       </g>`;
     }).join('');
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="980" height="${h}" viewBox="0 0 980 ${h}">
-      <rect width="980" height="${h}" fill="#fff"/><text x="30" y="43" font-size="24" font-weight="bold" fill="#173f35">Skogskolmodellen 10.4 · referenskontroll</text>
+      <rect width="980" height="${h}" fill="#fff"/><text x="30" y="43" font-size="24" font-weight="bold" fill="#173f35">Skogskolmodellen 10.5 · referenskontroll</text>
       <text x="30" y="70" font-size="14" fill="#384640">${rows.length} utfall · studie mot modell · lägsta–högsta av fem känslighetskörningar</text>
       <text x="30" y="91" font-size="12" fill="#61716a">◆ publicerat tal (endast när studien har ett tal) · ● modellens grundkörning · linje modellens scenariospann · varje rad har egen skala</text>
       ${items}</svg>`;
-    offerFile('Referenskontroll_diagram_v10.4.svg',svg,'image/svg+xml;charset=utf-8','Diagrammet har laddats ned.');
+    offerFile('Referenskontroll_diagram_v10.5.svg',svg,'image/svg+xml;charset=utf-8','Diagrammet har laddats ned.');
   }
 
   function renderSourceInsight(result) {

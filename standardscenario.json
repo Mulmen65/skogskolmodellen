@@ -82,5 +82,9 @@
   "structuralShareProject": 0,
   "structuralShareReference": 0,
   "structuralHalfLife": 100,
-  "includeStructural": true
+  "includeStructural": true,
+  "referenceProtectedShare": 0,
+  "growthMultiplier": 1,
+  "soilRateMultiplier": 1,
+  "landFactorMultiplier": 1
 }

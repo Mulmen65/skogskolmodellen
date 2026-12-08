@@ -1,3 +1,11 @@
+# Skogskolmodellen 10.5
+
+Aktuell dokumentation: [Uppdatering, försökskontroller och osäkerhet](UPPDATERING_10_5.md). Startfil: `streamlit_app.py`.
+
+Texten nedan beskriver den tidigare leveransen 10.4; uppgifter om oförändrad originalmotor och 84 indata gäller historiskt. Version 10.5 har 88 indata.
+
+---
+
 # Skogskolmodellen 10.4 – GitHub och Streamlit
 
 Svensk app för att jämföra skogsskötsel, referensscenarier, kollager,

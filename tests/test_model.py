@@ -55,7 +55,7 @@ process.stdout.write(JSON.stringify(req.inputs.map(i=>ctx.ForestModel.simulate(i
         cls.html_results=json.loads(done.stdout)
 
     def test_source_hashes(self):
-        manifest=json.loads((ROOT/"original_hashes.json").read_text())
+        manifest=json.loads((ROOT/"engine_hashes.json").read_text())
         for name, expected in manifest.items():
             with self.subTest(file=name):
                 self.assertEqual(hashlib.sha256((ROOT/name).read_bytes()).hexdigest(),expected)
@@ -67,7 +67,7 @@ process.stdout.write(JSON.stringify(req.inputs.map(i=>ctx.ForestModel.simulate(i
             self.assertEqual(original.strip(),script.strip())
 
     def test_all_inputs_covered(self):
-        self.assertEqual(len(adapter.FIELDS),84)
+        self.assertEqual(len(adapter.FIELDS),88)
         self.assertEqual(adapter.DEFAULTS,adapter.original.default_inputs())
         self.assertEqual(set(adapter.FIELDS),set(adapter.DEFAULTS))
 
@@ -102,7 +102,7 @@ process.stdout.write(JSON.stringify(req.inputs.map(i=>ctx.ForestModel.simulate(i
                 adapter.read_scenario(content)
 
     def test_all_40_reference_outputs_match_delivery(self):
-        expected=json.loads((ROOT/"tests/original_referenskontroll.json").read_text())["records"]
+        expected=json.loads((ROOT/"tests/referenskontroll_10_5.json").read_text())["records"]
         actual=adapter.reference_checks()
         self.assertEqual(len(actual),40)
         self.assertEqual([v["id"] for v in actual],[v["id"] for v in expected])
@@ -159,7 +159,7 @@ class StreamlitIntegration(unittest.TestCase):
 
     def test_original_and_guide_pages(self):
         app=self.app()
-        for page in ("Original webbmodell","Publicera och använd"):
+        for page in ("Fristående webbmodell","Publicera och använd"):
             app.sidebar.radio[0].set_value(page).run()
             self.assertFalse(app.exception)
 

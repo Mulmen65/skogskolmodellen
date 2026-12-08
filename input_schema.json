@@ -1,5 +1,5 @@
 {
-  "model_version": "10.4",
+  "model_version": "10.5",
   "groups": {
     "1": "Projekt och skötselmetod",
     "2": "Trädslag och bördighet",
@@ -1063,7 +1063,7 @@
       "label": "Tillväxtfaktor",
       "group": 5,
       "default": 1.06,
-      "help": "",
+      "help": "Intern anpassningsfaktor, inte CCF/RF:s produktionskvot. 1,06 är äldre kalibrering mot två modellutfall.",
       "unit": "× ref.",
       "percent": false,
       "integer": false,
@@ -1175,7 +1175,7 @@
       "label": "Humusförlust vid kalhygge",
       "group": 5,
       "default": 0.15,
-      "help": "",
+      "help": "Extra förlust av humusdelpoolen över tio år. Inte en andel av allt SOC 0–50 cm. Osäkert scenariovärde.",
       "unit": "%",
       "percent": true,
       "integer": false,
@@ -1448,6 +1448,62 @@
       "percent": false,
       "integer": false,
       "type": "checkbox"
+    },
+    {
+      "key": "referenceProtectedShare",
+      "label": "Fri utveckling i skogsreferensen",
+      "group": 3,
+      "default": 0,
+      "help": "Samma skyddade andel som projektet behövs för en ren skötseljämförelse.",
+      "unit": "%",
+      "percent": true,
+      "integer": false,
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 5
+    },
+    {
+      "key": "growthMultiplier",
+      "label": "Tillväxtmultiplikator",
+      "group": 2,
+      "default": 1,
+      "help": "Scenariomultiplikator för tillväxt; inte ett statistiskt konfidensintervall.",
+      "unit": "×",
+      "percent": false,
+      "integer": false,
+      "type": "number",
+      "min": 0.1,
+      "max": 2,
+      "step": 0.05
+    },
+    {
+      "key": "soilRateMultiplier",
+      "label": "Multiplikator för nedbrytning",
+      "group": 4,
+      "default": 1,
+      "help": "Gemensam faktor för markmodulens omsättningshastigheter.",
+      "unit": "×",
+      "percent": false,
+      "integer": false,
+      "type": "number",
+      "min": 0.25,
+      "max": 2,
+      "step": 0.05
+    },
+    {
+      "key": "landFactorMultiplier",
+      "label": "Multiplikator för markschabloner",
+      "group": 4,
+      "default": 1,
+      "help": "Gäller interna övergångs-/bakgrundsschabloner i båda leden; inte GIS-nettoflöden.",
+      "unit": "×",
+      "percent": false,
+      "integer": false,
+      "type": "number",
+      "min": 0,
+      "max": 3,
+      "step": 0.05
     }
   ]
 }
