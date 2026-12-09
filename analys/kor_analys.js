@@ -1,6 +1,6 @@
 /* Kör: node analys/kor_analys.js 256. Resultat skrivs till analys/resultat/. */
 const fs=require('fs'),path=require('path');
-const root=path.resolve(__dirname,'..'),F=require('../modell/skogsmotor_10_5.js'),A=require('../modell/osakerhet.js');
+const root=path.resolve(__dirname,'..'),F=require('../modell/skogsmotor_10_6.js'),A=require('../modell/osakerhet.js');
 const n=Number(process.argv[2]||256),out=path.join(__dirname,'resultat');fs.mkdirSync(out,{recursive:true});
 const profiles=[
  {id:'beskogning_G24',inputs:{projectName:'Beskogning G24 på åker',projectType:'new',currentLandUse:'cropland',analysisYears:200}},

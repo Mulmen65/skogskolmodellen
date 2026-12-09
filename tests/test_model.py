@@ -108,7 +108,7 @@ process.stdout.write(JSON.stringify(req.inputs.map(i=>ctx.ForestModel.simulate(i
                 adapter.read_scenario(content)
 
     def test_all_40_reference_outputs_match_delivery(self):
-        expected=json.loads((ROOT/"tests/referenskontroll_10_5.json").read_text())["records"]
+        expected=json.loads((ROOT/"tests/referenskontroll_10_6.json").read_text())["records"]
         actual=adapter.reference_checks()
         self.assertEqual(len(actual),40)
         self.assertEqual([v["id"] for v in actual],[v["id"] for v in expected])

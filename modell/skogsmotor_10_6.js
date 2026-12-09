@@ -8,7 +8,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const MODEL_VERSION = '10.5'; // Fit mot Stål 2024, se kalibreringsavsnittet.
+  const MODEL_VERSION = '10.6'; // Fit mot Stål 2024, se kalibreringsavsnittet. 10.6: nya omräkningsfaktorer för bok.
   const CO2_PER_C = 44 / 12;
 
   const SPECIES_LABELS = {
@@ -58,7 +58,9 @@
     mixed: {rotation: 95, bef: 1.425, woodDensity: 0.47, rootRatio: 0.265, matureAge: 110,
       mortalityBase: 0.0035, mortalityOldAdd: 0.0025, deadwoodDecay: 0.043, litterTurnover: 0.005,
       humificationShare: 0.135, humusDecay: 0.028, socStabilisation: 0.023, socDecay: 0.003},
-    beech: {rotation: 120, bef: 1.45, woodDensity: 0.56, rootRatio: 0.25, matureAge: 120,
+    // 10.6: BEF och rotandel för bok sänkta (tidigare 1,45 och 0,25). Ger 0,42 t C/m³sk (1,54 t CO₂),
+    // i linje med BCEF 0,699 t/m³ och rot/skott 0,23 för bok i Synek m.fl. (2025), J. For. Sci. 71: 149–158.
+    beech: {rotation: 120, bef: 1.25, woodDensity: 0.56, rootRatio: 0.20, matureAge: 120,
       mortalityBase: 0.0030, mortalityOldAdd: 0.0025, deadwoodDecay: 0.035, litterTurnover: 0.006,
       humificationShare: 0.15, humusDecay: 0.025, socStabilisation: 0.025, socDecay: 0.003},
     oak: {rotation: 140, bef: 1.50, woodDensity: 0.56, rootRatio: 0.30, matureAge: 140,
@@ -1005,7 +1007,7 @@
       i.soilType === 'organic' ? {soc1to20:-1.2, soc21to100:-1.2, soc101plus:-1.2, refSoc:-1.2} : {}));
     const projectFactors = i.currentLandUse === 'forest' ? forestFactors : factors;
     const warnings = [
-      'Version 10.5: planeringsmodell. Faktor 1,06 och humusförlust 15 % är kvarvarande scenariovärden, inte generellt fältvaliderade konstanter.',
+      'Version 10.6: planeringsmodell. Faktor 1,06 och humusförlust 15 % är kvarvarande scenariovärden, inte generellt fältvaliderade konstanter.',
       'NEP-proxyn återlägger virkesexport till ekosystemets lagerändring; laterala flöden och alla växthusgaser ingår inte.'
     ];
     if (i.projectForestScenario === 'intensive') warnings.push('Intensivpåslaget är ett tillväxtscenario. Kvävedos, N2O och gödseltillverkning ingår inte; resultatet är inte gödslingens fulla klimatnetto.');

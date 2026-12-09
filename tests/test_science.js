@@ -1,6 +1,6 @@
-/* Oberoende invariansprov för 10.5, kör node tests/test_science.js. */
+/* Oberoende invariansprov för 10.6, kör node tests/test_science.js. */
 const assert=require('node:assert/strict'),fs=require('fs'),path=require('path');
-const F=require('../modell/skogsmotor_10_5.js'),A=require('../modell/osakerhet.js');
+const F=require('../modell/skogsmotor_10_6.js'),A=require('../modell/osakerhet.js');
 let n=0;function test(name,fn){fn();n++;console.log('ok '+name);}
 const close=(a,b,tol=1e-8)=>assert.ok(Math.abs(a-b)<tol,`${a} != ${b}`);
 test('Förädlingsvinst är avstängd i alla standardindata',()=>{
@@ -80,6 +80,6 @@ test('Försöksbrister redovisas utan påhittad överensstämmelse',()=>{
 });
 test('Gemensam motor och analys är identiska i Malmö när systerprojekt finns',()=>{
  const other=path.resolve(__dirname,'../../Malmo_kolkarta-main/modell');
- if(fs.existsSync(other))for(const f of ['skogsmotor_10_5.js','osakerhet.js'])assert.equal(fs.readFileSync(path.join(__dirname,'../modell',f),'utf8'),fs.readFileSync(path.join(other,f),'utf8'));
+ if(fs.existsSync(other))for(const f of ['skogsmotor_10_6.js','osakerhet.js'])assert.equal(fs.readFileSync(path.join(__dirname,'../modell',f),'utf8'),fs.readFileSync(path.join(other,f),'utf8'));
 });
 console.log(`${n} vetenskapliga/numeriska testgrupper godkända`);

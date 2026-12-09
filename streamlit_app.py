@@ -1,4 +1,4 @@
-"""Skogskolmodellen 10.5 — starta med streamlit run streamlit_app.py."""
+"""Skogskolmodellen 10.6 — starta med streamlit run streamlit_app.py."""
 from __future__ import annotations
 
 import json
@@ -11,7 +11,7 @@ import streamlit.components.v1 as components
 
 import model_adapter as model
 
-st.set_page_config(page_title="Skogskolmodellen 10.5", page_icon="🌲", layout="wide")
+st.set_page_config(page_title="Skogskolmodellen 10.6", page_icon="🌲", layout="wide")
 st.markdown("""<style>
     .block-container {padding-top:2rem; max-width:1500px;}
     </style>""", unsafe_allow_html=True)
@@ -258,11 +258,11 @@ def references_view() -> None:
 
 
 def original_view() -> None:
-    st.subheader("Fristående webbmodell 10.5")
-    st.write("Här finns det fristående gränssnittet med samma rättade beräkningsmotor 10.5. "
+    st.subheader("Fristående webbmodell 10.6")
+    st.write("Här finns det fristående gränssnittet med samma rättade beräkningsmotor 10.6. "
              "Scenariot i denna vy hanteras separat. Använd Spara scenario och Läs in scenario för att flytta indata mellan vyerna.")
     content = (model.BASE / "webbmodell.html").read_text(encoding="utf-8")
-    st.download_button("Hämta fristående webbmodell", content.encode("utf-8"), "Skogskolmodellen_10_5.html", "text/html")
+    st.download_button("Hämta fristående webbmodell", content.encode("utf-8"), "Skogskolmodellen_10_6.html", "text/html")
     # Ingen nätverksresurs laddas in av modellens skript. All CSS och JavaScript finns i filen.
     components.html(content, height=1500, scrolling=True)
 
@@ -305,17 +305,17 @@ def analysis_view(inputs: dict) -> None:
         st.markdown(f"[{source['title']}]({source['url']})")
     with st.expander("Parameterintervall och deras grund"):
         st.dataframe(pd.DataFrame(a["parameters"]),hide_index=True)
-    st.download_button("Hämta hela analysen (JSON)",json.dumps(a,ensure_ascii=False,indent=2).encode(),"osakerhet_10_5.json","application/json")
-    st.download_button("Hämta kvantiler (CSV)",model.csv_bytes(a["rows"]),"osakerhet_10_5.csv","text/csv")
+    st.download_button("Hämta hela analysen (JSON)",json.dumps(a,ensure_ascii=False,indent=2).encode(),"osakerhet_10_6.json","application/json")
+    st.download_button("Hämta kvantiler (CSV)",model.csv_bytes(a["rows"]),"osakerhet_10_6.csv","text/csv")
 
 
 def main() -> None:
     if "draft" not in st.session_state:
         set_draft(model.DEFAULTS)
     st.title("Skogskolmodellen")
-    st.caption("Modell 10.5 · Streamlit-utgåva 2 · Jämför skogens och träprodukternas beräknade klimateffekter")
+    st.caption("Modell 10.6 · Streamlit-utgåva 1 · Jämför skogens och träprodukternas beräknade klimateffekter")
     with st.sidebar:
-        st.markdown("### Skogskolmodellen 10.5")
+        st.markdown("### Skogskolmodellen 10.6")
         page = st.radio("Visa", ["Beräkna", "Jämför skötselmetoder", "Referenskontroller", "Osäkerhet och försök", "Fristående webbmodell", "Publicera och använd"])
     if notice := st.session_state.pop("notice", None):
         st.info(notice)

@@ -1,4 +1,4 @@
-"""Streamlit-adapter för gemensam beräkningsmotor 10.5."""
+"""Streamlit-adapter för gemensam beräkningsmotor 10.6."""
 from __future__ import annotations
 
 import csv
@@ -13,10 +13,10 @@ import shutil
 import subprocess
 from typing import Any
 
-import Skogskolmodellen_v10_5 as original
+import Skogskolmodellen_v10_6 as original
 
 BASE = Path(__file__).resolve().parent
-APP_VERSION = "10.5-streamlit.2"
+APP_VERSION = "10.6-streamlit.1"
 ENGINE_HASH = hashlib.sha256((original._JS_MODEL + original._JS_STUDIES +
                               original._JS_CONTROLS +
                               (BASE / "modell/osakerhet.js").read_text(encoding="utf-8")).encode("utf-8")).hexdigest()
@@ -123,7 +123,7 @@ def read_scenario(content: bytes) -> dict[str, Any]:
 
 
 def scenario_bytes(inputs: dict[str, Any]) -> bytes:
-    return json.dumps({"modelVersion": "10.5", "appVersion": APP_VERSION,
+    return json.dumps({"modelVersion": "10.6", "appVersion": APP_VERSION,
                        "inputs": validate_inputs(inputs)}, ensure_ascii=False,
                       indent=2, allow_nan=False).encode("utf-8")
 
@@ -232,7 +232,7 @@ def scientific_analysis(inputs: dict[str, Any], samples: int = 128, seed: int = 
     """Reproducerbar flerparameteranalys och externa försökskontroller."""
     ensure_node()
     driver = "const fs=require('fs');const q=JSON.parse(fs.readFileSync(0,'utf8'));const f=require(q.engine),a=require(q.analysis);process.stdout.write(JSON.stringify(a.analyse(f,q.inputs,q.options)));"
-    request = {"engine": str(BASE / "modell/skogsmotor_10_5.js"),
+    request = {"engine": str(BASE / "modell/skogsmotor_10_6.js"),
                "analysis": str(BASE / "modell/osakerhet.js"), "inputs": validate_inputs(inputs),
                "options": {"samples": samples, "seed": seed}}
     try:

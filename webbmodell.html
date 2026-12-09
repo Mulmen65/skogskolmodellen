@@ -416,7 +416,7 @@ td.negative { color: var(--red); }
 @media (max-width: 750px) { .study-active .study-values { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 
 
-/* Version 10.5: figures for the 40 literature comparisons and active scenario. */
+/* Version 10.6: figures for the 40 literature comparisons and active scenario. */
 .source-insight { margin: 14px 0 18px; padding: 19px; background: var(--surface); border: 1px solid var(--accent-border); border-radius: var(--radius-lg); box-shadow: var(--shadow); }
 .source-insight p { color: var(--ink-soft); line-height: 1.55; margin: 9px 0; font-size: .88rem; }
 .source-insight-head { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; align-items: center; }
@@ -745,7 +745,7 @@ td.negative { color: var(--red); }
           </div>
         </details>
 
-<details open class="input-section"><summary><span>8</span> Uppdatering 10.5 och osäkerhet</summary><div class="section-body">
+<details open class="input-section"><summary><span>8</span> Uppdatering 10.6 och osäkerhet</summary><div class="section-body">
 <p>Markkol jämförs symmetriskt på befintlig skogsmark. Produktlagren använder exakt avklingning. Ekosystem utesluter produkter. CCF-faktor 1,06 och humusförlust 15 % är scenariovärden. Flerparameteranalys och försökskontroller finns i Streamlit-appen.</p>
 <label class="field"><span>Fri utveckling i skogsreferensen (%)</span><input id="referenceProtectedShare" type="number" min="0" max="100" step="5" value="0"></label>
 <label class="field"><span>Tillväxtmultiplikator</span><input id="growthMultiplier" type="number" min="0.1" max="2" step="0.05" value="1"></label>
@@ -1124,7 +1124,7 @@ td.negative { color: var(--red); }
 
   <footer class="site-footer">
     <div><strong>Integritet:</strong> beräkningen sker lokalt i webbläsaren. Indata skickas inte till någon databas.</div>
-    <div>Webbversion 4.4 · modell v<span id="modelVersion">10.5</span> · 40 studiebaserade referenskontroller med scenariospann.</div>
+    <div>Webbversion 4.4 · modell v<span id="modelVersion">10.6</span> · 40 studiebaserade referenskontroller med scenariospann.</div>
   </footer>
 
   <dialog id="methodDialog" class="method-dialog">
@@ -1288,7 +1288,7 @@ td.negative { color: var(--red); }
         <section id="ref40" aria-labelledby="checksTitle">
           <span class="section-kicker">40 kontroller · studie mot modell</span>
           <h3 id="checksTitle">Publicerade resultat och simuleringens osäkerhet</h3>
-          <p>27 publicerade tecken ur tabell 13.1, åtta svenska utfall från Stål m.fl. (2024) och fem jämförelser från IVL (2026). Varje rad använder beräknade årsserier från modell 10.5. Ett studiefall kan laddas i huvudmodellen.</p>
+          <p>27 publicerade tecken ur tabell 13.1, åtta svenska utfall från Stål m.fl. (2024) och fem jämförelser från IVL (2026). Varje rad använder beräknade årsserier från modell 10.6. Ett studiefall kan laddas i huvudmodellen.</p>
           <p><strong>Scenariospann, inte konfidensintervall:</strong> lägsta och högsta värde bland grundkörning och fyra körningar med tillväxtfaktor ±0,15 samt blädningsuttagsandel ±8 procentenheter eller målförråd ±30/20 m³sk/ha. Stål och IVL kan ha andra osäkerheter som inte täcks här. ”Förenligt (proxy)” för IVL:s ”likartat” innebär en illustrativ gräns 0,85–1,15, inte ett publicerat intervall. n.d. betyder absolut skillnad högst 2 tC/ha i modellen.</p>
           <p><strong>Kalibrering:</strong> bara Ståls 47 % högre CCF-förråd än vid starten och uttagskvoten 0,85 styr valet av standardfaktor 1,06. Övriga källutfall och tecken har inte använts vid optimeringen. Kvarstående avvikelser visas i tabellen. För finska/norska fall, avvikande mark, tidsperioder och ej modellerade processer är kontrollerna scenarioproxyer.</p>
           <p class="field-help" id="checksStatus" role="status">Starta beräkningen genom att öppna Referenskontroll.</p>
@@ -1306,7 +1306,7 @@ td.negative { color: var(--red); }
             <div id="checkCharts" class="reference-grid"></div>
           </div>
           <details class="validation-table-details"><summary>Visa alla 40 resultat som tabell</summary>
-          <div class="table-scroll"><table class="validation-table"><caption class="field-help" style="caption-side:bottom;text-align:left">Alla 40 rader avser kontinuitetsskogsbruk relativt trakthyggesbruk. Tecken i T01–T27: CCF minus RF för förändring från samma start. I01–I05 simulerar 20 % gemensamt skydd. Scenariospannet gäller modellen ensam.</caption><thead><tr><th>Nr</th><th class="left">Studie och jämförelse</th><th class="left">Publicerat</th><th>Modell 10.5</th><th>Scenariospann</th><th class="left">Tolkning</th><th>Scenario</th></tr></thead><tbody id="checksBody"><tr><td colspan="7">Körs vid öppning …</td></tr></tbody></table></div></details>
+          <div class="table-scroll"><table class="validation-table"><caption class="field-help" style="caption-side:bottom;text-align:left">Alla 40 rader avser kontinuitetsskogsbruk relativt trakthyggesbruk. Tecken i T01–T27: CCF minus RF för förändring från samma start. I01–I05 simulerar 20 % gemensamt skydd. Scenariospannet gäller modellen ensam.</caption><thead><tr><th>Nr</th><th class="left">Studie och jämförelse</th><th class="left">Publicerat</th><th>Modell 10.6</th><th>Scenariospann</th><th class="left">Tolkning</th><th>Scenario</th></tr></thead><tbody id="checksBody"><tr><td colspan="7">Körs vid öppning …</td></tr></tbody></table></div></details>
         </section>
       </div>
       <div class="dialog-footer"><button class="button button-primary" value="cancel">Stäng</button></div>
@@ -1325,7 +1325,7 @@ td.negative { color: var(--red); }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const MODEL_VERSION = '10.5'; // Fit mot Stål 2024, se kalibreringsavsnittet.
+  const MODEL_VERSION = '10.6'; // Fit mot Stål 2024, se kalibreringsavsnittet. 10.6: nya omräkningsfaktorer för bok.
   const CO2_PER_C = 44 / 12;
 
   const SPECIES_LABELS = {
@@ -1375,7 +1375,9 @@ td.negative { color: var(--red); }
     mixed: {rotation: 95, bef: 1.425, woodDensity: 0.47, rootRatio: 0.265, matureAge: 110,
       mortalityBase: 0.0035, mortalityOldAdd: 0.0025, deadwoodDecay: 0.043, litterTurnover: 0.005,
       humificationShare: 0.135, humusDecay: 0.028, socStabilisation: 0.023, socDecay: 0.003},
-    beech: {rotation: 120, bef: 1.45, woodDensity: 0.56, rootRatio: 0.25, matureAge: 120,
+    // 10.6: BEF och rotandel för bok sänkta (tidigare 1,45 och 0,25). Ger 0,42 t C/m³sk (1,54 t CO₂),
+    // i linje med BCEF 0,699 t/m³ och rot/skott 0,23 för bok i Synek m.fl. (2025), J. For. Sci. 71: 149–158.
+    beech: {rotation: 120, bef: 1.25, woodDensity: 0.56, rootRatio: 0.20, matureAge: 120,
       mortalityBase: 0.0030, mortalityOldAdd: 0.0025, deadwoodDecay: 0.035, litterTurnover: 0.006,
       humificationShare: 0.15, humusDecay: 0.025, socStabilisation: 0.025, socDecay: 0.003},
     oak: {rotation: 140, bef: 1.50, woodDensity: 0.56, rootRatio: 0.30, matureAge: 140,
@@ -2322,7 +2324,7 @@ td.negative { color: var(--red); }
       i.soilType === 'organic' ? {soc1to20:-1.2, soc21to100:-1.2, soc101plus:-1.2, refSoc:-1.2} : {}));
     const projectFactors = i.currentLandUse === 'forest' ? forestFactors : factors;
     const warnings = [
-      'Version 10.5: planeringsmodell. Faktor 1,06 och humusförlust 15 % är kvarvarande scenariovärden, inte generellt fältvaliderade konstanter.',
+      'Version 10.6: planeringsmodell. Faktor 1,06 och humusförlust 15 % är kvarvarande scenariovärden, inte generellt fältvaliderade konstanter.',
       'NEP-proxyn återlägger virkesexport till ekosystemets lagerändring; laterala flöden och alla växthusgaser ingår inte.'
     ];
     if (i.projectForestScenario === 'intensive') warnings.push('Intensivpåslaget är ett tillväxtscenario. Kvävedos, N2O och gödseltillverkning ingår inte; resultatet är inte gödslingens fulla klimatnetto.');
@@ -3857,11 +3859,11 @@ td.negative { color: var(--red); }
       </g>`;
     }).join('');
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="980" height="${h}" viewBox="0 0 980 ${h}">
-      <rect width="980" height="${h}" fill="#fff"/><text x="30" y="43" font-size="24" font-weight="bold" fill="#173f35">Skogskolmodellen 10.5 · referenskontroll</text>
+      <rect width="980" height="${h}" fill="#fff"/><text x="30" y="43" font-size="24" font-weight="bold" fill="#173f35">Skogskolmodellen 10.6 · referenskontroll</text>
       <text x="30" y="70" font-size="14" fill="#384640">${rows.length} utfall · studie mot modell · lägsta–högsta av fem känslighetskörningar</text>
       <text x="30" y="91" font-size="12" fill="#61716a">◆ publicerat tal (endast när studien har ett tal) · ● modellens grundkörning · linje modellens scenariospann · varje rad har egen skala</text>
       ${items}</svg>`;
-    offerFile('Referenskontroll_diagram_v10.5.svg',svg,'image/svg+xml;charset=utf-8','Diagrammet har laddats ned.');
+    offerFile('Referenskontroll_diagram_v10.6.svg',svg,'image/svg+xml;charset=utf-8','Diagrammet har laddats ned.');
   }
 
   function renderSourceInsight(result) {

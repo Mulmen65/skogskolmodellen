@@ -1,10 +1,12 @@
-# Skogskolmodellen 10.5
+# Skogskolmodellen 10.6
 
-Aktuell dokumentation: [Uppdatering, försökskontroller och osäkerhet](UPPDATERING_10_5.md). Startfil: `streamlit_app.py`.
+Aktuell ändring: [Nya omräkningsfaktorer för bok](UPPDATERING_10_6.md) (2026-12-09). Tidigare: [Uppdatering, försökskontroller och osäkerhet](UPPDATERING_10_5.md). Startfil: `streamlit_app.py`.
+
+I 10.6 är bokens BEF 1,25 (tidigare 1,45) och rotandel 0,20 (tidigare 0,25). Kolet i levande bokbiomassa blir cirka 17 % lägre. Övriga trädslag är oförändrade, utom bokandelen i blandskog.
 
 Standardvärdet för förädlingsvinst är nu **0 %**, även vid nybeskogning och fri utveckling. Ett eget värde och uttryckliga värden i sparade scenarier kan fortfarande användas. Använd **Återställ standardvärden** för att ersätta ett tidigare inläst värde. Se uppdateringen daterad 2026-12-08 i dokumentationen.
 
-Texten nedan beskriver den tidigare leveransen 10.4; uppgifter om oförändrad originalmotor och 84 indata gäller historiskt. Version 10.5 har 88 indata.
+Texten nedan beskriver den tidigare leveransen 10.4; uppgifter om oförändrad originalmotor och 84 indata gäller historiskt. Version 10.5 och 10.6 har 88 indata.
 
 ---
 
